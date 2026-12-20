@@ -1,0 +1,7 @@
+# raw footage and intermediate renders stay local (this repo is public via GitHub Pages)
+input/*
+!input/.gitkeep
+work/
+__pycache__/
+*.pyc
+.env

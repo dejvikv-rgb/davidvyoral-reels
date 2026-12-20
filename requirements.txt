@@ -1,0 +1,8 @@
+# Media analysis (highlight_picker.py, critic_agent.py). FFmpeg must be on PATH.
+numpy>=1.26
+librosa>=0.10
+soundfile>=0.12
+scipy>=1.11
+opencv-python-headless>=4.9
+# Optional: Claude web-search refresh in trend_scout.py
+anthropic>=2.23

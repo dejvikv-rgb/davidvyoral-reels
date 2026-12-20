@@ -1,0 +1,480 @@
+{
+  "updated_at": "2026-12-20T14:55:51+00:00",
+  "week": "2026-W51",
+  "sources": [
+    "seed",
+    "history"
+  ],
+  "summary": null,
+  "weekly_focus": {
+    "athlete": {
+      "formats": [
+        "micro_tip",
+        "training_beat_cuts"
+      ],
+      "hooks": [
+        "ath_nobody_cs",
+        "ath_alarm_cs",
+        "ath_tip_cs"
+      ]
+    },
+    "beach_volleyball": {
+      "formats": [
+        "pov_rally",
+        "rate_the_point"
+      ],
+      "hooks": [
+        "bv_pov_cs",
+        "bv_rate_cs",
+        "bv_shouldnt_cs"
+      ]
+    },
+    "dual_career": {
+      "formats": [
+        "day_split",
+        "finance_x_sport"
+      ],
+      "hooks": [
+        "dc_day_cs",
+        "dc_vs_cs",
+        "dc_how_cs"
+      ]
+    }
+  },
+  "trending_keywords": {
+    "google_trends_cz": []
+  },
+  "formats": [
+    {
+      "first_seen": "2026-W51",
+      "id": "pov_rally",
+      "niche": "beach_volleyball",
+      "name": "POV rally",
+      "structure": "POV text overlay at 0 s → best rally → freeze/slow-mo on the winning hit",
+      "duration_s": [
+        6,
+        10
+      ],
+      "music_mood": "hype",
+      "bpm_range": [
+        120,
+        145
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "rate_the_point",
+      "niche": "beach_volleyball",
+      "name": "Rate this point 1–10",
+      "structure": "Question overlay → full rally → end card asking for a comment score",
+      "duration_s": [
+        7,
+        12
+      ],
+      "music_mood": "energetic",
+      "bpm_range": [
+        115,
+        135
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "slowmo_impact",
+      "niche": "beach_volleyball",
+      "name": "Slow-mo impact on the drop",
+      "structure": "Build-up in real time → beat drop hits exactly on ball contact → slow-mo 50 %",
+      "duration_s": [
+        6,
+        9
+      ],
+      "music_mood": "epic",
+      "bpm_range": [
+        80,
+        100
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "expectation_reality",
+      "niche": "beach_volleyball",
+      "name": "Expectation vs. reality",
+      "structure": "Split: 'how it looks on TV' vs. sand/wind/sun chaos clip",
+      "duration_s": [
+        6,
+        10
+      ],
+      "music_mood": "funny",
+      "bpm_range": [
+        100,
+        125
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "micro_tip",
+      "niche": "athlete",
+      "name": "1 tip in 10 seconds",
+      "structure": "Problem hook → one drill shown twice (normal + slow) → result",
+      "duration_s": [
+        8,
+        12
+      ],
+      "music_mood": "motivational",
+      "bpm_range": [
+        100,
+        120
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "training_beat_cuts",
+      "niche": "athlete",
+      "name": "Training montage on beat",
+      "structure": "Hard cuts on every beat (gym → sand → recovery), last shot holds",
+      "duration_s": [
+        7,
+        12
+      ],
+      "music_mood": "aggressive",
+      "bpm_range": [
+        130,
+        150
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "nobody_sees",
+      "niche": "athlete",
+      "name": "What nobody sees",
+      "structure": "Early alarm / rain / empty court → grind shots → match highlight payoff",
+      "duration_s": [
+        8,
+        12
+      ],
+      "music_mood": "emotional",
+      "bpm_range": [
+        85,
+        105
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "day_split",
+      "niche": "dual_career",
+      "name": "Lecture → training day split",
+      "structure": "Morning lecture/notes → bag packing → training → evening study, timestamped",
+      "duration_s": [
+        9,
+        12
+      ],
+      "music_mood": "chill",
+      "bpm_range": [
+        90,
+        110
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "finance_x_sport",
+      "niche": "dual_career",
+      "name": "Finance concept explained with sport",
+      "structure": "Finance term as hook → rally clip as the analogy → one-line takeaway",
+      "duration_s": [
+        8,
+        12
+      ],
+      "music_mood": "upbeat",
+      "bpm_range": [
+        100,
+        120
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "exam_vs_tournament",
+      "niche": "dual_career",
+      "name": "Exam week vs. tournament week",
+      "structure": "Calendar overlay → fast cuts of both worlds → result (grade + match)",
+      "duration_s": [
+        7,
+        11
+      ],
+      "music_mood": "energetic",
+      "bpm_range": [
+        115,
+        135
+      ],
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "hot": false
+    }
+  ],
+  "hook_templates": [
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_pov_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "pov",
+      "template": "POV: {situace} na písku 🏐",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_rate_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "engagement",
+      "template": "Ohodnoť tenhle bod 1–10 👇",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_shouldnt_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "curiosity",
+      "template": "Tenhle bod jsme neměli vyhrát…",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_wait_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "curiosity",
+      "template": "Počkej na konec 👀",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_hardest_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "superlative",
+      "template": "Nejtěžší míč, co jsem letos vybral",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_out_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "story",
+      "template": "Když si soupeř myslí, že je to aut…",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_wait_en",
+      "niche": "beach_volleyball",
+      "lang": "en",
+      "type": "curiosity",
+      "template": "Wait for the last touch 👀",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "bv_rate_en",
+      "niche": "beach_volleyball",
+      "lang": "en",
+      "type": "engagement",
+      "template": "Rate this point 1–10 👇",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ath_nobody_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "story",
+      "template": "Tohle nikdo nevidí…",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ath_alarm_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "routine",
+      "template": "{cas} budík. Žádné výmluvy.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ath_tip_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "value",
+      "template": "1 cvik, který mi přidal {cislo} cm výskoku",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ath_mistake_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "negative",
+      "template": "Chyba, kterou dělá 90 % hráčů při {dovednost}",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_day_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "contrast",
+      "template": "Ráno zkouška z {predmet}, odpoledne turnaj",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_vs_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "contrast",
+      "template": "Student financí vs. profi beachvolejbalista: můj den",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_how_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "question",
+      "template": "Jak zvládám vysokou a vrcholový sport zároveň?",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_compound_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "value",
+      "template": "Složené úročení funguje i v tréninku",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_learned_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "value",
+      "template": "Co mě sport naučil o {tema}",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_day_en",
+      "niche": "dual_career",
+      "lang": "en",
+      "type": "contrast",
+      "template": "Finance exam at 9. Tournament at 3.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    }
+  ],
+  "hashtags": {
+    "beach_volleyball": [
+      "#beachvolleyball",
+      "#beachvolejbal",
+      "#volleyball",
+      "#beachvolley",
+      "#sandlife"
+    ],
+    "athlete": [
+      "#athlete",
+      "#training",
+      "#sportovec",
+      "#trenink",
+      "#nevzdavejse"
+    ],
+    "dual_career": [
+      "#dualcareer",
+      "#studentathlete",
+      "#student",
+      "#finance",
+      "#studiumasport"
+    ]
+  }
+}

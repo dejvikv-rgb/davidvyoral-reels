@@ -1,0 +1,65 @@
+name: trends
+
+# Weekly Trend Scout: refreshes data/trends.json (formats + hook templates)
+# that generate_copy.py reads. Runs Mondays 05:23 UTC (≈ 06:23 Prague).
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      no_llm:
+        description: "Skip the Claude web-search refresh (seed + public signals only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trends
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # trend_scout.py needs only the stdlib (+ anthropic for the optional Claude step);
+      # the heavy media deps in requirements.txt are not needed here.
+      - name: Install dependencies
+        run: pip install "anthropic>=2.23"
+
+      - name: Run Trend Scout
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}       # optional
+        run: |
+          if [ "${{ inputs.no_llm }}" = "true" ]; then
+            python scripts/trend_scout.py --no-llm
+          else
+            python scripts/trend_scout.py
+          fi
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/trends.json; then
+            echo "trends.json unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trends.json
+          git commit -m "trends: weekly refresh $(date -u +%G-W%V)"
+          branch="${GITHUB_REF_NAME}"
+          for i in 1 2 3; do
+            git push origin "HEAD:${branch}" && exit 0
+            git pull --rebase origin "${branch}"
+          done
+          exit 1
