@@ -109,11 +109,33 @@ SEED_HOOKS = [
     {"id": "dc_compound_cs", "niche": "dual_career", "lang": "cs", "type": "value", "template": "Složené úročení funguje i v tréninku"},
     {"id": "dc_learned_cs", "niche": "dual_career", "lang": "cs", "type": "value", "template": "Co mě sport naučil o {tema}"},
     {"id": "dc_day_en", "niche": "dual_career", "lang": "en", "type": "contrast", "template": "Finance exam at 9. Tournament at 3."},
+    {"id": "dc_excel_cs", "niche": "dual_career", "lang": "cs", "type": "contrast", "template": "Dopoledne Excel, odpoledne písek"},
+    {"id": "dc_vse_cs", "niche": "dual_career", "lang": "cs", "type": "contrast", "template": "VŠE ráno, kurt večer. Každý den."},
+    {"id": "dc_risk_cs", "niche": "dual_career", "lang": "cs", "type": "value", "template": "Řízení rizika: na burze i na síti"},
+    # humor / POV (themes field = explicit daily-batch theme)
+    {"id": "hu_sand_cs", "niche": "beach_volleyball", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Písek všude. Fakt všude."},
+    {"id": "hu_lastset_cs", "niche": "athlete", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Když trenér řekne „poslední série“…"},
+    {"id": "hu_wind_cs", "niche": "beach_volleyball", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Já vs. vítr na kurtu"},
+    {"id": "hu_mine_cs", "niche": "beach_volleyball", "lang": "cs", "type": "pov", "themes": ["humor_pov"], "template": "POV: spoluhráč zavolá „moje!“ a pak…"},
+    {"id": "hu_warmup_cs", "niche": "athlete", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Rozcvička vs. realita"},
+    {"id": "hu_sun_cs", "niche": "beach_volleyball", "lang": "cs", "type": "pov", "themes": ["humor_pov"], "template": "POV: podáváš proti slunci"},
+    # action
+    {"id": "ac_block_cs", "niche": "beach_volleyball", "lang": "cs", "type": "superlative", "themes": ["action"], "template": "Blok, který bolel. Soupeře."},
+    {"id": "ac_angle_cs", "niche": "beach_volleyball", "lang": "cs", "type": "curiosity", "themes": ["action"], "template": "Smeč z tohohle úhlu 👀"},
+    {"id": "ac_squat_cs", "niche": "athlete", "lang": "cs", "type": "value", "themes": ["action"], "template": "Proto dřepuju 3× týdně"},
+    {"id": "ac_sound_cs", "niche": "beach_volleyball", "lang": "cs", "type": "curiosity", "themes": ["action"], "template": "Zapni si zvuk 🔊"},
+    {"id": "ac_one_cs", "niche": "beach_volleyball", "lang": "cs", "type": "superlative", "themes": ["action"], "template": "Jeden skok. Jeden bod."},
+    # mindset / recovery
+    {"id": "mi_recovery_cs", "niche": "athlete", "lang": "cs", "type": "value", "themes": ["mindset"], "template": "Regenerace je taky trénink"},
+    {"id": "mi_loss_cs", "niche": "athlete", "lang": "cs", "type": "story", "themes": ["mindset"], "template": "Prohra, kterou jsem potřeboval"},
+    {"id": "mi_clap_cs", "niche": "athlete", "lang": "cs", "type": "story", "themes": ["mindset"], "template": "V 6 ráno nikdo netleská. A to je ok."},
+    {"id": "mi_head_cs", "niche": "athlete", "lang": "cs", "type": "value", "themes": ["mindset"], "template": "Hlava vyhrává víc bodů než ruce"},
+    {"id": "mi_sleep_cs", "niche": "athlete", "lang": "cs", "type": "value", "themes": ["mindset"], "template": "Nejlepší doplněk stravy? Spánek."},
 ]
 
 SEED_HASHTAGS = {
     "beach_volleyball": ["#beachvolleyball", "#beachvolejbal", "#volleyball", "#beachvolley", "#sandlife"],
-    "athlete": ["#athlete", "#training", "#sportovec", "#trenink", "#nevzdavejse"],
+    "athlete": ["#athlete", "#training", "#sportovec", "#trenink", "#ceskysport"],
     "dual_career": ["#dualcareer", "#studentathlete", "#student", "#finance", "#studiumasport"],
 }
 
@@ -238,7 +260,7 @@ Reply with ONLY one JSON object, no prose, in a ```json fenced block, with this 
                "music_mood": "hype|energetic|epic|funny|motivational|aggressive|emotional|chill|upbeat",
                "bpm_range": [min, max], "why": "evidence / source"}}],
   "hook_templates": [{{"id": "snake_case", "niche": "...", "lang": "cs|en",
-                      "type": "pov|curiosity|engagement|contrast|value|story|question|negative|routine|superlative",
+                      "type": "pov|funny|curiosity|engagement|contrast|value|story|question|negative|routine|superlative",
                       "template": "max 8 words, may contain {{placeholders}}", "why": "..."}}],
   "hashtags": {{"athlete": [...], "beach_volleyball": [...], "dual_career": [...]}}
 }}

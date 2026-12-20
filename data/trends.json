@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T14:55:51+00:00",
+  "updated_at": "2026-12-20T15:05:10+00:00",
   "week": "2026-W51",
   "sources": [
     "seed",
@@ -452,6 +452,282 @@
       "last_seen": "2026-W51",
       "weight": 1.0,
       "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_excel_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "contrast",
+      "template": "Dopoledne Excel, odpoledne písek",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_vse_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "contrast",
+      "template": "VŠE ráno, kurt večer. Každý den.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "dc_risk_cs",
+      "niche": "dual_career",
+      "lang": "cs",
+      "type": "value",
+      "template": "Řízení rizika: na burze i na síti",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "hu_sand_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Písek všude. Fakt všude.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "hu_lastset_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Když trenér řekne „poslední série“…",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "hu_wind_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Já vs. vítr na kurtu",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "hu_mine_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: spoluhráč zavolá „moje!“ a pak…",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "hu_warmup_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Rozcvička vs. realita",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "hu_sun_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: podáváš proti slunci",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ac_block_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "superlative",
+      "themes": [
+        "action"
+      ],
+      "template": "Blok, který bolel. Soupeře.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ac_angle_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "Smeč z tohohle úhlu 👀",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ac_squat_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "value",
+      "themes": [
+        "action"
+      ],
+      "template": "Proto dřepuju 3× týdně",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ac_sound_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "Zapni si zvuk 🔊",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "ac_one_cs",
+      "niche": "beach_volleyball",
+      "lang": "cs",
+      "type": "superlative",
+      "themes": [
+        "action"
+      ],
+      "template": "Jeden skok. Jeden bod.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "mi_recovery_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "value",
+      "themes": [
+        "mindset"
+      ],
+      "template": "Regenerace je taky trénink",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "mi_loss_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "story",
+      "themes": [
+        "mindset"
+      ],
+      "template": "Prohra, kterou jsem potřeboval",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "mi_clap_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "story",
+      "themes": [
+        "mindset"
+      ],
+      "template": "V 6 ráno nikdo netleská. A to je ok.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "mi_head_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "value",
+      "themes": [
+        "mindset"
+      ],
+      "template": "Hlava vyhrává víc bodů než ruce",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W51",
+      "id": "mi_sleep_cs",
+      "niche": "athlete",
+      "lang": "cs",
+      "type": "value",
+      "themes": [
+        "mindset"
+      ],
+      "template": "Nejlepší doplněk stravy? Spánek.",
+      "source": "seed",
+      "last_seen": "2026-W51",
+      "weight": 1.0,
+      "stats": null
     }
   ],
   "hashtags": {
@@ -467,7 +743,7 @@
       "#training",
       "#sportovec",
       "#trenink",
-      "#nevzdavejse"
+      "#ceskysport"
     ],
     "dual_career": [
       "#dualcareer",

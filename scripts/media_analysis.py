@@ -17,6 +17,36 @@ import numpy as np
 
 GRID_HZ = 10  # analysis resolution: 10 samples per second
 
+# Instagram Reels UI safe zone (normalised 9:16 frame, Meta creative guidance):
+# keep text out of the top 14 % (status/profile), bottom 35 % (caption, audio, CTA)
+# and the right-hand action buttons.
+SAFE_ZONE = {"top": 0.14, "bottom": 0.65, "left": 0.06, "right": 0.88}
+
+# Mean frame difference (0–255, 160 px wide, noise-gated) that counts as "full intensity".
+# Tune after a few real clips: tripod footage of a whole court sits lower than handheld close-ups.
+MOTION_FULL = 10.0
+CUT_DIFF = 45.0  # mean frame difference above this is a scene cut, not motion
+
+
+def box_in_safe_zone(box) -> bool:
+    x, y, w, h = box
+    z = SAFE_ZONE
+    return y >= z["top"] - 1e-6 and y + h <= z["bottom"] + 1e-6 and x >= z["left"] - 1e-6 and x + w <= z["right"] + 1e-6
+
+
+def clip_energy(motion_raw: np.ndarray, action_rate: float) -> float:
+    """0 = static/calm … 1 = intense. Absolute motion level + how often action peaks happen."""
+    motion_abs = float(np.percentile(motion_raw, 60)) / MOTION_FULL if motion_raw.size else 0.0
+    return float(np.clip(0.6 * min(motion_abs, 1) + 0.4 * min(action_rate / 60, 1), 0, 1))
+
+
+def heat_centroid_x(heat: np.ndarray) -> float:
+    """Horizontal centre of motion (0..1) – used for smart 9:16 cropping."""
+    col = heat.sum(axis=0)
+    if col.sum() <= 0:
+        return 0.5
+    return float((np.arange(col.size) + 0.5) @ col / col.sum() / col.size)
+
 
 @dataclass
 class VideoInfo:
@@ -154,9 +184,13 @@ def motion_curve(path: str | Path, times: np.ndarray, sample_fps: float = 8.0,
                 diff = cv2.absdiff(gray, prev).astype(np.float32)
                 # suppress sensor noise / tiny camera shake
                 diff[diff < 12] = 0
-                vals.append(float(diff.mean()))
+                m = float(diff.mean())
+                if m > CUT_DIFF:  # hard cut / flash → not "action"; reuse last value
+                    m = vals[-1] if vals else 0.0
+                else:
+                    heat = diff if heat is None else heat + diff
+                vals.append(m)
                 ts.append(i / fps)
-                heat = diff if heat is None else heat + diff
             prev = gray
         i += 1
     cap.release()

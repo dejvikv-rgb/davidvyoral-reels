@@ -80,3 +80,66 @@ history can attribute results to them.
 
 > ⚠️ GitHub Pages publishes the whole repository, so `data/trends.json` and `data/history.json` are publicly
 > readable. Don't put anything private in them.
+
+## Daily autonomous batch (`.github/workflows/daily_batch.yml`)
+
+Every day at 05:00 UTC (06:00 Prague in winter) the workflow produces **up to 10 Trial Reels** and sends the ones
+that passed every gate to Telegram for a one-tap human OK.
+
+| Theme | Per day | Clip energy | Music folders |
+|---|---|---|---|
+| `humor_pov` – humor / POV from sand and training | 3 | 0.15–0.9 | `meme_funny` → `chill_pov` → `energy` |
+| `action` – spike / block / gym, beat-synced | 3 | ≥ 0.45 | `energy` |
+| `dual_career` – finance student at VŠE × pro athlete | 2 | ≤ 0.85 | `chill_pov` → `meme_funny` → `energy` |
+| `mindset` – motivation / recovery / mindset | 2 | ≤ 0.7 | `chill_pov` → `energy` |
+
+```
+input/ ─► Highlight Picker ─► Diversity Agent ─► Vibe Matcher ─► copy (trends.json + Claude)
+       ─► Render (FFmpeg + libass + faster-whisper) ─► Critic ≥ 7 ─► Brand Safety ─► Technical QA
+       ─► 1 retry if any gate fails (new hook / track / clip / muted speech / no subtitles) ─► drop
+       ─► Telegram summary + approved MP4s ─► data/history.json
+```
+
+`python scripts/daily_batch.py [--max-reels N] [--no-llm] [--no-log]` runs the same thing locally;
+`python scripts/send_telegram.py --dry-run` prints what would be sent.
+
+### Council agents (`scripts/council/`)
+
+| Agent | Checks |
+|---|---|
+| `diversity_agent.py` | no clip window reused (today / 30 days), no hook template or text repeated (today / 5 days), one track per day (falls back to "least used" + warning when the library is small), one format per theme |
+| `vibe_matcher.py` | clip energy (OpenCV frame diff + action peaks) → folder + BPM + mood; never `chill_pov` under energy ≥ 0.6, never `energy` under ≤ 0.3; beat-sync puts the strongest beat on the clip's peak |
+| `render.py` | smart 9:16 crop on the motion, hook 0–2.8 s, Whisper subtitles, music under original sound, −14 LUFS, H.264/AAC faststart |
+| `brand_safety_agent.py` | vulgarity, disrespect, gambling/alcohol/politics → hard fail; clichés, CAPS, emoji/“!!!” spam, hashtag count, missing question → penalty; + Claude judge (natural, witty, professional, sponsor-safe) if `ANTHROPIC_API_KEY` |
+| `source_check.py` | Source Integrity: Tesseract OCR drops footage that already has burned-in text (exported Reels, stories) before planning; QA uses it to confirm the hook is really readable |
+| `qa_agent.py` | ffprobe: exactly 1080×1920, h264/yuv420p, 24–60 fps, 3–90 s, AAC audio not silent, decodes cleanly, < 30 % black, faststart, < 50 MB, all text boxes inside the Reels safe zone (top 14 %, bottom 35 %, right buttons) |
+
+Other safeguards: HDR phone footage (HLG/PQ) is tone-mapped to SDR when cut; when `music/` has no fitting
+track the Reel keeps its original court/gym sound (loudness-normalised) instead of a mismatched song, and
+Telegram tells you to add a trending sound in the app; motion energy is calibrated on each day's clip pool so
+tripod and handheld footage both get sorted into the right themes.
+
+### One-time setup
+
+1. **Footage + music outside this public repo** – either
+   **(A)** a private GitHub repo with `input/` and `music/` (variable `ASSETS_REPO` = `owner/name`, secret
+   `ASSETS_REPO_TOKEN` = fine-grained PAT with *Contents: read* on that repo), or **(B)** an rclone remote
+   (Google Drive / Dropbox / S3 / R2 …) with this layout:
+   ```
+   <remote>/input/match/…  input/gym/…  input/training/…  input/funny/…  input/campus/…  input/recovery/…
+   <remote>/music/energy/…  music/chill_pov/…  music/meme_funny/…  music/library.json
+   ```
+   Sub-folder names under `input/` are tags that help assign footage to themes (`campus`/`vse`/`study` →
+   dual career, `recovery`/`mindset` → mindset, `funny`/`pov` → humor, `match`/`gym` → action). Only files
+   from the last 21 days are downloaded. Aim for ≥ 5 tracks per music folder.
+2. **Repository secrets:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (exactly these names), `RCLONE_CONFIG` for (B),
+   `ANTHROPIC_API_KEY` (optional – without it captions use templates and brand safety is rule-based).
+3. **Repository variable:** `ASSETS_REPO` for (A) or `RCLONE_REMOTE` (e.g. `gdrive:Reels/`) for (B).
+4. Merge to the default branch – scheduled workflows only run from there.
+
+### Limits
+
+`timeout-minutes: 75` for the job, 55 for the batch step; the batch itself stops starting renders after
+`BATCH_DEADLINE_MIN` (45) and ships what already passed. `concurrency: daily-batch` prevents overlapping runs.
+`MAX_WORKERS` (3) parallel renders, raw videos longer than `MAX_INPUT_MINUTES` (60) are skipped, every ffmpeg
+call has `FFMPEG_TIMEOUT`. Approved MP4s are also kept as a workflow artifact for 3 days.

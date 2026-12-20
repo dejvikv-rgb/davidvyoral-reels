@@ -1,0 +1,7 @@
+{
+  "_comment": "Optional metadata per track (path relative to music/). Missing bpm is estimated by librosa. Keep licence + source for sponsors.",
+  "tracks": {
+    "energy/example-track.mp3": {"title": "Example Track", "artist": "Artist", "bpm": 128, "mood": "hype",
+                                  "license": "Pixabay Content License", "source": "https://pixabay.com/music/..."}
+  }
+}

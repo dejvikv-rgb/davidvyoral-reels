@@ -31,7 +31,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from media_analysis import GRID_HZ, Signals, action_rate_per_min, analyse, require_ffmpeg, smooth  # noqa: E402
+from media_analysis import (GRID_HZ, Signals, action_rate_per_min, analyse, clip_energy,  # noqa: E402
+                            require_ffmpeg, smooth)
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm"}
@@ -55,7 +56,9 @@ def pick_windows(score: np.ndarray, duration: float, top: int, min_len: float, m
     if duration <= min_len:
         return [{"start": 0.0, "end": round(duration, 2), "peak": float(np.argmax(score)) / GRID_HZ,
                  "peak_score": float(score.max(initial=0)), "mean_score": float(score.mean() if n else 0)}]
-    for _ in range(top):
+    for _ in range(top * 6):
+        if len(picks) >= top:
+            break
         masked = np.where(available, score, -1.0)
         p = int(np.argmax(masked))
         if masked[p] <= 0.05:  # nothing interesting left
@@ -76,6 +79,11 @@ def pick_windows(score: np.ndarray, duration: float, top: int, min_len: float, m
         end = min(duration, start + length)
         start = max(0.0, end - length)  # near the end of the file: shift left
         s_i, e_i = int(start * GRID_HZ), max(int(start * GRID_HZ) + 1, int(end * GRID_HZ))
+        lo_m = max(0, int((peak_t - 0.5) * GRID_HZ))
+        if any(min(end, q["end"]) - max(start, q["start"]) > 0.3 * min(end - start, q["end"] - q["start"])
+               for q in picks):  # would duplicate an already picked moment
+            available[lo_m:min(n, p + int(0.5 * GRID_HZ) + 1)] = False
+            continue
         picks.append({
             "start": round(start, 2), "end": round(end, 2), "peak": round(peak_t, 2),
             "peak_score": round(float(score[p]), 3),
@@ -91,14 +99,29 @@ def pick_windows(score: np.ndarray, duration: float, top: int, min_len: float, m
     return picks
 
 
-def cut(src: Path, dst: Path, start: float, end: float) -> None:
-    """Frame-accurate cut (re-encode) so the hook frame is exactly where we want it."""
+HDR_TONEMAP = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
+               "zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+
+
+def is_hdr(src: Path) -> bool:
+    """iPhone/Android HDR (HLG / PQ) footage looks washed out unless tone-mapped to SDR."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=color_transfer,color_primaries", "-of", "default=nw=1", str(src)],
+                         capture_output=True, text=True).stdout
+    return "arib-std-b67" in out or "smpte2084" in out
+
+
+def cut(src: Path, dst: Path, start: float, end: float, timeout: int = 300) -> None:
+    """Frame-accurate cut (re-encode) so the hook frame is exactly where we want it.
+    HDR sources are tone-mapped to SDR bt709 here, once, for the rest of the pipeline."""
+    vf = ["-vf", HDR_TONEMAP] if is_hdr(src) else []
     cmd = [
         "ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{end - start:.3f}",
-        "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst),
+        "-map", "0:v:0", "-map", "0:a:0?", *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+        "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst),
     ]
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, check=True, timeout=timeout, capture_output=True, text=True)
 
 
 def process(src: Path, out_dir: Path, top: int, min_len: float, max_len: float, dry_run: bool) -> list[dict]:
@@ -126,6 +149,10 @@ def process(src: Path, out_dir: Path, top: int, min_len: float, max_len: float, 
         sub = Signals(sig.times[s_i:e_i] - sig.times[s_i], sig.onset[s_i:e_i], sig.rms[s_i:e_i],
                       sig.motion[s_i:e_i], sig.motion_raw[s_i:e_i], sig.heatmap)
         entry["action_rate_per_min"] = round(action_rate_per_min(sub), 1)
+        entry["energy"] = round(clip_energy(sub.motion_raw, entry["action_rate_per_min"]), 3)
+        entry["has_audio"] = info.has_audio
+        # sub-folder of input/ is a free-form tag: input/campus/…, input/gym/…, input/funny/…
+        entry["tags"] = [src.parent.name.lower()] if src.parent.name.lower() != "input" else []
         print(f"  #{rank}: {w['start']:7.2f}s → {w['end']:7.2f}s  peak@{w['peak']:.2f}s  "
               f"score={w['peak_score']:.2f}  → {clip.name}")
         if not dry_run:
@@ -149,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
 
     require_ffmpeg()
     videos = [p.resolve() for p in args.videos] or sorted(
-        p.resolve() for p in args.input_dir.glob("*") if p.suffix.lower() in VIDEO_EXT)
+        p.resolve() for p in args.input_dir.rglob("*") if p.suffix.lower() in VIDEO_EXT)
     if not videos:
         print(f"No videos found in {args.input_dir}", file=sys.stderr)
         return 1

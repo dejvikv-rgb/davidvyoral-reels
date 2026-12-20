@@ -6,3 +6,7 @@ scipy>=1.11
 opencv-python-headless>=4.9
 # Optional: Claude web-search refresh in trend_scout.py
 anthropic>=2.23
+# Subtitles from speech in the daily batch (model downloads from Hugging Face on first run)
+faster-whisper>=1.1
+tzdata>=2024.1
+pytesseract>=0.3.10   # Source Integrity Agent (needs apt package tesseract-ocr)

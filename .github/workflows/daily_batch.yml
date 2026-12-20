@@ -1,0 +1,173 @@
+name: daily-batch
+
+# Autonomous morning batch: up to 10 Trial Reels through the Agentic Council,
+# approved ones delivered to Telegram for a one-tap human OK.
+# 05:00 UTC = 06:00 Prague in winter (07:00 in summer time). GitHub may start
+# scheduled runs a few minutes late at busy times.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      max_reels:
+        description: "Max Reels in this batch (1–10)"
+        type: number
+        default: 10
+      skip_llm:
+        description: "Rule-based council only (no Claude calls)"
+        type: boolean
+        default: false
+      skip_telegram:
+        description: "Don't send to Telegram (test run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# never two batches at once; a manual run waits for a running scheduled one
+concurrency:
+  group: daily-batch
+  cancel-in-progress: false
+
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75            # hard stop for the whole job
+    env:
+      MAX_REELS: ${{ inputs.max_reels || 10 }}
+      BATCH_DEADLINE_MIN: "45"     # batch stops starting renders after this and ships what passed
+      MAX_WORKERS: "3"             # parallel renders (runner: 4 vCPU / 16 GB) – lower if you hit OOM
+      MAX_INPUT_MINUTES: "60"      # longer raw videos are skipped (memory) – split them
+      INPUT_MAX_AGE_DAYS: "21"     # only download footage added in the last N days
+      FFMPEG_TIMEOUT: "300"        # per ffmpeg call
+      WHISPER_MODEL: small
+      WHISPER_THREADS: "1"
+      COUNCIL_NO_LLM: ${{ inputs.skip_llm && '1' || '0' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Batch date (Prague)
+        run: echo "BATCH_DATE=$(TZ=Europe/Prague date +%F)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: System packages
+        timeout-minutes: 8
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core rclone tesseract-ocr
+
+      - name: Python packages
+        timeout-minutes: 8
+        run: pip install -r requirements.txt
+
+      - name: Cache Whisper model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ env.WHISPER_MODEL }}-v1
+
+      # Option A: a PRIVATE GitHub repo with input/ and music/ folders (Git LFS ok):
+      #   variable ASSETS_REPO = "owner/name", secret ASSETS_REPO_TOKEN = fine-grained PAT (Contents: read)
+      - name: Checkout private assets repo (optional)
+        if: vars.ASSETS_REPO != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.ASSETS_REPO }}
+          token: ${{ secrets.ASSETS_REPO_TOKEN }}
+          path: _assets
+          lfs: true
+
+      - name: Use assets repo
+        if: vars.ASSETS_REPO != ''
+        run: |
+          [ -d _assets/input ] && cp -rn _assets/input/. input/ || true
+          [ -d _assets/music ] && cp -rn _assets/music/. music/ || true
+          rm -rf _assets
+
+      # Option B: raw footage and music are NOT in this public repo (GitHub Pages serves it).
+      # They come from your cloud storage via rclone (Google Drive, Dropbox, S3, R2, …):
+      #   secret RCLONE_CONFIG  = contents of rclone.conf
+      #   variable RCLONE_REMOTE = e.g. "gdrive:Reels/"  → expects <remote>input/ and <remote>music/
+      - name: Fetch footage + music
+        timeout-minutes: 15
+        env:
+          RCLONE_CONFIG_DATA: ${{ secrets.RCLONE_CONFIG }}
+          RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE }}
+        run: |
+          if [ -z "$RCLONE_CONFIG_DATA" ] || [ -z "$RCLONE_REMOTE" ]; then
+            echo "RCLONE_CONFIG / RCLONE_REMOTE not set – skipping cloud download"
+            exit 0
+          fi
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_CONFIG_DATA" > ~/.config/rclone/rclone.conf
+          rclone copy "${RCLONE_REMOTE}input" input --max-age "${INPUT_MAX_AGE_DAYS}d" --max-size 4G \
+            --include "*.{mp4,MP4,mov,MOV,m4v,mkv,webm}" --transfers 4 --stats-one-line --stats 30s
+          rclone copy "${RCLONE_REMOTE}music" music --include "*.{mp3,wav,m4a,aac,ogg,flac,json}" \
+            --transfers 8 --stats-one-line --stats 30s
+          echo "input: $(find input -type f | wc -l) files, music: $(find music -type f -name '*.*' ! -name '*.json' ! -name '.gitkeep' | wc -l) tracks"
+
+      - name: Preflight
+        run: |
+          n_in=$(find input -type f \( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.mkv' -o -iname '*.webm' \) | wc -l)
+          n_mu=$(find music -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.m4a' -o -iname '*.aac' -o -iname '*.ogg' -o -iname '*.flac' \) | wc -l)
+          echo "videos in input/: $n_in · tracks in music/: $n_mu"
+          [ "$n_in" -gt 0 ] || echo "::warning::input/ is empty – set up ASSETS_REPO or RCLONE_CONFIG (see README)"
+          [ "$n_mu" -gt 0 ] || echo "::warning::music/ is empty – Reels will use original sound only"
+
+      - name: Run Agentic Council batch
+        id: batch
+        timeout-minutes: 55
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/daily_batch.py --max-reels "$MAX_REELS"
+
+      - name: Send to Telegram
+        if: always() && !inputs.skip_telegram
+        timeout-minutes: 10
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BATCH_OUTCOME: ${{ steps.batch.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          report="work/batch/${BATCH_DATE}/report.json"
+          rc=0
+          python scripts/send_telegram.py --report "$report" || rc=$?
+          if [ "$BATCH_OUTCOME" != "success" ]; then
+            python scripts/send_telegram.py --failure "Batch skončil stavem '$BATCH_OUTCOME'. Log: $RUN_URL" || true
+          fi
+          exit $rc
+
+      - name: Keep the batch as artifact (3 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels-${{ env.BATCH_DATE }}
+          path: |
+            work/batch/${{ env.BATCH_DATE }}/*.mp4
+            work/batch/${{ env.BATCH_DATE }}/*.json
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Commit performance log
+        if: always() && steps.batch.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/history.json; then echo "history unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git commit -m "history: daily batch ${BATCH_DATE}"
+          for i in 1 2 3; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          exit 1

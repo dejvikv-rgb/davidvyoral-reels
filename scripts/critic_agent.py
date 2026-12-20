@@ -26,34 +26,28 @@ from __future__ import annotations
 
 import argparse
 import json
-import mimetypes
 import os
 import re
 import sys
-import urllib.request
-import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from media_analysis import GRID_HZ, action_rate_per_min, analyse, estimate_bpm, smooth  # noqa: E402
+from media_analysis import (GRID_HZ, SAFE_ZONE, action_rate_per_min, analyse, box_in_safe_zone,  # noqa: E402
+                            clip_energy, estimate_bpm, smooth)
 from performance_log import log_variants  # noqa: E402
+from send_telegram import tg  # noqa: E402
 from trend_scout import load_trends  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WEIGHTS = {"hook": 0.4, "music": 0.3, "text": 0.3}
-# Mean frame difference (0–255, 160 px wide, noise-gated) that counts as "full intensity".
-# Tune after a few real clips: tripod footage of a whole court sits lower than handheld close-ups.
-MOTION_FULL = 6.0
 
-# Instagram Reels / TikTok UI covers these parts of a 9:16 frame (normalised).
-SAFE_TOP, SAFE_BOTTOM, SAFE_RIGHT = 0.12, 0.78, 0.86
 POSITION_BOXES = {  # default overlay boxes (x, y, w, h) when the variant gives only a keyword
-    "top": (0.08, 0.13, 0.76, 0.12),
-    "center": (0.08, 0.44, 0.76, 0.12),
-    "bottom": (0.08, 0.64, 0.76, 0.12),
+    "top": (0.08, 0.15, 0.78, 0.11),
+    "center": (0.08, 0.36, 0.78, 0.11),
+    "bottom": (0.08, 0.52, 0.78, 0.11),
 }
 MOOD_ENERGY = {  # 0 = calm … 1 = intense
     "chill": 0.15, "calm": 0.15, "lofi": 0.15, "emotional": 0.3, "cinematic": 0.4, "funny": 0.45,
@@ -144,15 +138,23 @@ def score_music(v: dict, sig, trends: dict) -> tuple[float, list[str], list[str]
     if not bpm and resolve(music.get("file")) and resolve(music["file"]).exists():
         bpm = estimate_bpm(resolve(music["file"]))
     mood = (music.get("mood") or "").lower()
-    # absolute (not per-clip normalised) motion level + how often action peaks happen
-    motion_abs = float(np.percentile(sig.motion_raw, 75)) / MOTION_FULL if sig.motion_raw.size else 0.0
     rate = action_rate_per_min(sig)
-    energy = float(np.clip(0.6 * min(motion_abs, 1) + 0.4 * min(rate / 60, 1), 0, 1))
+    # the daily batch passes a pool-calibrated energy so planner and critic judge on one scale
+    energy = float(v["energy"]) if v.get("energy") is not None else clip_energy(sig.motion_raw, rate)
 
     fmt = next((f for f in trends.get("formats", []) if f["id"] == v.get("format_id")), None)
     lo, hi = fmt["bpm_range"] if fmt and fmt.get("bpm_range") else target_bpm_range(energy)
     facts = {"clip_energy": round(energy, 2), "action_rate_per_min": round(rate, 1),
              "bpm": bpm, "target_bpm": [lo, hi]}
+
+    if music.get("folder") == "original":  # deliberate court/gym sound, no track
+        loud = float(np.percentile(sig.rms, 75)) if sig.rms.size else 0.0
+        onset_hits = float(np.percentile(sig.onset, 90)) if sig.onset.size else 0.0
+        if loud <= 0.01 and onset_hits <= 0.01:
+            return 2.0, good, fix + ["originální zvuk je prakticky ticho – potřebuje hudbu"], facts
+        good.append("čistý zvuk z kurtu/fitka")
+        fix.append("v IG aplikaci zvaž přidat trending audio potichu pod originální zvuk")
+        return 7.0, good, fix, facts
 
     if not bpm:
         bpm_score = 3.0
@@ -230,9 +232,10 @@ def score_text(v: dict, info, sig) -> tuple[float, list[str], list[str]]:
         txt = (o.get("text") or "").strip()
         x, y, bw, bh = _box(o)
         # safe zones
-        if y < SAFE_TOP or y + bh > SAFE_BOTTOM or x + bw > SAFE_RIGHT:
+        if not box_in_safe_zone((x, y, bw, bh)):
             score -= 2
-            fix.append(f"„{txt[:24]}“ zasahuje pod UI Instagramu (drž se v pásmu {SAFE_TOP:.0%}–{SAFE_BOTTOM:.0%} výšky)")
+            fix.append(f"„{txt[:24]}“ zasahuje pod UI Instagramu "
+                       f"(drž se v pásmu {SAFE_ZONE['top']:.0%}–{SAFE_ZONE['bottom']:.0%} výšky)")
         # size
         font_rel = (o["font_px"] / info.height) if o.get("font_px") and info.height else bh / max(1, txt.count("\n") + 1) * 0.7
         if font_rel < 0.025:
@@ -307,24 +310,6 @@ def critique(v: dict, trends: dict, cache: dict) -> dict:
 # --------------------------------------------------------------------------- telegram
 
 
-def _tg(method: str, fields: dict, file: tuple[str, Path] | None = None) -> None:
-    token = os.environ["TELEGRAM_BOT_TOKEN"]
-    url = f"https://api.telegram.org/bot{token}/{method}"
-    boundary = uuid.uuid4().hex
-    body = bytearray()
-    for k, val in fields.items():
-        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{val}\r\n".encode()
-    if file:
-        name, path = file
-        ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-        body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"; filename=\"{path.name}\"\r\n"
-                 f"Content-Type: {ctype}\r\n\r\n").encode() + path.read_bytes() + b"\r\n"
-    body += f"--{boundary}--\r\n".encode()
-    req = urllib.request.Request(url, data=bytes(body), headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        r.read()
-
-
 def send_telegram(approved: list[dict]) -> None:
     if not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
         print("! TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set – skipping Telegram", file=sys.stderr)
@@ -340,9 +325,9 @@ def send_telegram(approved: list[dict]) -> None:
         video = resolve(v.get("video"))
         try:
             if video and video.exists() and video.stat().st_size < 50 * 1024 * 1024:
-                _tg("sendVideo", {"chat_id": chat, "caption": msg, "supports_streaming": "true"}, ("video", video))
+                tg("sendVideo", {"chat_id": chat, "caption": msg, "supports_streaming": "true"}, ("video", video))
             else:
-                _tg("sendMessage", {"chat_id": chat, "text": msg})
+                tg("sendMessage", {"chat_id": chat, "text": msg})
             print(f"  → Telegram: {v.get('id')}")
         except Exception as e:
             print(f"  ! Telegram failed for {v.get('id')}: {e}", file=sys.stderr)

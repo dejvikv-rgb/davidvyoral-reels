@@ -5,3 +5,10 @@ work/
 __pycache__/
 *.pyc
 .env
+# royalty-free licences usually forbid redistributing the audio file itself → keep tracks out of this public repo
+music/**/*.mp3
+music/**/*.wav
+music/**/*.m4a
+music/**/*.aac
+music/**/*.ogg
+music/**/*.flac

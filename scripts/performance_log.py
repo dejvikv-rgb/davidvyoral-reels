@@ -70,6 +70,15 @@ def _entry(v: dict, run_id: str) -> dict:
         "critic_score": critic.get("score"),
         "critic_subscores": critic.get("subscores"),
         "critic_note": critic.get("note"),
+        # daily batch extras (diversity agent reads these to avoid repeats across days)
+        "theme": v.get("theme"),
+        "source": v.get("source"),
+        "source_start": v.get("source_start"),
+        "source_end": v.get("source_end"),
+        "track_file": music.get("file"),
+        "music_folder": music.get("folder"),
+        "council": v.get("council"),
+        "stage": v.get("stage", "council_approved"),
         "approved": True,
         "published_url": v.get("published_url"),
         # filled in later with `add-metrics` once the Reel has been live a few days
