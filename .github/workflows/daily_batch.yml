@@ -87,8 +87,9 @@ jobs:
       - name: Use assets repo
         if: vars.ASSETS_REPO != ''
         run: |
-          [ -d _assets/input ] && cp -rn _assets/input/. input/ || true
-          [ -d _assets/music ] && cp -rn _assets/music/. music/ || true
+          # assets repo wins (its music/library.json replaces the example one)
+          [ -d _assets/input ] && cp -r _assets/input/. input/ || true
+          [ -d _assets/music ] && cp -r _assets/music/. music/ || true
           rm -rf _assets
 
       # Option B: raw footage and music are NOT in this public repo (GitHub Pages serves it).
