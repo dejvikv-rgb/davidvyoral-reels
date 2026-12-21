@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-12-20T15:05:10+00:00",
-  "week": "2026-W51",
+  "updated_at": "2026-12-21T13:09:17+00:00",
+  "week": "2026-W52",
   "sources": [
     "seed",
-    "history"
+    "history",
+    "google_trends"
   ],
   "summary": null,
   "weekly_focus": {
@@ -42,7 +43,18 @@
     }
   },
   "trending_keywords": {
-    "google_trends_cz": []
+    "google_trends_cz": [
+      "markéta davidová",
+      "2027",
+      "vít rakušan",
+      "ochlazení",
+      "hynek chudárek",
+      "anthropic",
+      "jakub otava",
+      "tomáš chorý",
+      "frankie valli",
+      "princ harry"
+    ]
   },
   "formats": [
     {
@@ -61,7 +73,7 @@
         145
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -80,7 +92,7 @@
         135
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -99,7 +111,7 @@
         100
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -118,7 +130,7 @@
         125
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -137,7 +149,7 @@
         120
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -156,7 +168,7 @@
         150
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -175,7 +187,7 @@
         105
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -194,7 +206,7 @@
         110
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -213,7 +225,7 @@
         120
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     },
     {
@@ -232,7 +244,7 @@
         135
       ],
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "hot": false
     }
   ],
@@ -245,7 +257,7 @@
       "type": "pov",
       "template": "POV: {situace} na písku 🏐",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -257,7 +269,7 @@
       "type": "engagement",
       "template": "Ohodnoť tenhle bod 1–10 👇",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -269,7 +281,7 @@
       "type": "curiosity",
       "template": "Tenhle bod jsme neměli vyhrát…",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -281,7 +293,7 @@
       "type": "curiosity",
       "template": "Počkej na konec 👀",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -293,7 +305,7 @@
       "type": "superlative",
       "template": "Nejtěžší míč, co jsem letos vybral",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -305,7 +317,7 @@
       "type": "story",
       "template": "Když si soupeř myslí, že je to aut…",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -317,7 +329,7 @@
       "type": "curiosity",
       "template": "Wait for the last touch 👀",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -329,7 +341,7 @@
       "type": "engagement",
       "template": "Rate this point 1–10 👇",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -341,7 +353,7 @@
       "type": "story",
       "template": "Tohle nikdo nevidí…",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -353,7 +365,7 @@
       "type": "routine",
       "template": "{cas} budík. Žádné výmluvy.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -365,7 +377,7 @@
       "type": "value",
       "template": "1 cvik, který mi přidal {cislo} cm výskoku",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -377,7 +389,7 @@
       "type": "negative",
       "template": "Chyba, kterou dělá 90 % hráčů při {dovednost}",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -389,7 +401,7 @@
       "type": "contrast",
       "template": "Ráno zkouška z {predmet}, odpoledne turnaj",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -401,7 +413,7 @@
       "type": "contrast",
       "template": "Student financí vs. profi beachvolejbalista: můj den",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -413,7 +425,7 @@
       "type": "question",
       "template": "Jak zvládám vysokou a vrcholový sport zároveň?",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -425,7 +437,7 @@
       "type": "value",
       "template": "Složené úročení funguje i v tréninku",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -437,7 +449,7 @@
       "type": "value",
       "template": "Co mě sport naučil o {tema}",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -449,7 +461,7 @@
       "type": "contrast",
       "template": "Finance exam at 9. Tournament at 3.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -461,7 +473,7 @@
       "type": "contrast",
       "template": "Dopoledne Excel, odpoledne písek",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -473,7 +485,7 @@
       "type": "contrast",
       "template": "VŠE ráno, kurt večer. Každý den.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -485,7 +497,7 @@
       "type": "value",
       "template": "Řízení rizika: na burze i na síti",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -500,7 +512,7 @@
       ],
       "template": "Písek všude. Fakt všude.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -515,7 +527,7 @@
       ],
       "template": "Když trenér řekne „poslední série“…",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -530,7 +542,7 @@
       ],
       "template": "Já vs. vítr na kurtu",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -545,7 +557,7 @@
       ],
       "template": "POV: spoluhráč zavolá „moje!“ a pak…",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -560,7 +572,7 @@
       ],
       "template": "Rozcvička vs. realita",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -575,7 +587,7 @@
       ],
       "template": "POV: podáváš proti slunci",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -590,7 +602,7 @@
       ],
       "template": "Blok, který bolel. Soupeře.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -605,7 +617,7 @@
       ],
       "template": "Smeč z tohohle úhlu 👀",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -620,7 +632,7 @@
       ],
       "template": "Proto dřepuju 3× týdně",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -635,7 +647,7 @@
       ],
       "template": "Zapni si zvuk 🔊",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -650,7 +662,7 @@
       ],
       "template": "Jeden skok. Jeden bod.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -665,7 +677,7 @@
       ],
       "template": "Regenerace je taky trénink",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -680,7 +692,7 @@
       ],
       "template": "Prohra, kterou jsem potřeboval",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -695,7 +707,7 @@
       ],
       "template": "V 6 ráno nikdo netleská. A to je ok.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -710,7 +722,7 @@
       ],
       "template": "Hlava vyhrává víc bodů než ruce",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     },
@@ -725,7 +737,7 @@
       ],
       "template": "Nejlepší doplněk stravy? Spánek.",
       "source": "seed",
-      "last_seen": "2026-W51",
+      "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
     }
