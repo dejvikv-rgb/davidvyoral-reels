@@ -131,6 +131,10 @@ def video_caption(v: dict) -> str:
     else:
         music_line = (f"🎵 {e(m.get('track'))}{e(artist)} · {e(round(m.get('bpm') or 0))} BPM · {e(m.get('mood'))} "
                       f"({e(m.get('folder'))}){' · beat-sync' if v.get('beat_sync') else ''}\n")
+    ig = v.get("ig_sound")
+    if ig:
+        music_line += (f"🎧 Zvuk v IG aplikaci: <b>{e(ig['title'])}</b> – {e(ig.get('artist'))}"
+                       f"{' (' + e(ig['note']) + ')' if ig.get('note') else ''}\n")
     txt = (f"<b>{e(v['id'])} · {e(v.get('theme_label'))}</b>  ({e(v.get('duration_s'))} s)\n"
            f"🎣 <b>{e(v.get('hook'))}</b>\n" + music_line +
            f"🏛 Critic <b>{e(cr.get('score'))}/10</b> (hook {e(sub.get('hook'))} · hudba {e(sub.get('music'))} · "

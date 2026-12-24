@@ -118,6 +118,7 @@ SEED_HOOKS = [
     {"id": "hu_wind_cs", "niche": "beach_volleyball", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Já vs. vítr na kurtu"},
     {"id": "hu_mine_cs", "niche": "beach_volleyball", "lang": "cs", "type": "pov", "themes": ["humor_pov"], "template": "POV: spoluhráč zavolá „moje!“ a pak…"},
     {"id": "hu_warmup_cs", "niche": "athlete", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Rozcvička vs. realita"},
+    {"id": "hu_waterbreak_cs", "niche": "beach_volleyball", "lang": "cs", "type": "pov", "themes": ["humor_pov"], "template": "Jak si trenér představuje pauzu na pití"},
     {"id": "hu_sun_cs", "niche": "beach_volleyball", "lang": "cs", "type": "pov", "themes": ["humor_pov"], "template": "POV: podáváš proti slunci"},
     # action
     {"id": "ac_block_cs", "niche": "beach_volleyball", "lang": "cs", "type": "superlative", "themes": ["action"], "template": "Blok, který bolel. Soupeře."},

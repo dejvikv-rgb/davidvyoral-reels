@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from council.common import (INPUT_DIR, PASS_SCORE, ROOT, THEMES, VIDEO_EXT, WORK_DIR,  # noqa: E402
                             llm_enabled)
 from council.diversity_agent import DiversityAgent, audit  # noqa: E402
-from council.vibe_matcher import MusicLibrary, match  # noqa: E402
+from council.vibe_matcher import MusicLibrary, match, suggest_ig_sound  # noqa: E402
 from council import brand_safety_agent, source_check  # noqa: E402
 from generate_copy import pick_hook, write_copy  # noqa: E402
 from media_analysis import probe  # noqa: E402
@@ -176,6 +176,8 @@ def plan_slot(slot: dict, clip: dict, div: DiversityAgent, lib: MusicLibrary, tr
     v["music"] = dict(m["music"])
     v["music_offset"], v["beat_sync"] = m["offset"], m["beat_sync"]
     v["vibe"] = {k: m[k] for k in ("energy", "folders", "target_bpm", "fit_score", "warnings", "alternates")}
+    v["ig_sound"] = suggest_ig_sound(theme, clip.get("energy", 0.5), div.__dict__.setdefault("ig_used", set()),
+                                     div.today)
     div.reserve(slot["id"], track=v["music"]["file"])
 
     # copy

@@ -122,6 +122,34 @@ def beat_sync_offset(track: dict, peak_rel: float, clip_dur: float) -> float:
     return round(b - peak_rel, 3)
 
 
+def suggest_ig_sound(theme: str, energy: float, used: set[str], today=None) -> dict | None:
+    """Instagram in-app sound to add by hand when publishing (music/ig_sounds.json).
+
+    These are licensed songs from Instagram's music library: they are never rendered
+    into the MP4, only suggested in Telegram, so the licence stays with Instagram."""
+    import datetime as _dt
+
+    sounds = load_json(MUSIC_DIR / "ig_sounds.json", {}).get("sounds", [])
+    today = today or _dt.date.today()
+    folders = allowed_folders(theme, energy)
+
+    def in_season(s: dict) -> bool:
+        win = s.get("season")  # ["12-01", "01-06"] – wraps over new year
+        if not win:
+            return True
+        md = today.strftime("%m-%d")
+        return win[0] <= md <= win[1] if win[0] <= win[1] else (md >= win[0] or md <= win[1])
+
+    cands = [s for s in sounds if s.get("folder") in folders and in_season(s)]
+    cands.sort(key=lambda s: (s["title"] in used, folders.index(s["folder"]),
+                              abs(MOOD_ENERGY.get(s.get("mood", ""), energy) - energy)))
+    if not cands:
+        return None
+    pick = cands[0]
+    used.add(pick["title"])
+    return {k: pick.get(k) for k in ("title", "artist", "folder", "mood", "note")}
+
+
 def match(clip: dict, theme: str, library: MusicLibrary, diversity=None, exclude: set[str] | None = None,
           bpm_range: tuple[float, float] | None = None) -> dict:
     """Pick the best track. `clip` needs energy, duration, peak, start (Highlight Picker entry)."""
