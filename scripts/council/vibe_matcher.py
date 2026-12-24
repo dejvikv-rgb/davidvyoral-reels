@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -68,6 +69,15 @@ def _analyse_track(path: Path) -> dict:
             "beats": [round(float(b), 3) for b in bt], "beat_strength": [round(float(s), 3) for s in strength]}
 
 
+def in_season(item: dict, today) -> bool:
+    """`season`: ["12-01", "01-06"] = only use in this window (may wrap over new year)."""
+    win = item.get("season")
+    if not win:
+        return True
+    md = today.strftime("%m-%d")
+    return win[0] <= md <= win[1] if win[0] <= win[1] else (md >= win[0] or md <= win[1])
+
+
 class MusicLibrary:
     def __init__(self, music_dir: Path = MUSIC_DIR):
         self.dir = music_dir
@@ -89,13 +99,15 @@ class MusicLibrary:
                         print(f"  ! {rel}: {e}", file=sys.stderr)
                         continue
                 m = meta.get(rel, {})
+                if not in_season(m, date.today()):
+                    continue
                 a = cache[key]
                 bpm = m.get("bpm") or a["bpm"]
                 mood = (m.get("mood") or (("hype" if bpm >= 135 else "energetic") if folder == "energy"
                                           else FOLDER_MOOD[folder])).lower()
                 self.tracks.append({"file": str(f.relative_to(music_dir.parent)) if f.is_relative_to(music_dir.parent) else str(f),
                                     "path": str(f), "folder": folder, "track": m.get("title") or f.stem,
-                                    "artist": m.get("artist"), "license": m.get("license"), "source_url": m.get("source"),
+                                    "artist": m.get("artist"), "license": m.get("license"), "source_url": m.get("source"), "ig_only": bool(m.get("ig_only")),
                                     "bpm": float(bpm), "mood": mood, "duration": a["duration"],
                                     "beats": a["beats"], "beat_strength": a["beat_strength"]})
         if dirty:
@@ -133,14 +145,7 @@ def suggest_ig_sound(theme: str, energy: float, used: set[str], today=None) -> d
     today = today or _dt.date.today()
     folders = allowed_folders(theme, energy)
 
-    def in_season(s: dict) -> bool:
-        win = s.get("season")  # ["12-01", "01-06"] – wraps over new year
-        if not win:
-            return True
-        md = today.strftime("%m-%d")
-        return win[0] <= md <= win[1] if win[0] <= win[1] else (md >= win[0] or md <= win[1])
-
-    cands = [s for s in sounds if s.get("folder") in folders and in_season(s)]
+    cands = [s for s in sounds if s.get("folder") in folders and in_season(s, today)]
     cands.sort(key=lambda s: (s["title"] in used, folders.index(s["folder"]),
                               abs(MOOD_ENERGY.get(s.get("mood", ""), energy) - energy)))
     if not cands:
@@ -161,12 +166,12 @@ def match(clip: dict, theme: str, library: MusicLibrary, diversity=None, exclude
     for t in library.tracks:
         if t["folder"] not in folders or t["file"] in exclude:
             continue
+        if t["duration"] < clip.get("duration", 10) + 0.3:
+            continue  # would go silent before the clip ends
         score = 1.5 * folders.index(t["folder"])
         score += bpm_distance(t["bpm"], lo, hi) / 8
         if t["mood"] in MOOD_ENERGY:
             score += 3 * abs(MOOD_ENERGY[t["mood"]] - energy) * (0.5 if theme == "humor_pov" else 1)
-        if t["duration"] < clip.get("duration", 10) + 0.5:
-            score += 50  # too short to cover the clip
         if diversity is not None:
             score += diversity.track_penalty(t["file"])
         ranked.append((round(score, 3), t))
@@ -184,12 +189,13 @@ def match(clip: dict, theme: str, library: MusicLibrary, diversity=None, exclude
     peak_rel = float(clip.get("peak", 0)) - float(clip.get("start", 0))
     sync = bool(THEMES[theme].get("beat_sync")) or energy >= HIGH
     offset = beat_sync_offset(best, peak_rel, clip.get("duration", 10)) if sync else (best["beats"][0] if best["beats"] else 0.0)
+    offset = min(offset, max(0.0, best["duration"] - clip.get("duration", 10) - 0.1))
     warn = []
     if diversity is not None and diversity.track_penalty(best["file"]) >= 10:
         warn.append("knihovna je malá – track se dnes opakuje")
     return {
         "ok": True, "energy": round(energy, 3), "folders": folders, "target_bpm": [lo, hi],
-        "music": {k: best[k] for k in ("file", "path", "folder", "track", "artist", "license", "source_url", "bpm", "mood")},
+        "music": {k: best[k] for k in ("file", "path", "folder", "track", "artist", "license", "source_url", "bpm", "mood", "ig_only")},
         "offset": round(max(0.0, offset), 3), "beat_sync": sync, "fit_score": score, "warnings": warn,
         "alternates": [t["file"] for _, t in ranked[1:4]],
     }

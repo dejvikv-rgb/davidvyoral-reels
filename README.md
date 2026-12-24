@@ -119,6 +119,19 @@ track the Reel keeps its original court/gym sound (loudness-normalised) instead 
 Telegram tells you to add a trending sound in the app; motion energy is calibrated on each day's clip pool so
 tripod and handheld footage both get sorted into the right themes.
 
+### Montage (`scripts/edit_reel.py`)
+
+Cuts several clips into one Reel from a JSON spec: speed, freeze frames, timed texts, 180° rotation and a 9:16 crop that
+follows the red jersey. The result goes through Critic, Brand Safety and QA. Specs live in the private assets repo (`edits/`).
+
+```bash
+INPUT_DIR=../davidvyoral-reels-assets/input MUSIC_DIR=../davidvyoral-reels-assets/music \
+  python scripts/edit_reel.py ../davidvyoral-reels-assets/edits/2026-12-24.json --out work/edits
+```
+
+`music/library.json` flags: `"ig_only": true` marks a guide snippet that must be replaced by the licensed in-app sound before
+publishing (Telegram says so), `"season": ["12-01", "01-06"]` limits a track to that window.
+
 ### One-time setup
 
 1. **Footage + music outside this public repo** – either

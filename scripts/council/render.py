@@ -37,6 +37,8 @@ SIDE = 0.08                          # left margin; right edge stays < SAFE_ZONE
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d]")
 FFMPEG_TIMEOUT = int(os.environ.get("FFMPEG_TIMEOUT", "300"))
 
+TRACK_HZ = 5  # samples per second for the player-following crop
+
 _whisper = None
 
 
@@ -145,9 +147,46 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return head + "\n".join(events) + "\n", overlays
 
 
-def _crop_filter(src_w: int, src_h: int, cx: float) -> str:
+def player_path(clip: Path) -> list[float] | None:
+    """Horizontal position (0–1) of the red training jersey, 5× per second, or None if not visible."""
+    import cv2
+    import numpy as np
+    from scipy.ndimage import gaussian_filter1d
+
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-vf", f"fps={TRACK_HZ},scale=640:360", "-f", "rawvideo",
+                        "-pix_fmt", "bgr24", "-"], capture_output=True, timeout=FFMPEG_TIMEOUT)
+    fr = np.frombuffer(p.stdout, np.uint8)
+    fr = fr[: fr.size // (640 * 360 * 3) * 640 * 360 * 3].reshape(-1, 360, 640, 3)
+    xs, prev = [], None
+    for f in fr:
+        hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+        m = (((hsv[..., 0] < 4) | (hsv[..., 0] > 168)) & (hsv[..., 1] > 120) & (hsv[..., 2] > 60)).astype(np.uint8)
+        n, _, st, c = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)))
+        best = None
+        for k in range(1, n):
+            if st[k, 4] < 40 or st[k, 2] > 5 * st[k, 3]:  # specks, red net tape
+                continue
+            score = st[k, 4] * (np.exp(-((c[k][0] / 640 - prev) / 0.25) ** 2) if prev is not None else 1)
+            if score > 15 and (best is None or score > best[0]):
+                best = (score, c[k][0] / 640)
+        prev = best[1] if best else prev
+        xs.append(best[1] if best else np.nan)
+    a = np.array(xs)
+    ok = ~np.isnan(a)
+    if ok.sum() < max(3, 0.4 * len(a)):
+        return None
+    i = np.arange(len(a))
+    return [round(float(x), 4) for x in gaussian_filter1d(np.interp(i, i[ok], a[ok]), 1.2, mode="nearest")]
+
+
+def _crop_filter(src_w: int, src_h: int, cx: float, path: list[float] | None = None) -> str:
     if src_w / src_h > W / H:  # wider than 9:16 → scale to height, crop around motion
         sw = int(round(src_w * H / src_h / 2) * 2)
+        if path:  # follow the player: piecewise linear pan
+            px = [min(max(x * sw - W / 2, 0), sw - W) for x in path]
+            expr = f"{px[0]:.1f}" + "".join(f"+({b - a:.1f})*clip(t*{TRACK_HZ}-{i}\\,0\\,1)"
+                                            for i, (a, b) in enumerate(zip(px, px[1:])) if abs(b - a) >= 0.1)
+            return f"scale={sw}:{H}:flags=lanczos,crop={W}:{H}:{expr}:0"
         x = int(min(max(cx * sw - W / 2, 0), sw - W))
         return f"scale={sw}:{H}:flags=lanczos,crop={W}:{H}:{x}:0"
     sh = int(round(src_h * W / src_w / 2) * 2)
@@ -162,6 +201,7 @@ def render(clip: Path, out: Path, hook: str, music: Path | None, music_offset: f
     out.parent.mkdir(parents=True, exist_ok=True)
     info, sig = analyse(clip)
     cx = heat_centroid_x(sig.heatmap)
+    path = player_path(clip) if info.width / info.height > W / H else None
     dur = round(info.duration, 3)
     subs = transcribe(clip) if captions and speech == "keep" and info.has_audio else []
     ass, overlays = build_ass(hook, subs, dur)
@@ -169,7 +209,7 @@ def render(clip: Path, out: Path, hook: str, music: Path | None, music_offset: f
     with tempfile.TemporaryDirectory() as tmp:
         ass_path = Path(tmp) / "text.ass"
         ass_path.write_text(ass, encoding="utf-8")
-        vf = (f"{_crop_filter(info.width, info.height, cx)},fps={FPS},setsar=1,"
+        vf = (f"{_crop_filter(info.width, info.height, cx, path)},fps={FPS},setsar=1,"
               f"ass={ass_path.as_posix()},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(clip)]
         orig_vol = 0.0 if speech == "mute" or not info.has_audio else (1.0 if subs or not music else 0.55)
