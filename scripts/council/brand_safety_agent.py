@@ -36,9 +36,9 @@ def _fold(s: str) -> str:
 VULGAR = ["kurv", "pica", "picu", "pici", "kokot", "debil", "hovn", "prdel", "srack", "zmrd", "curak", "mrdk",
           "jebat", "jebe", "fuck", "shit", "bitch", "asshole", "wtf"]
 DISRESPECT = ["lopat", "ubozak", "loser", "noob", "sudi je", "rozhodci je", "zlodej",
-              "smejd", "budizknicemu"]
+              "smejd", "budizknicemu", "idiot", "stupid", "pathetic"]
 SENSITIVE = ["sazk", "sazen", "kasino", "casino", "betting", "tipsport", "fortuna", "chance.cz", "alkohol", "chlast",
-             "opil", "panak", "politik", "volby", "drog", "trava", "doping", "energetak zdarma"]
+             "opil", "panak", "politik", "volby", "drog", "trava", "gambl", "alcohol", "drunk", "beer", "vodka", "politic", "drugs", "doping", "energetak zdarma"]
 CLICHES = ["no pain no gain", "never give up", "nikdy to nevzdavej", "nikdy se nevzdavej", "hard work pays off",
            "tvrda prace se vyplaci", "dream big", "sni ve velkem", "limity jsou jen v hlave", "beast mode",
            "grind never stops", "hustle", "jdi si za svym snem", "bez bolesti", "uspech neni nahoda",
@@ -116,7 +116,7 @@ LLM_SCHEMA = {
         "sponsor_safe": {"type": "boolean"},
         "score": {"type": "integer", "description": "1-10"},
         "issues": {"type": "array", "items": {"type": "string"}},
-        "suggested_hook": {"type": "string", "description": "better Czech hook, max 7 words, no emoji"},
+        "suggested_hook": {"type": "string", "description": "better funny English hook, max 7 words, no emoji"},
     },
     "required": ["natural", "cliche_free", "witty_or_warm", "professional", "sponsor_safe", "score", "issues",
                  "suggested_hook"],
@@ -126,8 +126,8 @@ LLM_SCHEMA = {
 LLM_SYSTEM = (
     "You review Instagram Reel copy for David Vyoral, a Czech professional beach volleyball player who also "
     "studies finance at VŠE. His audience is fans AND potential B2B sponsors for the 2027 season. The tone must be "
-    "natural spoken Czech, witty or warm, never cringe, never cliché motivational-poster language, respectful to "
-    "opponents, referees and partners, and safe for a corporate sponsor to share. Judge strictly; write issues in "
+    "casual native English, troll / self-ironic humour where David is the butt of the joke, never mean, never cringe, never cliché motivational-poster language, respectful to "
+    "opponents, referees and partners, and safe for a corporate sponsor to share. Judge strictly and lower the score when it is not funny; write issues in "
     "Czech, one short sentence each."
 )
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T10:02:57+00:00",
+  "updated_at": "2026-12-24T10:34:57+00:00",
   "week": "2026-W52",
   "sources": [
     "seed",
@@ -743,29 +743,465 @@
       "last_seen": "2026-W52",
       "weight": 1.0,
       "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_pov_you_have_one_job_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: you have one job",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_pov_coach_said_water_bre_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: coach said \"water break\"",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_pov_your_partner_yells_m_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: your partner yells \"mine!\" and stops",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_pov_you_skipped_the_warm_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: you skipped the warm-up",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_pov_you_said_one_last_ba_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: you said \"one last ball\"",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_pov_and_your_brain_leave_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "pov",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "POV: {situation} and your brain leaves",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_me_vs_the_wind_wind_won_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Me vs. the wind. Wind won.",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_expectation_pro_athlete_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Expectation: pro athlete. Reality:",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_sand_me_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Sand: 1. Me: 0.",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_allegedly_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Professional athlete. Allegedly.",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_my_coach_is_typing_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "My coach is typing…",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_nobody_me_at_practice_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Nobody: … Me at practice:",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_this_looked_better_in_my_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "This looked better in my head",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_trust_me_i_m_a_professio_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Trust me, I'm a professional",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "hu_watch_me_overthink_one_b_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "funny",
+      "themes": [
+        "humor_pov"
+      ],
+      "template": "Watch me overthink one ball",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "ac_wait_for_the_part_where_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "Wait for the part where I'm cool",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "ac_coach_use_your_head_me_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "Coach: \"use your head\" Me:",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "ac_this_is_my_serious_face_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "This is my serious face",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "ac_main_character_for_secon_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "Main character for 5 seconds",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "ac_rate_my_decision_making_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "Rate my decision making 1–10",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "ac_i_meant_to_do_that_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "curiosity",
+      "themes": [
+        "action"
+      ],
+      "template": "I meant to do that",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "dc_finance_degree_still_buy_en",
+      "niche": "dual_career",
+      "lang": "en",
+      "type": "contrast",
+      "themes": [
+        "dual_career"
+      ],
+      "template": "Finance degree. Still buying more sand.",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "dc_exam_at_sand_in_my_shoes_en",
+      "niche": "dual_career",
+      "lang": "en",
+      "type": "contrast",
+      "themes": [
+        "dual_career"
+      ],
+      "template": "Exam at 9. Sand in my shoes at 9.",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "dc_me_explaining_to_a_volle_en",
+      "niche": "dual_career",
+      "lang": "en",
+      "type": "contrast",
+      "themes": [
+        "dual_career"
+      ],
+      "template": "Me explaining {subject} to a volleyball",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "dc_my_roi_on_volleyball_vib_en",
+      "niche": "dual_career",
+      "lang": "en",
+      "type": "contrast",
+      "themes": [
+        "dual_career"
+      ],
+      "template": "My ROI on volleyball: vibes",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "mi_recovery_day_my_best_dis_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "routine",
+      "themes": [
+        "mindset"
+      ],
+      "template": "Recovery day. My best discipline.",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "mi_doing_nothing_profession_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "routine",
+      "themes": [
+        "mindset"
+      ],
+      "template": "Doing nothing, professionally",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "mi_my_body_no_my_coach_yes_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "routine",
+      "themes": [
+        "mindset"
+      ],
+      "template": "My body: no. My coach: yes.",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
+    },
+    {
+      "first_seen": "2026-W52",
+      "id": "mi_stretching_thinking_abou_en",
+      "niche": "athlete",
+      "lang": "en",
+      "type": "routine",
+      "themes": [
+        "mindset"
+      ],
+      "template": "Stretching (thinking about food)",
+      "source": "seed",
+      "last_seen": "2026-W52",
+      "weight": 1.0,
+      "stats": null
     }
   ],
   "hashtags": {
     "beach_volleyball": [
       "#beachvolleyball",
-      "#beachvolejbal",
       "#volleyball",
       "#beachvolley",
-      "#sandlife"
+      "#sandlife",
+      "#volleyballhumor"
     ],
     "athlete": [
       "#athlete",
       "#training",
-      "#sportovec",
-      "#trenink",
-      "#ceskysport"
+      "#sportshumor",
+      "#gymhumor",
+      "#athletelife",
+      "#relatable"
     ],
     "dual_career": [
       "#dualcareer",
       "#studentathlete",
       "#student",
       "#finance",
-      "#studiumasport"
+      "#collegehumor"
     ]
   }
 }

@@ -14,6 +14,7 @@ CLI:  python scripts/council/source_check.py input/match.mp4 [start end]
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -23,6 +24,8 @@ from pathlib import Path
 import numpy as np
 
 MIN_CONF = 70
+OCR_TIMEOUT = 8  # s per frame and colour
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")  # callers already run several OCRs in parallel
 
 
 def available() -> bool:
@@ -61,7 +64,18 @@ def ocr_words(img) -> list[str]:
         mask = cv2.morphologyEx(m.astype(np.uint8) * 255, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
         if mask.mean() < 0.3:  # almost nothing of that colour
             continue
-        d = pytesseract.image_to_data(255 - mask, config="--psm 11", output_type=pytesseract.Output.DICT)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(mask)
+        h = st[:, cv2.CC_STAT_HEIGHT]
+        glyph = (h >= 9) & (h <= 160) & (st[:, cv2.CC_STAT_AREA] >= 25)  # caption-sized letters only
+        glyph[0] = False
+        if not 3 <= glyph.sum() <= 250:  # nothing, or a texture (sand, net) – OCR would choke on it
+            continue
+        mask = np.where(glyph[lab], 255, 0).astype(np.uint8)
+        try:
+            d = pytesseract.image_to_data(255 - mask, config="--psm 11", output_type=pytesseract.Output.DICT,
+                                          timeout=OCR_TIMEOUT)
+        except RuntimeError:  # timed out → certainly not a clean caption
+            continue
         for w, c in zip(d["text"], d["conf"]):
             w = w.strip()
             if float(c) >= MIN_CONF and len(re.findall(r"[^\W\d_]", w)) >= 3:

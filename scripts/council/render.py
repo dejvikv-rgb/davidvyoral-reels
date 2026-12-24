@@ -10,7 +10,7 @@
 
 Writes <out>.mp4 and <out>.overlays.json (text boxes, read by Critic + QA).
 
-The FFmpeg path is the default and needs nothing but ffmpeg + DejaVu fonts. A
+The FFmpeg path is the default and needs nothing but ffmpeg (font in assets/fonts). A
 Remotion template can replace `render()` later as long as it writes the same
 two files.
 """
@@ -26,10 +26,12 @@ import textwrap
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from council.common import REEL_LANG  # noqa: E402
 from media_analysis import SAFE_ZONE, analyse, heat_centroid_x  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-FONT = os.environ.get("REEL_FONT", "DejaVu Sans")
+FONTS = Path(__file__).resolve().parents[2] / "assets" / "fonts"
+FONT = os.environ.get("REEL_FONT", "Montserrat ExtraBold")
 HOOK_PX, SUB_PX = 76, 58
 HOOK_TOP = 0.155                     # top of hook box (safe zone starts at 0.14)
 SUB_BOTTOM = SAFE_ZONE["bottom"] - 0.03  # subtitles end above the caption/CTA UI
@@ -60,6 +62,7 @@ def transcribe(clip: Path) -> list[dict]:
         _whisper = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8",
                                 cpu_threads=int(os.environ.get("WHISPER_THREADS", "2")))
     segs, _ = _whisper.transcribe(str(clip), language=os.environ.get("WHISPER_LANG", "cs"), vad_filter=True,
+                                  task="translate" if REEL_LANG == "en" else "transcribe",  # Czech speech → English subtitles
                                   beam_size=1, condition_on_previous_text=False)
     out = []
     for s in segs:
@@ -210,7 +213,7 @@ def render(clip: Path, out: Path, hook: str, music: Path | None, music_offset: f
         ass_path = Path(tmp) / "text.ass"
         ass_path.write_text(ass, encoding="utf-8")
         vf = (f"{_crop_filter(info.width, info.height, cx, path)},fps={FPS},setsar=1,"
-              f"ass={ass_path.as_posix()},format=yuv420p")
+              f"ass={ass_path.as_posix()}:fontsdir={FONTS.as_posix()},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(clip)]
         orig_vol = 0.0 if speech == "mute" or not info.has_audio else (1.0 if subs or not music else 0.55)
         music_vol = 0.45 if subs else 0.9

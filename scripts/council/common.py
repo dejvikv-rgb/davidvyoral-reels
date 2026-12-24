@@ -29,33 +29,40 @@ PASS_SCORE = 7
 # niches      – trends.json niches to draw hooks / hashtags from
 THEMES: dict[str, dict] = {
     "humor_pov": {
-        "label": "Humor / POV", "quota": 3, "energy": (0.15, 0.9), "ideal": 0.5,
+        "label": "Humor / POV", "quota": 6, "energy": (0.15, 0.9), "ideal": 0.5,
         "tags": ["funny", "training", "pov", "sand"], "music": ["meme_funny", "chill_pov", "energy"],
         "hook_types": ["pov", "funny"], "niches": ["beach_volleyball", "athlete"],
         "formats": ["expectation_reality", "pov_rally", "rate_the_point"],
     },
     "action": {
-        "label": "Akce / smeč / blok / fitko", "quota": 3, "energy": (0.45, 1.0), "ideal": 1.0,
+        "label": "Akce s vtipem", "quota": 2, "energy": (0.45, 1.0), "ideal": 1.0,
         "tags": ["match", "gym", "training", "action"], "music": ["energy"],
         "hook_types": ["superlative", "curiosity", "engagement"], "niches": ["beach_volleyball", "athlete"],
         "formats": ["slowmo_impact", "training_beat_cuts", "pov_rally"], "beat_sync": True,
     },
     "dual_career": {
-        "label": "Dual Career (VŠE × sport)", "quota": 2, "energy": (0.0, 0.85), "ideal": 0.4,
+        "label": "Škola × sport (vtipně)", "quota": 1, "energy": (0.0, 0.85), "ideal": 0.4,
         "tags": ["campus", "school", "vse", "study", "dual_career"], "music": ["chill_pov", "meme_funny", "energy"],
         "hook_types": ["contrast", "value", "question"], "niches": ["dual_career"],
         "formats": ["day_split", "finance_x_sport", "exam_vs_tournament"],
     },
     "mindset": {
-        "label": "Motivace / regenerace / mindset", "quota": 2, "energy": (0.0, 0.7), "ideal": 0.25,
+        "label": "Regenerace (vtipně)", "quota": 1, "energy": (0.0, 0.7), "ideal": 0.25,
         "tags": ["recovery", "mindset", "sunset", "training"], "music": ["chill_pov", "energy"],
         "hook_types": ["story", "routine", "value"], "niches": ["athlete"],
         "formats": ["nobody_sees", "micro_tip"],
     },
 }
 
+# language of hooks, captions and subtitles ("en" or "cs"); the account posts in English
+REEL_LANG = os.environ.get("REEL_LANG", "en")
+TONE = ("Troll / meme humour: dry, self-ironic, internet-native, David is always the butt of the joke. "
+        "No grind, no motivational talk, no hype.")
+
 # values for {placeholders} in hook templates
 PLACEHOLDERS = {
+    "situation": ["match point", "a tiebreak", "20:20 in the set"],
+    "subject": ["accounting", "macroeconomics", "corporate finance", "statistics"],
     "situace": ["match point", "tiebreak", "první trénink po zimě", "turnaj v 35 °C", "set za stavu 20:20"],
     "predmet": ["účetnictví", "makroekonomie", "korporátních financí", "statistiky", "investic"],
     "skola": ["VŠE", "zkouškové"],
@@ -67,9 +74,10 @@ PLACEHOLDERS = {
 }
 
 
-def theme_hooks(theme: str, trends: dict, lang: str = "cs") -> list[dict]:
+def theme_hooks(theme: str, trends: dict, lang: str | None = None) -> list[dict]:
     """Hook templates from trends.json that fit a daily theme, best-ranked first."""
     cfg = THEMES[theme]
+    lang = lang or REEL_LANG
     out = []
     for h in trends.get("hook_templates", []):
         if h.get("lang", "cs") != lang:

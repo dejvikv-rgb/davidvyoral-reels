@@ -132,6 +132,12 @@ INPUT_DIR=../davidvyoral-reels-assets/input MUSIC_DIR=../davidvyoral-reels-asset
 `music/library.json` flags: `"ig_only": true` marks a guide snippet that must be replaced by the licensed in-app sound before
 publishing (Telegram says so), `"season": ["12-01", "01-06"]` limits a track to that window.
 
+### Language and tone
+
+Hooks, captions and subtitles are English troll / self-ironic humour (`REEL_LANG=en`, `TONE` in `scripts/council/common.py`);
+set `REEL_LANG=cs` for the Czech hooks. Mix per day: 6 humour, 2 action, 1 student life, 1 recovery. Czech speech is
+translated to English subtitles by Whisper.
+
 ### One-time setup
 
 1. **Footage + music outside this public repo** – either

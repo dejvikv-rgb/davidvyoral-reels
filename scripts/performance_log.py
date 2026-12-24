@@ -75,6 +75,7 @@ def _entry(v: dict, run_id: str) -> dict:
         "source": v.get("source"),
         "source_start": v.get("source_start"),
         "source_end": v.get("source_end"),
+        "extra_sources": v.get("extra_sources") or [],  # montage: [[source, start, end], …]
         "track_file": music.get("file"),
         "music_folder": music.get("folder"),
         "council": v.get("council"),

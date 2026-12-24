@@ -2,130 +2,28 @@
   "version": 1,
   "entries": [
     {
-      "id": "edit-2026-12-24:E01",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E01",
-      "niche": null,
-      "mood": "hype",
-      "bpm": 144,
-      "track": "Pressure",
-      "hook": "Kde mě najdeš mimo sezónu? Všude.",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 16.33,
-      "video": "work/edits/E01.mp4",
-      "source_clip": "work/edits/E01.mp4",
-      "critic_score": 8,
-      "critic_subscores": {
-        "hook": 7.5,
-        "music": 9.7,
-        "text": 8.5
-      },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „Kde mě najdeš mimo sezónu? Všude.“, 144 BPM sedí na tempo klipu (120–150). Drobnost: řádek má 33 znaků – zalom na ≤ 32.",
-      "theme": "mindset",
-      "source": "input/training/smycka_hala.mov",
-      "source_start": 0,
-      "source_end": 6.4,
-      "track_file": "music/energy/pressure.m4a",
-      "music_folder": "energy",
-      "council": {
-        "critic": {
-          "score": 8,
-          "subscores": {
-            "hook": 7.5,
-            "music": 9.7,
-            "text": 8.5
-          },
-          "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „Kde mě najdeš mimo sezónu? Všude.“, 144 BPM sedí na tempo klipu (120–150). Drobnost: řádek má 33 znaků – zalom na ≤ 32.",
-          "strengths": [
-            "akce hned v prvních 2 s",
-            "úderný hook „Kde mě najdeš mimo sezónu? Všude.“",
-            "144 BPM sedí na tempo klipu (120–150)",
-            "nálada „hype“ odpovídá energii záběru",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "řádek má 33 znaků – zalom na ≤ 32"
-          ],
-          "facts": {
-            "clip_energy": 0.89,
-            "action_rate_per_min": 43.9,
-            "bpm": 144,
-            "target_bpm": [
-              120,
-              150
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 10.0,
-          "hard_fails": [],
-          "issues": [],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [
-            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
-          ],
-          "facts": {
-            "duration": 16.33,
-            "size_mb": 33.98,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -13.1,
-            "max_db": -1.4,
-            "black_s": 0,
-            "hook_ocr": false
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      }
-    },
-    {
       "id": "edit-2026-12-24:E02",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
+      "logged_at": "2026-12-24T10:43:56+00:00",
       "run_id": "edit-2026-12-24",
       "variant_id": "E02",
       "niche": null,
       "mood": "funny",
       "bpm": 129,
       "track": "Fun, Fun, Fun",
-      "hook": "Santa v Česku nemá práci. Tak šel do fitka.",
+      "hook": "What Santa does the other 364 days",
       "hook_template_id": null,
       "format_id": null,
       "duration_s": 8.2,
       "video": "work/edits/E02.mp4",
       "source_clip": "work/edits/E02.mp4",
-      "critic_score": 7,
+      "critic_score": 8,
       "critic_subscores": {
-        "hook": 4.9,
+        "hook": 7.3,
         "music": 8.3,
         "text": 8.5
       },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), dobře čitelné v 9:16. Drobnost: hook má 9 slov – zkrať na ≤ 7.",
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), dobře čitelné v 9:16. Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
       "theme": "humor_pov",
       "source": "input/gym/santa_bench_celek.mov",
       "source_start": 1.0,
@@ -134,23 +32,21 @@
       "music_folder": "meme_funny",
       "council": {
         "critic": {
-          "score": 7,
+          "score": 8,
           "subscores": {
-            "hook": 4.9,
+            "hook": 7.3,
             "music": 8.3,
             "text": 8.5
           },
-          "note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), dobře čitelné v 9:16. Drobnost: hook má 9 slov – zkrať na ≤ 7.",
+          "note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), dobře čitelné v 9:16. Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
           "strengths": [
             "akce hned v prvních 2 s",
             "129 BPM sedí na tempo klipu (120–150)",
             "dobře čitelné v 9:16"
           ],
           "fixes": [
-            "hook má 9 slov – zkrať na ≤ 7",
-            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
             "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track",
-            "řádek má 43 znaků – zalom na ≤ 32"
+            "řádek má 34 znaků – zalom na ≤ 32"
           ],
           "facts": {
             "clip_energy": 0.67,
@@ -178,7 +74,7 @@
           "warnings": [],
           "facts": {
             "duration": 8.2,
-            "size_mb": 15.72,
+            "size_mb": 15.7,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -202,119 +98,41 @@
         "comments": null,
         "shares": null,
         "saves": null
-      }
-    },
-    {
-      "id": "edit-2026-12-24:E03",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E03",
-      "niche": null,
-      "mood": "emotional",
-      "bpm": 74,
-      "track": "Значит (feat. Аня Захарова)",
-      "hook": "Dárky se samy neunesou",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 8.07,
-      "video": "work/edits/E03.mp4",
-      "source_clip": "work/edits/E03.mp4",
-      "critic_score": 7,
-      "critic_subscores": {
-        "hook": 4.1,
-        "music": 7.7,
-        "text": 10.0
       },
-      "critic_note": "Doporučuji: 74 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 7.1 s – ořízni začátek o ~5.9 s.",
-      "theme": "humor_pov",
-      "source": "input/gym/santa_triceps.mov",
-      "source_start": 1.2,
-      "source_end": 2.68,
-      "track_file": "music/chill_pov/znachit.m4a",
-      "music_folder": "chill_pov",
-      "council": {
-        "critic": {
-          "score": 7,
-          "subscores": {
-            "hook": 4.1,
-            "music": 7.7,
-            "text": 10.0
-          },
-          "note": "Doporučuji: 74 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 7.1 s – ořízni začátek o ~5.9 s.",
-          "strengths": [
-            "74 BPM sedí na tempo klipu (120–150)",
-            "text nezakrývá hlavní akci",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "nejsilnější moment je až v 7.1 s – ořízni začátek o ~5.9 s",
-            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
-            "hudba „emotional“ je klidnější než akce v klipu – zvol energičtější track"
-          ],
-          "facts": {
-            "clip_energy": 0.59,
-            "action_rate_per_min": 14.8,
-            "bpm": 74,
-            "target_bpm": [
-              120,
-              150
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 10.0,
-          "hard_fails": [],
-          "issues": [],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [],
-          "facts": {
-            "duration": 8.07,
-            "size_mb": 14.11,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -15.2,
-            "max_db": -1.7,
-            "black_s": 0,
-            "hook_ocr": true
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      }
+      "extra_sources": [
+        [
+          "input/funny/smycka_fitko_santa.mov",
+          2.45,
+          3.35
+        ],
+        [
+          "input/funny/smycka_fitko_santa.mov",
+          0.35,
+          1.8
+        ],
+        [
+          "input/gym/santa_bench_celek.mov",
+          7.0,
+          9.6
+        ],
+        [
+          "input/funny/smycka_fitko_santa.mov",
+          2.45,
+          3.35
+        ]
+      ]
     },
     {
       "id": "edit-2026-12-24:E04",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
+      "logged_at": "2026-12-24T10:43:56+00:00",
       "run_id": "edit-2026-12-24",
       "variant_id": "E04",
       "niche": null,
       "mood": "aggressive",
       "bpm": 96,
       "track": "No Church In The Wild",
-      "hook": "Tohle v highlightech neuvidíš",
+      "hook": "When coach says \"last sprint\"",
       "hook_template_id": null,
       "format_id": null,
       "duration_s": 13.23,
@@ -322,12 +140,12 @@
       "source_clip": "work/edits/E04.mp4",
       "critic_score": 7,
       "critic_subscores": {
-        "hook": 6.8,
+        "hook": 6.9,
         "music": 2.6,
         "text": 10.0
       },
-      "critic_note": "Doporučuji: úderný hook „Tohle v highlightech neuvidíš“, nálada „aggressive“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s.",
-      "theme": "action",
+      "critic_note": "Doporučuji: úderný hook „When coach says \"last sprint\"“, nálada „aggressive“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s.",
+      "theme": "humor_pov",
       "source": "input/training/pisek_sprinty_2.mp4",
       "source_start": 41.3,
       "source_end": 43.25,
@@ -337,14 +155,15 @@
         "critic": {
           "score": 7,
           "subscores": {
-            "hook": 6.8,
+            "hook": 6.9,
             "music": 2.6,
             "text": 10.0
           },
-          "note": "Doporučuji: úderný hook „Tohle v highlightech neuvidíš“, nálada „aggressive“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s.",
+          "note": "Doporučuji: úderný hook „When coach says \"last sprint\"“, nálada „aggressive“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s.",
           "strengths": [
-            "úderný hook „Tohle v highlightech neuvidíš“",
+            "úderný hook „When coach says \"last sprint\"“",
             "nálada „aggressive“ odpovídá energii záběru",
+            "text nezakrývá hlavní akci",
             "dobře čitelné v 9:16"
           ],
           "fixes": [
@@ -374,12 +193,10 @@
         "qa": {
           "passed": true,
           "errors": [],
-          "warnings": [
-            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
-          ],
+          "warnings": [],
           "facts": {
             "duration": 13.23,
-            "size_mb": 8.61,
+            "size_mb": 8.65,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -390,7 +207,7 @@
             "mean_db": -15.3,
             "max_db": -4.3,
             "black_s": 0,
-            "hook_ocr": false
+            "hook_ocr": true
           }
         }
       },
@@ -403,62 +220,111 @@
         "comments": null,
         "shares": null,
         "saves": null
-      }
+      },
+      "extra_sources": [
+        [
+          "input/training/pisek_sprinty_3.mp4",
+          12.75,
+          14.2
+        ],
+        [
+          "input/training/pisek_sprinty_1.mp4",
+          17.3,
+          19.2
+        ],
+        [
+          "input/training/pisek_sprinty_5.mp4",
+          11.6,
+          13.55
+        ],
+        [
+          "input/training/pisek_sprinty_3.mp4",
+          34.2,
+          36.15
+        ],
+        [
+          "input/training/pisek_sprinty_5.mp4",
+          66.6,
+          68.43
+        ],
+        [
+          "input/training/pisek_sprinty_2.mp4",
+          14.6,
+          16.5
+        ]
+      ]
     },
     {
-      "id": "edit-2026-12-24:E05",
+      "id": "edit-2026-12-24:E05v2",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
+      "logged_at": "2026-12-24T11:10:36+00:00",
       "run_id": "edit-2026-12-24",
-      "variant_id": "E05",
+      "variant_id": "E05v2",
       "niche": null,
       "mood": "emotional",
       "bpm": 123,
       "track": "Oogway Ascends",
-      "hook": "Obrana obličejem se taky počítá",
+      "hook": "Coach: \"use your head\" Me:",
       "hook_template_id": null,
       "format_id": null,
-      "duration_s": 7.87,
-      "video": "work/edits/E05.mp4",
-      "source_clip": "work/edits/E05.mp4",
-      "critic_score": 7,
+      "duration_s": 7.57,
+      "video": "work/edits/E05v2.mp4",
+      "source_clip": "work/edits/E05v2.mp4",
+      "critic_score": 9,
       "critic_subscores": {
-        "hook": 6.6,
-        "music": 4.9,
+        "hook": 8.2,
+        "music": 9.7,
         "text": 10.0
       },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, nálada „emotional“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „Coach: \"use your head\" Me:“, 123 BPM sedí na tempo klipu (100–125).",
       "theme": "humor_pov",
       "source": "input/match/hala_zasah.mp4",
-      "source_start": 12.1,
-      "source_end": 17.6,
+      "source_start": 13.0,
+      "source_end": 17.0,
+      "extra_sources": [
+        [
+          "input/match/hala_zasah.mp4",
+          9.6,
+          11.15
+        ],
+        [
+          "input/match/hala_zasah.mp4",
+          11.15,
+          11.3
+        ],
+        [
+          "input/match/hala_zasah.mp4",
+          11.3,
+          12.3
+        ]
+      ],
       "track_file": "music/chill_pov/oogway_ascends.m4a",
       "music_folder": "chill_pov",
       "council": {
         "critic": {
-          "score": 7,
+          "score": 9,
           "subscores": {
-            "hook": 6.6,
-            "music": 4.9,
+            "hook": 8.2,
+            "music": 9.7,
             "text": 10.0
           },
-          "note": "Doporučuji: akce hned v prvních 2 s, nálada „emotional“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
+          "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „Coach: \"use your head\" Me:“, 123 BPM sedí na tempo klipu (100–125).",
           "strengths": [
             "akce hned v prvních 2 s",
+            "úderný hook „Coach: \"use your head\" Me:“",
+            "123 BPM sedí na tempo klipu (100–125)",
             "nálada „emotional“ odpovídá energii záběru",
+            "text nezakrývá hlavní akci",
             "dobře čitelné v 9:16"
           ],
-          "fixes": [
-            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
-            "123 BPM mimo cíl 80–105 pro toto tempo klipu"
-          ],
+          "fixes": [],
           "facts": {
-            "clip_energy": 0.23,
-            "action_rate_per_min": 15.2,
+            "clip_energy": 0.27,
+            "action_rate_per_min": 15.8,
             "bpm": 123,
             "target_bpm": [
-              80,
-              105
+              100,
+              125
             ]
           }
         },
@@ -477,8 +343,8 @@
           "errors": [],
           "warnings": [],
           "facts": {
-            "duration": 7.87,
-            "size_mb": 4.11,
+            "duration": 7.57,
+            "size_mb": 4.52,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -486,8 +352,8 @@
             "pix_fmt": "yuv420p",
             "acodec": "aac",
             "sample_rate": 48000,
-            "mean_db": -16.8,
-            "max_db": -2.2,
+            "mean_db": -16.6,
+            "max_db": -2.1,
             "black_s": 0,
             "hook_ocr": true
           }
@@ -505,57 +371,63 @@
       }
     },
     {
-      "id": "edit-2026-12-24:E06",
+      "id": "edit-2026-12-24:E06v2",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
+      "logged_at": "2026-12-24T11:10:36+00:00",
       "run_id": "edit-2026-12-24",
-      "variant_id": "E06",
+      "variant_id": "E06v2",
       "niche": null,
       "mood": "energetic",
       "bpm": 83,
       "track": "I Get Up",
-      "hook": "Tvrdě, nebo lob? Máš půl vteřiny.",
+      "hook": "POV: you have one job",
       "hook_template_id": null,
       "format_id": null,
       "duration_s": 9.13,
-      "video": "work/edits/E06.mp4",
-      "source_clip": "work/edits/E06.mp4",
-      "critic_score": 7,
+      "video": "work/edits/E06v2.mp4",
+      "source_clip": "work/edits/E06v2.mp4",
+      "critic_score": 8,
       "critic_subscores": {
-        "hook": 7.0,
-        "music": 4.4,
-        "text": 8.5
+        "hook": 7.5,
+        "music": 5.9,
+        "text": 10.0
       },
-      "critic_note": "Doporučuji: úderný hook „Tvrdě, nebo lob? Máš půl vteřiny.“, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s.",
-      "theme": "action",
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „POV: you have one job“, nálada „energetic“ odpovídá energii záběru. Drobnost: 83 BPM mimo cíl 120–150 pro toto tempo klipu.",
+      "theme": "humor_pov",
       "source": "input/match/hala_vymena_sit.mov",
       "source_start": 4.95,
       "source_end": 8.7,
+      "extra_sources": [
+        [
+          "input/match/hala_vymena_sit.mov",
+          1.25,
+          4.95
+        ]
+      ],
       "track_file": "music/energy/i_get_up.m4a",
       "music_folder": "energy",
       "council": {
         "critic": {
-          "score": 7,
+          "score": 8,
           "subscores": {
-            "hook": 7.0,
-            "music": 4.4,
-            "text": 8.5
+            "hook": 7.5,
+            "music": 5.9,
+            "text": 10.0
           },
-          "note": "Doporučuji: úderný hook „Tvrdě, nebo lob? Máš půl vteřiny.“, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s.",
+          "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „POV: you have one job“, nálada „energetic“ odpovídá energii záběru. Drobnost: 83 BPM mimo cíl 120–150 pro toto tempo klipu.",
           "strengths": [
-            "úderný hook „Tvrdě, nebo lob? Máš půl vteřiny.“",
+            "akce hned v prvních 2 s",
+            "úderný hook „POV: you have one job“",
             "nálada „energetic“ odpovídá energii záběru",
             "text nezakrývá hlavní akci",
             "dobře čitelné v 9:16"
           ],
           "fixes": [
-            "nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s",
-            "83 BPM mimo cíl 120–150 pro toto tempo klipu",
-            "řádek má 33 znaků – zalom na ≤ 32"
+            "83 BPM mimo cíl 120–150 pro toto tempo klipu"
           ],
           "facts": {
-            "clip_energy": 0.55,
-            "action_rate_per_min": 32.6,
+            "clip_energy": 0.73,
+            "action_rate_per_min": 26.1,
             "bpm": 83,
             "target_bpm": [
               120,
@@ -579,7 +451,7 @@
           "warnings": [],
           "facts": {
             "duration": 9.13,
-            "size_mb": 5.74,
+            "size_mb": 5.95,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -606,156 +478,89 @@
       }
     },
     {
-      "id": "edit-2026-12-24:E07",
+      "id": "edit-2026-12-24:E10",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
+      "logged_at": "2026-12-24T11:10:36+00:00",
       "run_id": "edit-2026-12-24",
-      "variant_id": "E07",
+      "variant_id": "E10",
       "niche": null,
-      "mood": "chill",
-      "bpm": 117,
-      "track": "Lovesick",
-      "hook": "Léto vidí každý. Zimu jen písek.",
+      "mood": "hype",
+      "bpm": 144,
+      "track": "Pressure",
+      "hook": "Do you feel the pressure?",
       "hook_template_id": null,
       "format_id": null,
-      "duration_s": 9.17,
-      "video": "work/edits/E07.mp4",
-      "source_clip": "work/edits/E07.mp4",
+      "duration_s": 13.17,
+      "video": "work/edits/E10.mp4",
+      "source_clip": "work/edits/E10.mp4",
       "critic_score": 8,
       "critic_subscores": {
-        "hook": 6.7,
-        "music": 8.8,
+        "hook": 7.0,
+        "music": 8.5,
         "text": 10.0
       },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, 117 BPM sedí na tempo klipu (100–125), nálada „chill“ odpovídá energii záběru. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
-      "theme": "mindset",
-      "source": "input/training/pisek_kuzely_a_vydychavani.mp4",
-      "source_start": 242,
-      "source_end": 248,
-      "track_file": "music/chill_pov/lovesick.m4a",
-      "music_folder": "chill_pov",
+      "critic_note": "Doporučuji: úderný hook „Do you feel the pressure?“, 144 BPM sedí na tempo klipu (120–150), nálada „hype“ odpovídá energii záběru. Drobnost: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s.",
+      "theme": "humor_pov",
+      "source": "input/training/smycka_hala.mov",
+      "source_start": 2.0,
+      "source_end": 5.0,
+      "extra_sources": [
+        [
+          "input/training/smycka_hala.mov",
+          0.85,
+          1.5
+        ],
+        [
+          "input/training/smycka_oval_2.mov",
+          3.5,
+          4.75
+        ],
+        [
+          "input/match/hala_zasah.mp4",
+          13.0,
+          15.1
+        ],
+        [
+          "input/match/hala_zasah.mp4",
+          10.95,
+          11.6
+        ],
+        [
+          "input/funny/telefon_v_pisku.mov",
+          14.0,
+          15.4
+        ],
+        [
+          "input/match/hala_zasah.mp4",
+          15.2,
+          17.4
+        ]
+      ],
+      "track_file": "music/energy/pressure.m4a",
+      "music_folder": "energy",
       "council": {
         "critic": {
           "score": 8,
           "subscores": {
-            "hook": 6.7,
-            "music": 8.8,
+            "hook": 7.0,
+            "music": 8.5,
             "text": 10.0
           },
-          "note": "Doporučuji: akce hned v prvních 2 s, 117 BPM sedí na tempo klipu (100–125), nálada „chill“ odpovídá energii záběru. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
+          "note": "Doporučuji: úderný hook „Do you feel the pressure?“, 144 BPM sedí na tempo klipu (120–150), nálada „hype“ odpovídá energii záběru. Drobnost: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s.",
           "strengths": [
-            "akce hned v prvních 2 s",
-            "117 BPM sedí na tempo klipu (100–125)",
-            "nálada „chill“ odpovídá energii záběru",
+            "úderný hook „Do you feel the pressure?“",
+            "144 BPM sedí na tempo klipu (120–150)",
+            "nálada „hype“ odpovídá energii záběru",
             "text nezakrývá hlavní akci",
             "dobře čitelné v 9:16"
           ],
           "fixes": [
-            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')"
+            "nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s"
           ],
           "facts": {
-            "clip_energy": 0.29,
-            "action_rate_per_min": 26.1,
-            "bpm": 117,
-            "target_bpm": [
-              100,
-              125
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 10.0,
-          "hard_fails": [],
-          "issues": [],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [],
-          "facts": {
-            "duration": 9.17,
-            "size_mb": 3.59,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -16.7,
-            "max_db": -2.1,
-            "black_s": 0,
-            "hook_ocr": true
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      }
-    },
-    {
-      "id": "edit-2026-12-24:E08",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E08",
-      "niche": null,
-      "mood": "chill",
-      "bpm": 103,
-      "track": "Larp",
-      "hook": "POV: jsi můj telefon na tréninku",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 6.6,
-      "video": "work/edits/E08.mp4",
-      "source_clip": "work/edits/E08.mp4",
-      "critic_score": 7,
-      "critic_subscores": {
-        "hook": 8.3,
-        "music": 1.8,
-        "text": 10.0
-      },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „POV: jsi můj telefon na tréninku“, dobře čitelné v 9:16. Drobnost: 103 BPM mimo cíl 120–150 pro toto tempo klipu.",
-      "theme": "humor_pov",
-      "source": "input/funny/telefon_v_pisku.mov",
-      "source_start": 10.4,
-      "source_end": 12.4,
-      "track_file": "music/chill_pov/larp.m4a",
-      "music_folder": "chill_pov",
-      "council": {
-        "critic": {
-          "score": 7,
-          "subscores": {
-            "hook": 8.3,
-            "music": 1.8,
-            "text": 10.0
-          },
-          "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „POV: jsi můj telefon na tréninku“, dobře čitelné v 9:16. Drobnost: 103 BPM mimo cíl 120–150 pro toto tempo klipu.",
-          "strengths": [
-            "akce hned v prvních 2 s",
-            "úderný hook „POV: jsi můj telefon na tréninku“",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "103 BPM mimo cíl 120–150 pro toto tempo klipu",
-            "hudba „chill“ je klidnější než akce v klipu – zvol energičtější track"
-          ],
-          "facts": {
-            "clip_energy": 0.78,
-            "action_rate_per_min": 27.3,
-            "bpm": 103,
+            "clip_energy": 0.66,
+            "action_rate_per_min": 13.6,
+            "bpm": 144,
             "target_bpm": [
               120,
               150
@@ -777,8 +582,8 @@
           "errors": [],
           "warnings": [],
           "facts": {
-            "duration": 6.6,
-            "size_mb": 6.26,
+            "duration": 13.17,
+            "size_mb": 12.84,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -786,107 +591,7 @@
             "pix_fmt": "yuv420p",
             "acodec": "aac",
             "sample_rate": 48000,
-            "mean_db": -14.0,
-            "max_db": -1.3,
-            "black_s": 0,
-            "hook_ocr": true
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      }
-    },
-    {
-      "id": "edit-2026-12-24:E09",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:31:36+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E09",
-      "niche": null,
-      "mood": "funny",
-      "bpm": 70,
-      "track": "původní zvuk z reelu mylana.byrd",
-      "hook": "POV: trenér vyhlásil pauzu na pití",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 5.5,
-      "video": "work/edits/E09.mp4",
-      "source_clip": "work/edits/E09.mp4",
-      "critic_score": 8,
-      "critic_subscores": {
-        "hook": 7.5,
-        "music": 7.1,
-        "text": 8.5
-      },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „POV: trenér vyhlásil pauzu na pití“, 70 BPM sedí na tempo klipu (120–150). Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
-      "theme": "humor_pov",
-      "source": "input/training/pisek_sprinty_3.mp4",
-      "source_start": 63.6,
-      "source_end": 65.75,
-      "track_file": "music/meme_funny/mylana_byrd.m4a",
-      "music_folder": "meme_funny",
-      "council": {
-        "critic": {
-          "score": 8,
-          "subscores": {
-            "hook": 7.5,
-            "music": 7.1,
-            "text": 8.5
-          },
-          "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „POV: trenér vyhlásil pauzu na pití“, 70 BPM sedí na tempo klipu (120–150). Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
-          "strengths": [
-            "akce hned v prvních 2 s",
-            "úderný hook „POV: trenér vyhlásil pauzu na pití“",
-            "70 BPM sedí na tempo klipu (120–150)",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track",
-            "řádek má 34 znaků – zalom na ≤ 32"
-          ],
-          "facts": {
-            "clip_energy": 0.82,
-            "action_rate_per_min": 32.7,
-            "bpm": 70,
-            "target_bpm": [
-              120,
-              150
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 10.0,
-          "hard_fails": [],
-          "issues": [],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [],
-          "facts": {
-            "duration": 5.5,
-            "size_mb": 3.82,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -17.2,
+            "mean_db": -13.2,
             "max_db": -1.4,
             "black_s": 0,
             "hook_ocr": true
@@ -903,7 +608,257 @@
         "shares": null,
         "saves": null
       }
+    },
+    {
+      "id": "edit-2026-12-24:E11",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T11:10:36+00:00",
+      "run_id": "edit-2026-12-24",
+      "variant_id": "E11",
+      "niche": null,
+      "mood": "aggressive",
+      "bpm": 96,
+      "track": "No Church In The Wild",
+      "hook": "What's a phone to the sand?",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 10.7,
+      "video": "work/edits/E11.mp4",
+      "source_clip": "work/edits/E11.mp4",
+      "critic_score": 7,
+      "critic_subscores": {
+        "hook": 8.1,
+        "music": 2.5,
+        "text": 10.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „What's a phone to the sand?“, nálada „aggressive“ odpovídá energii záběru. Drobnost: 96 BPM mimo cíl 120–150 pro toto tempo klipu.",
+      "theme": "humor_pov",
+      "source": "input/gym/santa_bench_celek.mov",
+      "source_start": 7.0,
+      "source_end": 9.55,
+      "extra_sources": [
+        [
+          "input/funny/telefon_v_pisku.mov",
+          10.0,
+          11.66
+        ],
+        [
+          "input/training/pisek_sprinty_3.mp4",
+          12.7,
+          14.2
+        ],
+        [
+          "input/match/hala_zasah.mp4",
+          10.1,
+          12.0
+        ],
+        [
+          "input/funny/smycka_fitko_santa.mov",
+          0.3,
+          1.85
+        ]
+      ],
+      "track_file": "music/energy/no_church_in_the_wild.m4a",
+      "music_folder": "energy",
+      "council": {
+        "critic": {
+          "score": 7,
+          "subscores": {
+            "hook": 8.1,
+            "music": 2.5,
+            "text": 10.0
+          },
+          "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „What's a phone to the sand?“, nálada „aggressive“ odpovídá energii záběru. Drobnost: 96 BPM mimo cíl 120–150 pro toto tempo klipu.",
+          "strengths": [
+            "akce hned v prvních 2 s",
+            "úderný hook „What's a phone to the sand?“",
+            "nálada „aggressive“ odpovídá energii záběru",
+            "dobře čitelné v 9:16"
+          ],
+          "fixes": [
+            "96 BPM mimo cíl 120–150 pro toto tempo klipu"
+          ],
+          "facts": {
+            "clip_energy": 0.71,
+            "action_rate_per_min": 16.8,
+            "bpm": 96,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "facts": {
+            "duration": 10.7,
+            "size_mb": 13.04,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -15.2,
+            "max_db": -4.3,
+            "black_s": 0,
+            "hook_ocr": true
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
+    },
+    {
+      "id": "edit-2026-12-24:E12",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T11:10:36+00:00",
+      "run_id": "edit-2026-12-24",
+      "variant_id": "E12",
+      "niche": null,
+      "mood": "funny",
+      "bpm": 129,
+      "track": "Fun, Fun, Fun",
+      "hook": "Coach: \"today will be fun\"",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 10.8,
+      "video": "work/edits/E12.mp4",
+      "source_clip": "work/edits/E12.mp4",
+      "critic_score": 7,
+      "critic_subscores": {
+        "hook": 6.0,
+        "music": 7.0,
+        "text": 10.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
+      "theme": "humor_pov",
+      "source": "input/match/hala_zasah.mp4",
+      "source_start": 13.0,
+      "source_end": 16.0,
+      "extra_sources": [
+        [
+          "input/training/pisek_sprinty_5.mp4",
+          66.6,
+          69.2
+        ],
+        [
+          "input/training/pisek_sprinty_1.mp4",
+          46.5,
+          47.92
+        ],
+        [
+          "input/training/pisek_sprinty_3.mp4",
+          64.1,
+          65.51
+        ],
+        [
+          "input/funny/telefon_v_pisku.mov",
+          10.35,
+          11.5
+        ],
+        [
+          "input/match/hala_zasah.mp4",
+          10.6,
+          12.02
+        ]
+      ],
+      "track_file": "music/meme_funny/fun_fun_fun.m4a",
+      "music_folder": "meme_funny",
+      "council": {
+        "critic": {
+          "score": 7,
+          "subscores": {
+            "hook": 6.0,
+            "music": 7.0,
+            "text": 10.0
+          },
+          "note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
+          "strengths": [
+            "akce hned v prvních 2 s",
+            "129 BPM sedí na tempo klipu (120–150)",
+            "text nezakrývá hlavní akci",
+            "dobře čitelné v 9:16"
+          ],
+          "fixes": [
+            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
+            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track"
+          ],
+          "facts": {
+            "clip_energy": 0.82,
+            "action_rate_per_min": 33.3,
+            "bpm": 129,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [
+            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
+          ],
+          "facts": {
+            "duration": 10.8,
+            "size_mb": 7.75,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -16.3,
+            "max_db": -3.5,
+            "black_s": 0,
+            "hook_ocr": false
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
     }
   ],
-  "updated_at": "2026-12-24T10:31:36+00:00"
+  "updated_at": "2026-12-24T11:10:36+00:00"
 }

@@ -36,6 +36,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from council.common import AUDIO_EXT, MUSIC_DIR, MUSIC_FOLDERS, THEMES, WORK_DIR, load_json  # noqa: E402
+from media_analysis import load_audio  # noqa: E402
 from critic_agent import MOOD_ENERGY, target_bpm_range  # noqa: E402
 
 FOLDER_MOOD = {"energy": "energetic", "chill_pov": "chill", "meme_funny": "funny"}
@@ -59,8 +60,12 @@ def allowed_folders(theme: str, energy: float) -> list[str]:
 def _analyse_track(path: Path) -> dict:
     import librosa
 
-    y, sr = librosa.load(str(path), sr=22050, mono=True, duration=90)
-    dur = float(librosa.get_duration(path=str(path)))
+    sr = 22050
+    y = load_audio(path, sr)  # via FFmpeg: librosa alone cannot open .m4a/.aac
+    if y.size < sr:
+        raise ValueError("no readable audio")
+    dur = y.size / sr
+    y = y[: 90 * sr]
     tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
     onset = librosa.onset.onset_strength(y=y, sr=sr)
     bt = librosa.frames_to_time(beats, sr=sr)

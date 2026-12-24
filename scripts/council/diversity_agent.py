@@ -61,6 +61,8 @@ class DiversityAgent:
         self.past_windows = [(norm_src(e.get("source")), (e["source_start"], e["source_end"]))
                              for e in recent(CLIP_LOOKBACK_DAYS)
                              if e.get("source") and e.get("source_start") is not None]
+        self.past_windows += [(norm_src(s), (a, b)) for e in recent(CLIP_LOOKBACK_DAYS)
+                              for s, a, b in e.get("extra_sources") or []]
         hook_e = recent(HOOK_LOOKBACK_DAYS)
         self.past_hook_ids = {e.get("hook_template_id") for e in hook_e} - {None}
         self.past_hook_texts = {norm_text(e.get("hook")) for e in hook_e} - {""}

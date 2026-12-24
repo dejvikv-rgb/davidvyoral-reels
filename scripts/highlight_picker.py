@@ -41,6 +41,8 @@ VIDEO_EXT = {".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm"}
 # motion catches the rally itself; RMS gives crowd/team noise some say.
 W_ONSET, W_RMS, W_MOTION = 0.45, 0.15, 0.40
 LEAD_IN = 1.5          # seconds before the peak → hook lands inside the first 2 s
+TRIPOD_MOTION = 1.5    # median frame difference below this = static camera
+HANDLING_MOTION = 17.0  # static camera suddenly moving = somebody grabbed the phone
 MIN_GAP = 2.0          # seconds between two picked highlights
 
 
@@ -127,8 +129,15 @@ def cut(src: Path, dst: Path, start: float, end: float, timeout: int = 300) -> N
 def process(src: Path, out_dir: Path, top: int, min_len: float, max_len: float, dry_run: bool) -> list[dict]:
     print(f"▶ analysing {src.name} …", flush=True)
     info, sig = analyse(src)
-    score = interest_curve(sig)
-    windows = pick_windows(score, info.duration, top, min_len, max_len)
+    score, handling = interest_curve(sig), np.zeros(sig.times.size, dtype=bool)
+    if np.median(sig.motion_raw) < TRIPOD_MOTION:  # phone stands still → the player is what moves
+        near = int(1.5 * GRID_HZ)
+        handling = np.convolve(sig.motion_raw > HANDLING_MOTION, np.ones(2 * near + 1), mode="same") > 0
+        motion = np.clip(sig.motion_raw / 8.0, 0, 1)  # picking the phone up must not dwarf the sprints
+        score = smooth(0.25 * sig.onset + 0.10 * sig.rms + 0.65 * motion, 0.5)
+        score[handling] = 0
+    windows = [w for w in pick_windows(score, info.duration, top * 2, min_len, max_len)
+               if handling[int(w["start"] * GRID_HZ):int(w["end"] * GRID_HZ)].mean() < 0.15][:top]
     results = []
     for rank, w in enumerate(windows, 1):
         clip = out_dir / f"{src.stem}_hl{rank}.mp4"

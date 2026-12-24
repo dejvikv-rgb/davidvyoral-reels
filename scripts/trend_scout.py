@@ -24,7 +24,7 @@ Usage:
 
 Library use (generate_copy.py):
     from trend_scout import load_trends, hooks_for, formats_for, fill_hook
-    hook = hooks_for("beach_volleyball", lang="cs", n=3)[0]
+    hook = hooks_for("beach_volleyball", lang="en", n=3)[0]
     text = fill_hook(hook["template"], situace="match point")
 """
 from __future__ import annotations
@@ -112,6 +112,36 @@ SEED_HOOKS = [
     {"id": "dc_excel_cs", "niche": "dual_career", "lang": "cs", "type": "contrast", "template": "Dopoledne Excel, odpoledne písek"},
     {"id": "dc_vse_cs", "niche": "dual_career", "lang": "cs", "type": "contrast", "template": "VŠE ráno, kurt večer. Každý den."},
     {"id": "dc_risk_cs", "niche": "dual_career", "lang": "cs", "type": "value", "template": "Řízení rizika: na burze i na síti"},
+    # English troll / meme hooks – the account's main voice (REEL_LANG=en)
+    {"id": "hu_pov_you_have_one_job_en", "niche": "athlete", "lang": "en", "type": "pov", "themes": ["humor_pov"], "template": "POV: you have one job"},
+    {"id": "hu_pov_coach_said_water_bre_en", "niche": "athlete", "lang": "en", "type": "pov", "themes": ["humor_pov"], "template": "POV: coach said \"water break\""},
+    {"id": "hu_pov_your_partner_yells_m_en", "niche": "athlete", "lang": "en", "type": "pov", "themes": ["humor_pov"], "template": "POV: your partner yells \"mine!\" and stops"},
+    {"id": "hu_pov_you_skipped_the_warm_en", "niche": "athlete", "lang": "en", "type": "pov", "themes": ["humor_pov"], "template": "POV: you skipped the warm-up"},
+    {"id": "hu_pov_you_said_one_last_ba_en", "niche": "athlete", "lang": "en", "type": "pov", "themes": ["humor_pov"], "template": "POV: you said \"one last ball\""},
+    {"id": "hu_pov_and_your_brain_leave_en", "niche": "athlete", "lang": "en", "type": "pov", "themes": ["humor_pov"], "template": "POV: {situation} and your brain leaves"},
+    {"id": "hu_me_vs_the_wind_wind_won_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "Me vs. the wind. Wind won."},
+    {"id": "hu_expectation_pro_athlete_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "Expectation: pro athlete. Reality:"},
+    {"id": "hu_sand_me_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "Sand: 1. Me: 0."},
+    {"id": "hu_allegedly_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "Professional athlete. Allegedly."},
+    {"id": "hu_my_coach_is_typing_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "My coach is typing…"},
+    {"id": "hu_nobody_me_at_practice_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "Nobody: … Me at practice:"},
+    {"id": "hu_this_looked_better_in_my_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "This looked better in my head"},
+    {"id": "hu_trust_me_i_m_a_professio_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "Trust me, I'm a professional"},
+    {"id": "hu_watch_me_overthink_one_b_en", "niche": "athlete", "lang": "en", "type": "funny", "themes": ["humor_pov"], "template": "Watch me overthink one ball"},
+    {"id": "ac_wait_for_the_part_where_en", "niche": "athlete", "lang": "en", "type": "curiosity", "themes": ["action"], "template": "Wait for the part where I'm cool"},
+    {"id": "ac_coach_use_your_head_me_en", "niche": "athlete", "lang": "en", "type": "curiosity", "themes": ["action"], "template": "Coach: \"use your head\" Me:"},
+    {"id": "ac_this_is_my_serious_face_en", "niche": "athlete", "lang": "en", "type": "curiosity", "themes": ["action"], "template": "This is my serious face"},
+    {"id": "ac_main_character_for_secon_en", "niche": "athlete", "lang": "en", "type": "curiosity", "themes": ["action"], "template": "Main character for 5 seconds"},
+    {"id": "ac_rate_my_decision_making_en", "niche": "athlete", "lang": "en", "type": "curiosity", "themes": ["action"], "template": "Rate my decision making 1–10"},
+    {"id": "ac_i_meant_to_do_that_en", "niche": "athlete", "lang": "en", "type": "curiosity", "themes": ["action"], "template": "I meant to do that"},
+    {"id": "dc_finance_degree_still_buy_en", "niche": "dual_career", "lang": "en", "type": "contrast", "themes": ["dual_career"], "template": "Finance degree. Still buying more sand."},
+    {"id": "dc_exam_at_sand_in_my_shoes_en", "niche": "dual_career", "lang": "en", "type": "contrast", "themes": ["dual_career"], "template": "Exam at 9. Sand in my shoes at 9."},
+    {"id": "dc_me_explaining_to_a_volle_en", "niche": "dual_career", "lang": "en", "type": "contrast", "themes": ["dual_career"], "template": "Me explaining {subject} to a volleyball"},
+    {"id": "dc_my_roi_on_volleyball_vib_en", "niche": "dual_career", "lang": "en", "type": "contrast", "themes": ["dual_career"], "template": "My ROI on volleyball: vibes"},
+    {"id": "mi_recovery_day_my_best_dis_en", "niche": "athlete", "lang": "en", "type": "routine", "themes": ["mindset"], "template": "Recovery day. My best discipline."},
+    {"id": "mi_doing_nothing_profession_en", "niche": "athlete", "lang": "en", "type": "routine", "themes": ["mindset"], "template": "Doing nothing, professionally"},
+    {"id": "mi_my_body_no_my_coach_yes_en", "niche": "athlete", "lang": "en", "type": "routine", "themes": ["mindset"], "template": "My body: no. My coach: yes."},
+    {"id": "mi_stretching_thinking_abou_en", "niche": "athlete", "lang": "en", "type": "routine", "themes": ["mindset"], "template": "Stretching (thinking about food)"},
     # humor / POV (themes field = explicit daily-batch theme)
     {"id": "hu_sand_cs", "niche": "beach_volleyball", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Písek všude. Fakt všude."},
     {"id": "hu_lastset_cs", "niche": "athlete", "lang": "cs", "type": "funny", "themes": ["humor_pov"], "template": "Když trenér řekne „poslední série“…"},
@@ -135,9 +165,9 @@ SEED_HOOKS = [
 ]
 
 SEED_HASHTAGS = {
-    "beach_volleyball": ["#beachvolleyball", "#beachvolejbal", "#volleyball", "#beachvolley", "#sandlife"],
-    "athlete": ["#athlete", "#training", "#sportovec", "#trenink", "#ceskysport"],
-    "dual_career": ["#dualcareer", "#studentathlete", "#student", "#finance", "#studiumasport"],
+    "beach_volleyball": ["#beachvolleyball", "#volleyballhumor", "#volleyball", "#beachvolley", "#sandlife"],
+    "athlete": ["#athlete", "#sportshumor", "#gymhumor", "#athletelife", "#relatable"],
+    "dual_career": ["#dualcareer", "#studentathlete", "#student", "#finance", "#collegehumor"],
 }
 
 # --------------------------------------------------------------------------- helpers
@@ -238,7 +268,8 @@ def keywords(titles: list[str], n: int = 12) -> list[str]:
 
 LLM_PROMPT = """You are the trend scout for the Instagram/TikTok account of David Vyoral – a Czech \
 professional beach volleyball player who also studies finance (dual career). Content is short \
-vertical Reels (6–12 s highlight clips cut from match/training footage), mostly in Czech.
+vertical Reels (6–12 s highlight clips cut from match/training footage), always in English.
+The account's voice is troll / meme humour: dry, self-ironic, David is the butt of the joke. No grind or motivational content.
 
 Use web search to find which short-form video FORMATS and HOOK patterns are performing well \
 right now (this week: {week}) for: athletes, beach volleyball / volleyball, and \
@@ -260,12 +291,12 @@ Reply with ONLY one JSON object, no prose, in a ```json fenced block, with this 
                "structure": "shot-by-shot in one line", "duration_s": [min, max],
                "music_mood": "hype|energetic|epic|funny|motivational|aggressive|emotional|chill|upbeat",
                "bpm_range": [min, max], "why": "evidence / source"}}],
-  "hook_templates": [{{"id": "snake_case", "niche": "...", "lang": "cs|en",
+  "hook_templates": [{{"id": "snake_case", "niche": "...", "lang": "en",
                       "type": "pov|funny|curiosity|engagement|contrast|value|story|question|negative|routine|superlative",
                       "template": "max 8 words, may contain {{placeholders}}", "why": "..."}}],
   "hashtags": {{"athlete": [...], "beach_volleyball": [...], "dual_career": [...]}}
 }}
-Give 3–6 formats and 6–12 hook templates (at least half in Czech). Hooks must be readable in \
+Give 3–6 formats and 6–12 hook templates (all in English, all funny). Hooks must be readable in \
 under 2 seconds."""
 
 
@@ -460,7 +491,7 @@ def load_trends(path: Path = TRENDS) -> dict:
     return json.loads(path.read_text())
 
 
-def hooks_for(niche: str, lang: str = "cs", n: int = 5, trends: dict | None = None) -> list[dict]:
+def hooks_for(niche: str, lang: str = "en", n: int = 5, trends: dict | None = None) -> list[dict]:
     t = trends or load_trends()
     hs = [h for h in t["hook_templates"] if h["niche"] == niche and h.get("lang", "cs") == lang]
     return sorted(hs, key=lambda h: -h.get("weight", 1))[:n]

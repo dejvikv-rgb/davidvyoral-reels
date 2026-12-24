@@ -86,21 +86,34 @@ def scan_inputs(input_dir: Path, per_video: int, max_minutes: float, deadline: f
 
     videos = sorted(p for p in input_dir.rglob("*") if p.suffix.lower() in VIDEO_EXT)
     cands, notes = [], []
+    ex = ProcessPoolExecutor(int(os.environ.get("MAX_WORKERS", 2)))
+    futs = {}
     for v in videos:
-        if time.time() > deadline:
-            notes.append("časový limit: zbytek vstupních videí nezpracován")
-            break
         try:
             dur = probe(v).duration
-            if dur > max_minutes * 60:
-                notes.append(f"{v.name}: {dur / 60:.0f} min > limit {max_minutes:.0f} min – přeskočeno (rozstříhej ho)")
-                continue
-            for c in hp.process(v.resolve(), WORK_DIR / "clips", per_video, 5.0, 12.0, dry_run=True):
+        except Exception as e:
+            notes.append(f"{v.name}: analýza selhala ({e})")
+            continue
+        if dur > max_minutes * 60:
+            notes.append(f"{v.name}: {dur / 60:.0f} min > limit {max_minutes:.0f} min – přeskočeno (rozstříhej ho)")
+            continue
+        futs[v] = ex.submit(hp.process, v.resolve(), WORK_DIR / "clips", per_video, 5.0, 12.0, True)
+    late = 0
+    for v, f in futs.items():  # file order keeps the plan reproducible
+        try:
+            for c in f.result(timeout=max(0.1, deadline - time.time())):
                 c["source_abs"] = str(v.resolve())
                 c["source"] = rel(v.resolve())
                 cands.append(c)
+        except FutTimeout:
+            late += 1
         except Exception as e:
             notes.append(f"{v.name}: analýza selhala ({e})")
+    if late:
+        notes.append(f"časový limit: {late} vstupních videí nezpracováno")
+        for p in list((ex._processes or {}).values()):
+            p.terminate()
+    ex.shutdown(wait=not late, cancel_futures=True)
     return cands, notes
 
 

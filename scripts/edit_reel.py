@@ -10,9 +10,10 @@ Spec (see README, "Montage"):
               "music": "energy/track.m4a", "music_offset": 0.0,
               "segments": [{"src": "training/a.mp4", "in": 12.0, "out": 14.1, "speed": 1.0,
                             "track": true, "zoom": 1.2, "zoom_to": 1.4, "cx": 0.5, "cy": 0.5,
-                            "freeze": 0.0, "rotate180": false, "layout": "crop", "eq": "eq=gamma=1.5"}],
+                            "freeze": 0.0, "dy": 0.04, "rotate180": false, "layout": "crop", "eq": "eq=gamma=1.5"}],
               "texts": [{"text": "...", "start": 3.0, "end": 4.5, "pos": "mid"}]}]}
 
+`dy` moves the framing relative to the tracked player (negative = player lower in the picture).
 `src` is relative to INPUT_DIR, `music` to MUSIC_DIR.
 
 Usage:  python scripts/edit_reel.py edits/2026-12-24.json --out work/edits [--only E01,E02] [--log]
@@ -122,7 +123,7 @@ def frames_of(s: dict):
         k = min(i, len(fr) - 1)
         f = fr[k]
         z = z0 + (z1 - z0) * i / max(1, total - 1)
-        cx, cy = (path[k][0], path[k][1] + 0.04) if path is not None else (s.get("cx", 0.5), s.get("cy", 0.5))
+        cx, cy = (path[k][0], path[k][1] + s.get("dy", 0.04)) if path is not None else (s.get("cx", 0.5), s.get("cy", 0.5))
         if s.get("layout") == "fit":  # whole-ish landscape picture on a blurred background
             ch, cw = int(h / z), min(w, int(h / z * 1.25))
             x, y = int(np.clip(cx * w - cw / 2, 0, w - cw)), int(np.clip(cy * h - ch / 2, 0, h - ch))
@@ -202,6 +203,7 @@ def build(r: dict, out_dir: str, run_id: str) -> dict:
          "format_id": r.get("format_id"), "hook_template_id": None, "video": str(out), "clip": str(out), "overlays": boxes,
          "duration_s": round(dur, 2), "source": f"input/{longest['src']}", "source_start": longest["in"],
          "source_end": longest["out"], "stage": "manual_edit",
+         "extra_sources": [[f"input/{s['src']}", s["in"], s["out"]] for s in r["segments"] if s is not longest],
          "music": {"file": f"music/{r['music']}", "path": str(music), "folder": r["music"].split("/")[0],
                    "track": meta.get("title"), "artist": meta.get("artist"), "bpm": meta.get("bpm"), "mood": meta.get("mood"),
                    "license": meta.get("license")}}
