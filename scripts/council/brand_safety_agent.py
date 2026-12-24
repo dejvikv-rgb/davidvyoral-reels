@@ -8,7 +8,7 @@ caption and hashtags:
   hard fails   vulgarity · disrespect to opponents/referees · gambling / alcohol /
                politics / drugs · unfilled {placeholder} · > 10 hashtags
   penalties    motivational clichés · ALL CAPS · !!!, emoji spam · "link in bio"
-               spam · too long / too short caption · missing question/CTA
+               spam · too long / too short caption
 
 Rule score 0–10. If ANTHROPIC_API_KEY is set, Claude additionally judges
 "natural, cliché-free, witty but professional, sponsor-safe" and suggests a
@@ -94,15 +94,12 @@ def rule_check(hook: str, caption: str, hashtags: list[str], subtitles: str = ""
         score -= 1
         issues.append("„link v bio“ působí jako spam")
     clen = len(caption or "")
-    if clen < 40:
+    if clen < 8:
         score -= 1
         issues.append("popisek je příliš krátký")
-    elif clen > 900:
+    elif clen > 150:                       # David writes one dry line, 3-8 words
         score -= 1
         issues.append("popisek je příliš dlouhý")
-    if caption and "?" not in caption:
-        score -= 0.5
-        issues.append("popisek bez otázky / výzvy pro komentáře")
     return {"score": max(0.0, round(score, 1)), "hard_fails": hard, "issues": issues}
 
 

@@ -2,7 +2,7 @@
 """Copywriter: hook (from trends.json) → Instagram caption + hashtags.
 
 With ANTHROPIC_API_KEY, Claude writes the caption in David's voice (English,
-troll / self-ironic humour, ends with a question, no grind talk). Without it a
+troll / self-ironic humour, one short dry line like his own posts, no grind talk). Without it a
 template caption per theme is used, so the batch never depends on the API.
 
 Library:
@@ -28,29 +28,33 @@ THEME_TAGS = {
     "dual_career": ["#studentathlete", "#studentlife", "#beachvolleyball", "#collegehumor", "#sportshumor"],
     "mindset": ["#beachvolleyball", "#recovery", "#sportshumor", "#relatable", "#athletelife"],
 }
-CAPTIONS = {
+CAPTIONS = {  # one dry line, 3-8 words: the shape of every caption David writes himself
     "humor_pov": [
-        "The plan was great until the ball showed up. 😅\nWhat ruins your plan first?",
-        "Practice footage nobody asked for. You're welcome. 🏐\nWho does this remind you of?",
-        "Professional athlete. Allegedly. 🫠\nHow would you have saved this?",
-        "50 % technique, 50 % sand in places I can't mention. 🏖️\nWhere do you still find sand?",
-        "My coach has seen this. We don't talk about it. 🤐\nTag someone who would do the same.",
-        "Zero thoughts, full commitment. 🧠💨\nRate the decision making 1–10?",
+        "The plan was great until the ball showed up",
+        "Practice footage nobody asked for",
+        "50% technique, 50% sand",
+        "My coach has seen this",
+        "Zero thoughts, full commitment",
+        "We don't talk about this one",
     ],
     "action": [
-        "Looked way cooler in my head. 🏐\nRate it 1–10, but be nice?",
-        "Physics had other plans. 🫡\nHit or block: which one hurts more?",
-        "Yes, I practiced this. No, it doesn't show. 😅\nWould you have dug this?",
+        "Looked way cooler in my head",
+        "Physics had other plans",
+        "Yes, I practiced this",
+        "Totally on purpose",
     ],
     "dual_career": [
-        "Studying finance so I can calculate exactly how broke volleyball makes me. 📉\nWhat did you study instead of sleeping?",
-        "My spreadsheet says I have time for this. My spreadsheet is lying. 🫠\nHow is your schedule doing?",
+        "My spreadsheet said I had time for this",
+        "Studying exactly how broke volleyball makes me",
+        "Still cheaper than therapy, I checked",
     ],
     "mindset": [
-        "Recovery day. I'm extremely good at this part. 🛌\nWhat's your most professional way of doing nothing?",
-        "Doing nothing, but in sportswear. 🫡\nDoes this count as cardio?",
+        "Extremely good at this part",
+        "Doing nothing, but in sportswear",
+        "This counts as cardio",
     ],
 }
+CAPTION_LEN = (8, 70)  # characters
 
 
 def pick_hook(theme: str, diversity, rng: random.Random, trends: dict | None = None,
@@ -87,7 +91,7 @@ def _clean_tags(tags: list[str]) -> list[str]:
         t = "#" + re.sub(r"[^\wÁ-ž]", "", t.lstrip("#")).lower()
         if len(t) > 2 and t not in out:
             out.append(t)
-    return out[:6]
+    return out[:5]
 
 
 def no_emoji(text: str) -> str:
@@ -109,15 +113,17 @@ def write_copy(theme: str, hook: str, clip: dict, rng: random.Random, trends: di
             f"Trends this week: {trends.get('summary') or '-'}\n"
             f"Don't reuse wording from today's other captions: {avoid or []}\n\n"
             "Rules: casual native English, first person, one good joke instead of three weak ones; joke about David, never "
-            "about opponents, referees or anyone's body; no swearing, betting, alcohol or politics; 60–220 characters; "
-            "no emoji; end with a short question for the comments; don't repeat the hook. "
-            f"Hashtags: 4–6 in English, from {THEME_TAGS[theme] + trend_tags[:12]} or similar."
+            "about opponents, referees or anyone's body; no swearing, betting, alcohol or politics; no emoji; don't repeat or explain "
+            "the hook. Shape: ONE dry line of 3–8 words, max 60 characters, no call to action, like David's own captions: "
+            "\"Already mastered it well\", \"Classic tie-break receive\", \"Obviously we're the second ones\". "
+            f"Hashtags: exactly 5 in English including #fyp, from {THEME_TAGS[theme] + trend_tags[:12]} or similar."
         )
         res = ask_json(prompt, COPY_SCHEMA, effort="low", max_tokens=3000)
-        if res and 30 <= len(res.get("caption", "")) <= 900:
-            return {"caption": no_emoji(res["caption"]), "hashtags": _clean_tags(res["hashtags"]), "copy_source": "claude"}
+        caption = no_emoji(res.get("caption", "")) if res else ""
+        if CAPTION_LEN[0] <= len(caption) <= CAPTION_LEN[1]:
+            return {"caption": caption, "hashtags": _clean_tags(res["hashtags"]), "copy_source": "claude"}
     caption = rng.choice([c for c in CAPTIONS[theme] if c not in (avoid or [])] or CAPTIONS[theme])
-    pool = list(dict.fromkeys(THEME_TAGS[theme][:3] + rng.sample(trend_tags, min(3, len(trend_tags)))))
+    pool = list(dict.fromkeys(["#fyp"] + THEME_TAGS[theme][:2] + rng.sample(trend_tags, min(4, len(trend_tags))) + THEME_TAGS[theme][2:]))
     return {"caption": no_emoji(caption), "hashtags": _clean_tags(pool), "copy_source": "template"}
 
 
