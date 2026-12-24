@@ -31,9 +31,10 @@ from media_analysis import SAFE_ZONE, analyse, heat_centroid_x  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONTS = Path(__file__).resolve().parents[2] / "assets" / "fonts"
-FONT = os.environ.get("REEL_FONT", "Montserrat ExtraBold")
-HOOK_PX, SUB_PX = 76, 58
-HOOK_TOP = 0.155                     # top of hook box (safe zone starts at 0.14)
+FONT = os.environ.get("REEL_FONT", "Reel Serif")  # same look as scripts/reel_text.py
+HOOK_PX, SUB_PX = 86, 58
+ASS_SCALE = 1.233                    # libass sizes a font by ascent + descent, not by em
+HOOK_CENTER = 0.45                   # hook sits in the middle of the screen
 SUB_BOTTOM = SAFE_ZONE["bottom"] - 0.03  # subtitles end above the caption/CTA UI
 SIDE = 0.08                          # left margin; right edge stays < SAFE_ZONE["right"]
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d]")
@@ -45,7 +46,7 @@ _whisper = None
 
 
 def burnable(text: str) -> str:
-    """DejaVu has no colour emoji → strip them from burned-in text (they stay in the caption)."""
+    """libass cannot draw colour emoji → strip them from burned-in text (they stay in the caption)."""
     return re.sub(r"\s{2,}", " ", EMOJI.sub("", text or "")).strip()
 
 
@@ -91,14 +92,16 @@ def _wrap(text: str, width: int, max_lines: int) -> list[str]:
 def build_ass(hook: str, subs: list[dict], duration: float) -> tuple[str, list[dict]]:
     """ASS script + overlay boxes (normalised x, y, w, h) for Critic/QA."""
     overlays = []
-    hook_txt = burnable(hook)
+    hook_txt = burnable(hook).lower()
     hook_px = HOOK_PX
     hook_lines = _wrap(hook_txt, 18, 2)
     if max((len(l) for l in hook_lines), default=0) > 20:
-        hook_px, hook_lines = 64, _wrap(hook_txt, 22, 3)
+        hook_px, hook_lines = 70, _wrap(hook_txt, 21, 3)
     hook_end = min(duration, 2.8)
     side_px = int(SIDE * W)
-    hook_margin_v = int(HOOK_TOP * H)
+    hh = len(hook_lines) * hook_px * ASS_SCALE / H
+    hook_top = HOOK_CENTER - hh / 2
+    hook_margin_v = int(hook_top * H)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -108,8 +111,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Hook,{FONT},{hook_px},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,8,{side_px},{W - int(SAFE_ZONE['right'] * W)},{hook_margin_v},1
-Style: Sub,{FONT},{SUB_PX},&H0000F0FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,1,2,{side_px},{W - int(SAFE_ZONE['right'] * W)},{int((1 - SUB_BOTTOM) * H)},1
+Style: Hook,{FONT},{round(hook_px * ASS_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,9,2,8,{side_px},{side_px},{hook_margin_v},1
+Style: Sub,{FONT},{round(SUB_PX * ASS_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,1,2,{side_px},{W - int(SAFE_ZONE['right'] * W)},{int((1 - SUB_BOTTOM) * H)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -118,9 +121,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if hook_txt:
         events.append(f"Dialogue: 1,{_ts(0)},{_ts(hook_end)},Hook,,0,0,0,,{{\\fad(0,200)}}"
                       + "\\N".join(_ass_escape(l) for l in hook_lines))
-        hh = (len(hook_lines) * hook_px * 1.22 + 12) / H
         overlays.append({"kind": "hook", "text": hook_txt, "start": 0.0, "end": hook_end, "font_px": hook_px,
-                         "box": [SIDE, HOOK_TOP, SAFE_ZONE["right"] - SIDE, round(hh, 4)]})
+                         "box": [SIDE, round(hook_top, 4), SAFE_ZONE["right"] - SIDE, round(hh, 4)]})
     for s in subs:
         lines = _wrap(burnable(s["text"]), 26, 2)
         # long segments → chunks of max 2 lines, time split proportionally to length
@@ -136,7 +138,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         t = s["start"]
         for c in chunks:
             dt = (s["end"] - s["start"]) * len(c) / total
-            start = t  # hook (top) and subtitles (lower third) never share screen space
+            start = t  # hook (middle) and subtitles (lower third) never share screen space
             end = min(duration, t + dt)
             t += dt
             if end - start < 0.3:

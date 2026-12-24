@@ -132,6 +132,12 @@ INPUT_DIR=../davidvyoral-reels-assets/input MUSIC_DIR=../davidvyoral-reels-asset
 `music/library.json` flags: `"ig_only": true` marks a guide snippet that must be replaced by the licensed in-app sound before
 publishing (Telegram says so), `"season": ["12-01", "01-06"]` limits a track to that window.
 
+### On-screen text
+
+Same look as the texts on @d.vyoral: lowercase heavy soft serif (`assets/fonts/ReelSerif-Black.ttf`, a Fraunces instance, OFL),
+white with a black outline, in the middle of the screen. `scripts/reel_text.py` draws it for montages (with colour emoji);
+the daily batch uses the same font through libass (no emoji). In a spec, `y` / `hook_y` move a text, `px` / `hook_px` resize it.
+
 ### Language and tone
 
 Hooks, captions and subtitles are English troll / self-ironic humour (`REEL_LANG=en`, `TONE` in `scripts/council/common.py`);

@@ -5,13 +5,13 @@ The daily batch turns ONE clip into one Reel. This tool cuts SEVERAL clips toget
 with speed changes, freeze frames, timed texts and a 9:16 crop that follows the player.
 
 Spec (see README, "Montage"):
-  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8, "hook_px": 88,
+  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8, "hook_px": 86, "hook_y": 0.45,
               "caption": "...", "hashtags": ["#..."],
               "music": "energy/track.m4a", "music_offset": 0.0,
               "segments": [{"src": "training/a.mp4", "in": 12.0, "out": 14.1, "speed": 1.0,
                             "track": true, "zoom": 1.2, "zoom_to": 1.4, "cx": 0.5, "cy": 0.5,
                             "freeze": 0.0, "dy": 0.04, "rotate180": false, "layout": "crop", "eq": "eq=gamma=1.5"}],
-              "texts": [{"text": "...", "start": 3.0, "end": 4.5, "pos": "mid"}]}]}
+              "texts": [{"text": "...", "start": 3.0, "end": 4.5, "y": 0.45, "px": 86}]}]}
 
 `dy` moves the framing relative to the tracked player (negative = player lower in the picture).
 `xfade` dissolves a segment in over that many seconds (hides a cut).
@@ -39,20 +39,17 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reel_text  # noqa: E402
 from council import brand_safety_agent, qa_agent  # noqa: E402
 from council.common import INPUT_DIR, MUSIC_DIR, PASS_SCORE, load_json  # noqa: E402
-from council.render import FPS, H, W, _ass_escape, _ts, _wrap, burnable  # noqa: E402
+from council.render import FPS, H, W, burnable  # noqa: E402
 from critic_agent import critique  # noqa: E402
 from highlight_picker import HDR_TONEMAP, is_hdr  # noqa: E402
-from media_analysis import SAFE_ZONE, probe  # noqa: E402
+from media_analysis import probe  # noqa: E402
 from performance_log import log_variants  # noqa: E402
 from trend_scout import load_trends  # noqa: E402
 
 cv2.setNumThreads(1)  # reels already render in parallel processes
-FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
-FONT = "Montserrat ExtraBold"
-LEFT = 0.08
-POS = {"top": 0.155, "mid": 0.40, "low": 0.53}  # top edge of the text box, fraction of height
 
 
 def seg_frames(s: dict) -> tuple[int, int]:
@@ -156,44 +153,38 @@ def whip_frame(prev: np.ndarray, new: np.ndarray, t: float) -> np.ndarray:
     return cv2.blur(f, (1, k), borderType=cv2.BORDER_REPLICATE)
 
 
-def build_ass(r: dict, dur: float) -> tuple[str, list[dict]]:
-    texts = [{"text": r["hook"], "start": 0.0, "end": r.get("hook_until", 2.8), "pos": "top", "kind": "hook", "px": r.get("hook_px", 88)}]
-    texts += [{"kind": "text", "pos": "top", **t} for t in r.get("texts", [])]
-    right = SAFE_ZONE["right"]
-    head = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n"
-            "ScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
-            "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, "
-            "Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            f"Style: T,{FONT},76,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,5,3,8,"
-            f"{int(LEFT * W)},{W - int(right * W)},0,1\n\n[Events]\n"
-            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
-    ev, boxes = [], []
-    for t in texts:
-        px = t.get("px", 88 if t["kind"] == "hook" else 80)
-        lines = [x for part in t["text"].split("\n") for x in _wrap(burnable(part), int(1500 / px), 3)]  # "\n" = forced line break
-        end = min(dur, t["end"])
-        y = POS[t["pos"]]
-        ev.append(f"Dialogue: 0,{_ts(t['start'])},{_ts(end)},T,,0,0,{int(y * H)},,{{\\fs{px}\\fad(0,120)}}"
-                  + "\\N".join(_ass_escape(x) for x in lines))
-        boxes.append({"kind": t["kind"], "text": burnable(t["text"].replace("\n", " ")), "start": t["start"], "end": round(end, 2),
-                      "font_px": px, "box": [LEFT, y, round(right - LEFT, 4), round((len(lines) * px * 1.25 + 12) / H, 4)]})
-    return head + "\n".join(ev) + "\n", boxes
+def text_layers(r: dict, dur: float, tmp: Path) -> tuple[list[tuple[Path, float, float]], list[dict]]:
+    """Hook and texts as full-frame PNG overlays [(file, start, end)] + boxes for the council."""
+    texts = [{"text": r["hook"], "start": 0.0, "end": r.get("hook_until", 2.8), "kind": "hook", "px": r.get("hook_px", reel_text.PX),
+              "y": r.get("hook_y", reel_text.CENTER_Y)}]
+    texts += [{"kind": "text", **t} for t in r.get("texts", [])]
+    layers, boxes = [], []
+    for i, t in enumerate(texts):
+        px, end = t.get("px", reel_text.PX), min(dur, t["end"])
+        im, box = reel_text.render(t["text"], px, t.get("y", reel_text.CENTER_Y))
+        im.save(tmp / f"t{i}.png")
+        layers.append((tmp / f"t{i}.png", t["start"], end))
+        boxes.append({"kind": t["kind"], "text": burnable(t["text"].replace("\n", " ").lower()), "start": t["start"],
+                      "end": round(end, 2), "font_px": px, "box": box})
+    return layers, boxes
 
 
 def build(r: dict, out_dir: str, run_id: str) -> dict:
     out = Path(out_dir) / f"{r['id']}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     dur = sum(sum(seg_frames(s)) for s in r["segments"]) / FPS
-    ass, boxes = build_ass(r, dur)
-    r = {**r, "hook": r["hook"].replace("\n", " ")}
     music = MUSIC_DIR / r["music"]
     meta = load_json(MUSIC_DIR / "library.json", {}).get("tracks", {}).get(r["music"], {})
     with tempfile.TemporaryDirectory() as tmp:
-        ap = Path(tmp) / "t.ass"
-        ap.write_text(ass, encoding="utf-8")
+        layers, boxes = text_layers(r, dur, Path(tmp))
+        chain, cur = ["[0:v]unsharp=5:5:0.5[v0]"], "v0"
+        for i, (_, a0, a1) in enumerate(layers):
+            chain.append(f"[{cur}][{i + 2}:v]overlay=0:0:format=auto:enable='gte(t,{a0:.3f})*lt(t,{a1:.3f})'[v{i + 1}]")
+            cur = f"v{i + 1}"
+        pngs = [x for f, _, _ in layers for x in ("-i", str(f))]
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-               "-ss", str(r.get("music_offset", 0.0)), "-i", str(music), "-filter_complex",
-               f"[0:v]unsharp=5:5:0.5,ass={ap}:fontsdir={FONTS},setsar=1,format=yuv420p[v];"
+               "-ss", str(r.get("music_offset", 0.0)), "-i", str(music), *pngs, "-filter_complex",
+               f"{';'.join(chain)};[{cur}]setsar=1,format=yuv420p[v];"
                f"[1:a]aresample=48000,adelay={int(r.get('music_delay', 0) * 1000)}:all=1,apad,atrim=0:{dur:.3f},"
                f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,afade=t=out:st={max(0, dur - 0.4):.2f}:d=0.4,"
                "aformat=channel_layouts=stereo[a]",
@@ -219,6 +210,7 @@ def build(r: dict, out_dir: str, run_id: str) -> dict:
             code = p.wait(timeout=300)
         if code:
             raise RuntimeError(f"ffmpeg exit {code}")
+    r = {**r, "hook": burnable(r["hook"].replace("\n", " "))}
     out.with_suffix(".overlays.json").write_text(json.dumps(boxes, ensure_ascii=False, indent=1))
     longest = max(r["segments"], key=lambda s: s["out"] - s["in"])
     v = {"id": r["id"], "theme": r["theme"], "hook": r["hook"], "caption": r["caption"], "hashtags": r["hashtags"],
