@@ -636,120 +636,6 @@
       }
     },
     {
-      "id": "edit-2026-12-24:E06v4",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T11:58:23+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E06v4",
-      "niche": null,
-      "mood": "energetic",
-      "bpm": 83,
-      "track": "I Get Up",
-      "hook": "The cameraman had one job",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 4.7,
-      "video": "work/edits/E06v4.mp4",
-      "source_clip": "work/edits/E06v4.mp4",
-      "critic_score": 7,
-      "critic_subscores": {
-        "hook": 6.3,
-        "music": 5.8,
-        "text": 10.0
-      },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
-      "theme": "humor_pov",
-      "source": "input/training/pisek_sprinty_2.mp4",
-      "source_start": 112.6,
-      "source_end": 114.42,
-      "extra_sources": [
-        [
-          "input/training/pisek_sprinty_2.mp4",
-          121.5,
-          122.1
-        ],
-        [
-          "input/funny/telefon_v_pisku.mov",
-          10.62,
-          11.76
-        ]
-      ],
-      "track_file": "music/energy/i_get_up.m4a",
-      "music_folder": "energy",
-      "council": {
-        "critic": {
-          "score": 7,
-          "subscores": {
-            "hook": 6.3,
-            "music": 5.8,
-            "text": 10.0
-          },
-          "note": "Doporučuji: akce hned v prvních 2 s, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
-          "strengths": [
-            "akce hned v prvních 2 s",
-            "nálada „energetic“ odpovídá energii záběru",
-            "text nezakrývá hlavní akci",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
-            "83 BPM mimo cíl 120–150 pro toto tempo klipu"
-          ],
-          "facts": {
-            "clip_energy": 0.77,
-            "action_rate_per_min": 25.5,
-            "bpm": 83,
-            "target_bpm": [
-              120,
-              150
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 10.0,
-          "hard_fails": [],
-          "issues": [],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [
-            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
-          ],
-          "facts": {
-            "duration": 4.7,
-            "size_mb": 3.04,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -16.2,
-            "max_db": -1.4,
-            "black_s": 0,
-            "hook_ocr": false
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      }
-    },
-    {
       "id": "edit-2026-12-24:E02v2",
       "date": "2026-12-24",
       "logged_at": "2026-12-24T11:58:23+00:00",
@@ -865,7 +751,121 @@
         "shares": null,
         "saves": null
       }
+    },
+    {
+      "id": "edit-2026-12-24:E06v5",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T12:03:08+00:00",
+      "run_id": "edit-2026-12-24",
+      "variant_id": "E06v5",
+      "niche": null,
+      "mood": "energetic",
+      "bpm": 83,
+      "track": "I Get Up",
+      "hook": "The cameraman had one job",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 5.2,
+      "video": "work/edits/E06v5.mp4",
+      "source_clip": "work/edits/E06v5.mp4",
+      "critic_score": 7,
+      "critic_subscores": {
+        "hook": 6.1,
+        "music": 5.9,
+        "text": 10.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
+      "theme": "humor_pov",
+      "source": "input/training/pisek_sprinty_2.mp4",
+      "source_start": 112.6,
+      "source_end": 114.42,
+      "extra_sources": [
+        [
+          "input/training/pisek_sprinty_2.mp4",
+          121.45,
+          122.8
+        ],
+        [
+          "input/funny/telefon_v_pisku.mov",
+          11.2,
+          11.8
+        ]
+      ],
+      "track_file": "music/energy/i_get_up.m4a",
+      "music_folder": "energy",
+      "council": {
+        "critic": {
+          "score": 7,
+          "subscores": {
+            "hook": 6.1,
+            "music": 5.9,
+            "text": 10.0
+          },
+          "note": "Doporučuji: akce hned v prvních 2 s, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
+          "strengths": [
+            "akce hned v prvních 2 s",
+            "nálada „energetic“ odpovídá energii záběru",
+            "text nezakrývá hlavní akci",
+            "dobře čitelné v 9:16"
+          ],
+          "fixes": [
+            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
+            "83 BPM mimo cíl 120–150 pro toto tempo klipu"
+          ],
+          "facts": {
+            "clip_energy": 0.73,
+            "action_rate_per_min": 23.1,
+            "bpm": 83,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [
+            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
+          ],
+          "facts": {
+            "duration": 5.2,
+            "size_mb": 2.85,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -16.1,
+            "max_db": -1.4,
+            "black_s": 0,
+            "hook_ocr": false
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
     }
   ],
-  "updated_at": "2026-12-24T11:58:23+00:00"
+  "updated_at": "2026-12-24T12:03:08+00:00"
 }

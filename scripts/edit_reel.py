@@ -15,6 +15,7 @@ Spec (see README, "Montage"):
 
 `dy` moves the framing relative to the tracked player (negative = player lower in the picture).
 `xfade` dissolves a segment in over that many seconds (hides a cut).
+`whip` joins two segments with a vertical camera-tumble blur of that many seconds.
 A `\\n` in a text or hook forces a line break.
 `src` is relative to INPUT_DIR, `music` to MUSIC_DIR.
 
@@ -146,6 +147,15 @@ def frames_of(s: dict):
         yield out
 
 
+def whip_frame(prev: np.ndarray, new: np.ndarray, t: float) -> np.ndarray:
+    """Camera tumble: `prev` slides out upwards, `new` follows from below, with vertical motion blur."""
+    e = t * t * (3 - 2 * t)
+    y = int(e * H)
+    f = np.vstack([prev[y:], new[:y]])
+    k = max(1, int(0.22 * H * np.sin(np.pi * t)))
+    return cv2.blur(f, (1, k), borderType=cv2.BORDER_REPLICATE)
+
+
 def build_ass(r: dict, dur: float) -> tuple[str, list[dict]]:
     texts = [{"text": r["hook"], "start": 0.0, "end": r.get("hook_until", 2.8), "pos": "top", "kind": "hook", "px": r.get("hook_px", 88)}]
     texts += [{"kind": "text", "pos": "top", **t} for t in r.get("texts", [])]
@@ -199,6 +209,9 @@ def build(r: dict, out_dir: str, run_id: str) -> dict:
                     if prev is not None and i < fade:
                         a = (i + 1) / (fade + 1)
                         f = cv2.addWeighted(f, a, prev, 1 - a, 0)
+                    whip = round(s.get("whip", 0.0) * FPS)
+                    if prev is not None and i < whip:
+                        f = whip_frame(prev, f, (i + 1) / (whip + 1))
                     p.stdin.write(f.tobytes())
                     last = f
         finally:
