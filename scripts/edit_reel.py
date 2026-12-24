@@ -5,7 +5,7 @@ The daily batch turns ONE clip into one Reel. This tool cuts SEVERAL clips toget
 with speed changes, freeze frames, timed texts and a 9:16 crop that follows the player.
 
 Spec (see README, "Montage"):
-  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8,
+  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8, "hook_px": 88,
               "caption": "...", "hashtags": ["#..."],
               "music": "energy/track.m4a", "music_offset": 0.0,
               "segments": [{"src": "training/a.mp4", "in": 12.0, "out": 14.1, "speed": 1.0,
@@ -14,6 +14,7 @@ Spec (see README, "Montage"):
               "texts": [{"text": "...", "start": 3.0, "end": 4.5, "pos": "mid"}]}]}
 
 `dy` moves the framing relative to the tracked player (negative = player lower in the picture).
+A `\\n` in a text or hook forces a line break.
 `src` is relative to INPUT_DIR, `music` to MUSIC_DIR.
 
 Usage:  python scripts/edit_reel.py edits/2026-12-24.json --out work/edits [--only E01,E02] [--log]
@@ -145,7 +146,7 @@ def frames_of(s: dict):
 
 
 def build_ass(r: dict, dur: float) -> tuple[str, list[dict]]:
-    texts = [{"text": r["hook"], "start": 0.0, "end": r.get("hook_until", 2.8), "pos": "top", "kind": "hook"}]
+    texts = [{"text": r["hook"], "start": 0.0, "end": r.get("hook_until", 2.8), "pos": "top", "kind": "hook", "px": r.get("hook_px", 88)}]
     texts += [{"kind": "text", "pos": "top", **t} for t in r.get("texts", [])]
     right = SAFE_ZONE["right"]
     head = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n"
@@ -158,12 +159,12 @@ def build_ass(r: dict, dur: float) -> tuple[str, list[dict]]:
     ev, boxes = [], []
     for t in texts:
         px = t.get("px", 88 if t["kind"] == "hook" else 80)
-        lines = _wrap(burnable(t["text"]), int(1500 / px), 3)
+        lines = [x for part in t["text"].split("\n") for x in _wrap(burnable(part), int(1500 / px), 3)]  # "\n" = forced line break
         end = min(dur, t["end"])
         y = POS[t["pos"]]
         ev.append(f"Dialogue: 0,{_ts(t['start'])},{_ts(end)},T,,0,0,{int(y * H)},,{{\\fs{px}\\fad(0,120)}}"
                   + "\\N".join(_ass_escape(x) for x in lines))
-        boxes.append({"kind": t["kind"], "text": burnable(t["text"]), "start": t["start"], "end": round(end, 2),
+        boxes.append({"kind": t["kind"], "text": burnable(t["text"].replace("\n", " ")), "start": t["start"], "end": round(end, 2),
                       "font_px": px, "box": [LEFT, y, round(right - LEFT, 4), round((len(lines) * px * 1.25 + 12) / H, 4)]})
     return head + "\n".join(ev) + "\n", boxes
 
@@ -173,6 +174,7 @@ def build(r: dict, out_dir: str, run_id: str) -> dict:
     out.parent.mkdir(parents=True, exist_ok=True)
     dur = sum(sum(seg_frames(s)) for s in r["segments"]) / FPS
     ass, boxes = build_ass(r, dur)
+    r = {**r, "hook": r["hook"].replace("\n", " ")}
     music = MUSIC_DIR / r["music"]
     meta = load_json(MUSIC_DIR / "library.json", {}).get("tracks", {}).get(r["music"], {})
     with tempfile.TemporaryDirectory() as tmp:
