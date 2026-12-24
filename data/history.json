@@ -2,127 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "id": "edit-2026-12-24:E02",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T10:43:56+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E02",
-      "niche": null,
-      "mood": "funny",
-      "bpm": 129,
-      "track": "Fun, Fun, Fun",
-      "hook": "What Santa does the other 364 days",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 8.2,
-      "video": "work/edits/E02.mp4",
-      "source_clip": "work/edits/E02.mp4",
-      "critic_score": 8,
-      "critic_subscores": {
-        "hook": 7.3,
-        "music": 8.3,
-        "text": 8.5
-      },
-      "critic_note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), dobře čitelné v 9:16. Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
-      "theme": "humor_pov",
-      "source": "input/gym/santa_bench_celek.mov",
-      "source_start": 1.0,
-      "source_end": 3.86,
-      "track_file": "music/meme_funny/fun_fun_fun.m4a",
-      "music_folder": "meme_funny",
-      "council": {
-        "critic": {
-          "score": 8,
-          "subscores": {
-            "hook": 7.3,
-            "music": 8.3,
-            "text": 8.5
-          },
-          "note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), dobře čitelné v 9:16. Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
-          "strengths": [
-            "akce hned v prvních 2 s",
-            "129 BPM sedí na tempo klipu (120–150)",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track",
-            "řádek má 34 znaků – zalom na ≤ 32"
-          ],
-          "facts": {
-            "clip_energy": 0.67,
-            "action_rate_per_min": 22.0,
-            "bpm": 129,
-            "target_bpm": [
-              120,
-              150
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 10.0,
-          "hard_fails": [],
-          "issues": [],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [],
-          "facts": {
-            "duration": 8.2,
-            "size_mb": 15.7,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -16.5,
-            "max_db": -3.5,
-            "black_s": 0,
-            "hook_ocr": true
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      },
-      "extra_sources": [
-        [
-          "input/funny/smycka_fitko_santa.mov",
-          2.45,
-          3.35
-        ],
-        [
-          "input/funny/smycka_fitko_santa.mov",
-          0.35,
-          1.8
-        ],
-        [
-          "input/gym/santa_bench_celek.mov",
-          7.0,
-          9.6
-        ],
-        [
-          "input/funny/smycka_fitko_santa.mov",
-          2.45,
-          3.35
-        ]
-      ]
-    },
-    {
       "id": "edit-2026-12-24:E04",
       "date": "2026-12-24",
       "logged_at": "2026-12-24T10:43:56+00:00",
@@ -757,11 +636,11 @@
       }
     },
     {
-      "id": "edit-2026-12-24:E06v3",
+      "id": "edit-2026-12-24:E06v4",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T11:33:24+00:00",
+      "logged_at": "2026-12-24T11:58:23+00:00",
       "run_id": "edit-2026-12-24",
-      "variant_id": "E06v3",
+      "variant_id": "E06v4",
       "niche": null,
       "mood": "energetic",
       "bpm": 83,
@@ -769,35 +648,30 @@
       "hook": "The cameraman had one job",
       "hook_template_id": null,
       "format_id": null,
-      "duration_s": 8.13,
-      "video": "work/edits/E06v3.mp4",
-      "source_clip": "work/edits/E06v3.mp4",
+      "duration_s": 4.7,
+      "video": "work/edits/E06v4.mp4",
+      "source_clip": "work/edits/E06v4.mp4",
       "critic_score": 7,
       "critic_subscores": {
-        "hook": 4.3,
-        "music": 6.0,
+        "hook": 6.3,
+        "music": 5.8,
         "text": 10.0
       },
-      "critic_note": "Doporučuji: nálada „energetic“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s.",
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
       "theme": "humor_pov",
       "source": "input/training/pisek_sprinty_2.mp4",
-      "source_start": 84.6,
-      "source_end": 86.35,
+      "source_start": 112.6,
+      "source_end": 114.42,
       "extra_sources": [
         [
-          "input/funny/telefon_v_pisku.mov",
-          9.9,
-          11.45
+          "input/training/pisek_sprinty_2.mp4",
+          121.5,
+          122.1
         ],
         [
           "input/funny/telefon_v_pisku.mov",
-          11.6,
-          12.2
-        ],
-        [
-          "input/funny/telefon_v_pisku.mov",
-          14.0,
-          15.4
+          10.62,
+          11.76
         ]
       ],
       "track_file": "music/energy/i_get_up.m4a",
@@ -806,24 +680,144 @@
         "critic": {
           "score": 7,
           "subscores": {
-            "hook": 4.3,
-            "music": 6.0,
+            "hook": 6.3,
+            "music": 5.8,
             "text": 10.0
           },
-          "note": "Doporučuji: nálada „energetic“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s.",
+          "note": "Doporučuji: akce hned v prvních 2 s, nálada „energetic“ odpovídá energii záběru, text nezakrývá hlavní akci. Drobnost: hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…').",
           "strengths": [
+            "akce hned v prvních 2 s",
             "nálada „energetic“ odpovídá energii záběru",
+            "text nezakrývá hlavní akci",
             "dobře čitelné v 9:16"
           ],
           "fixes": [
-            "nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s",
             "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
             "83 BPM mimo cíl 120–150 pro toto tempo klipu"
           ],
           "facts": {
-            "clip_energy": 0.75,
-            "action_rate_per_min": 22.0,
+            "clip_energy": 0.77,
+            "action_rate_per_min": 25.5,
             "bpm": 83,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [
+            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
+          ],
+          "facts": {
+            "duration": 4.7,
+            "size_mb": 3.04,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -16.2,
+            "max_db": -1.4,
+            "black_s": 0,
+            "hook_ocr": false
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
+    },
+    {
+      "id": "edit-2026-12-24:E02v2",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T11:58:23+00:00",
+      "run_id": "edit-2026-12-24",
+      "variant_id": "E02v2",
+      "niche": null,
+      "mood": "funny",
+      "bpm": 129,
+      "track": "Fun, Fun, Fun",
+      "hook": "What Santa does the other 364 days",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 7.93,
+      "video": "work/edits/E02v2.mp4",
+      "source_clip": "work/edits/E02v2.mp4",
+      "critic_score": 8,
+      "critic_subscores": {
+        "hook": 7.3,
+        "music": 7.2,
+        "text": 8.5
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci. Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
+      "theme": "humor_pov",
+      "source": "input/gym/santa_bench_detail.mov",
+      "source_start": 0.5,
+      "source_end": 3.76,
+      "extra_sources": [
+        [
+          "input/funny/smycka_fitko_santa.mov",
+          2.45,
+          3.35
+        ],
+        [
+          "input/funny/smycka_fitko_santa.mov",
+          0.35,
+          1.8
+        ],
+        [
+          "input/gym/santa_triceps.mov",
+          2.0,
+          3.86
+        ]
+      ],
+      "track_file": "music/meme_funny/fun_fun_fun.m4a",
+      "music_folder": "meme_funny",
+      "council": {
+        "critic": {
+          "score": 8,
+          "subscores": {
+            "hook": 7.3,
+            "music": 7.2,
+            "text": 8.5
+          },
+          "note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci. Drobnost: hudba „funny“ je klidnější než akce v klipu – zvol energičtější track.",
+          "strengths": [
+            "akce hned v prvních 2 s",
+            "129 BPM sedí na tempo klipu (120–150)",
+            "text nezakrývá hlavní akci",
+            "dobře čitelné v 9:16"
+          ],
+          "fixes": [
+            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track",
+            "řádek má 34 znaků – zalom na ≤ 32"
+          ],
+          "facts": {
+            "clip_energy": 0.8,
+            "action_rate_per_min": 30.0,
+            "bpm": 129,
             "target_bpm": [
               120,
               150
@@ -845,8 +839,8 @@
           "errors": [],
           "warnings": [],
           "facts": {
-            "duration": 8.13,
-            "size_mb": 6.11,
+            "duration": 7.93,
+            "size_mb": 15.73,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -854,8 +848,8 @@
             "pix_fmt": "yuv420p",
             "acodec": "aac",
             "sample_rate": 48000,
-            "mean_db": -16.2,
-            "max_db": -1.3,
+            "mean_db": -16.6,
+            "max_db": -3.5,
             "black_s": 0,
             "hook_ocr": true
           }
@@ -873,5 +867,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-24T11:33:24+00:00"
+  "updated_at": "2026-12-24T11:58:23+00:00"
 }

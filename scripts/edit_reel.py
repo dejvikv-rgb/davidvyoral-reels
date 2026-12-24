@@ -14,6 +14,7 @@ Spec (see README, "Montage"):
               "texts": [{"text": "...", "start": 3.0, "end": 4.5, "pos": "mid"}]}]}
 
 `dy` moves the framing relative to the tracked player (negative = player lower in the picture).
+`xfade` dissolves a segment in over that many seconds (hides a cut).
 A `\\n` in a text or hook forces a line break.
 `src` is relative to INPUT_DIR, `music` to MUSIC_DIR.
 
@@ -191,9 +192,15 @@ def build(r: dict, out_dir: str, run_id: str) -> dict:
                "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         try:
+            last = None
             for s in r["segments"]:
-                for f in frames_of(s):
+                fade, prev = round(s.get("xfade", 0.0) * FPS), last  # dissolve from the previous segment's last frame
+                for i, f in enumerate(frames_of(s)):
+                    if prev is not None and i < fade:
+                        a = (i + 1) / (fade + 1)
+                        f = cv2.addWeighted(f, a, prev, 1 - a, 0)
                     p.stdin.write(f.tobytes())
+                    last = f
         finally:
             p.stdin.close()
             code = p.wait(timeout=300)
