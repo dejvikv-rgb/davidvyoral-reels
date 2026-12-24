@@ -123,158 +123,11 @@
       }
     },
     {
-      "id": "edit-2026-12-24:E12v3",
+      "id": "edit-2026-12-24:E02v4",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:13:47+00:00",
+      "logged_at": "2026-12-24T12:22:03+00:00",
       "run_id": "edit-2026-12-24",
-      "variant_id": "E12v3",
-      "niche": null,
-      "mood": "funny",
-      "bpm": 129,
-      "track": "Fun, Fun, Fun",
-      "hook": "coach: “today will be fun”",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 15.2,
-      "video": "work/edits/E12v3.mp4",
-      "source_clip": "work/edits/E12v3.mp4",
-      "critic_score": 7,
-      "critic_subscores": {
-        "hook": 5.3,
-        "music": 7.3,
-        "text": 10.0
-      },
-      "critic_note": "Doporučuji: 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s.",
-      "theme": "humor_pov",
-      "source": "input/training/pisek_kuzely_a_vydychavani.mp4",
-      "source_start": 240.4,
-      "source_end": 243.2,
-      "extra_sources": [
-        [
-          "input/training/pisek_sprinty_5.mp4",
-          66.6,
-          69.2
-        ],
-        [
-          "input/training/pisek_sprinty_4.mp4",
-          173.9,
-          175.3
-        ],
-        [
-          "input/training/pisek_sprinty_2.mp4",
-          85.0,
-          86.4
-        ],
-        [
-          "input/training/pisek_sprinty_4.mp4",
-          175.25,
-          176.4
-        ],
-        [
-          "input/training/pisek_sprinty_3.mp4",
-          64.1,
-          65.5
-        ],
-        [
-          "input/training/pisek_sprinty_4.mp4",
-          92.3,
-          93.7
-        ],
-        [
-          "input/training/pisek_sprinty_3.mp4",
-          12.7,
-          14.1
-        ],
-        [
-          "input/training/pisek_sprinty_4.mp4",
-          172.3,
-          173.7
-        ]
-      ],
-      "track_file": "music/meme_funny/fun_fun_fun.m4a",
-      "music_folder": "meme_funny",
-      "council": {
-        "critic": {
-          "score": 7,
-          "subscores": {
-            "hook": 5.3,
-            "music": 7.3,
-            "text": 10.0
-          },
-          "note": "Doporučuji: 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s.",
-          "strengths": [
-            "129 BPM sedí na tempo klipu (120–150)",
-            "text nezakrývá hlavní akci",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s",
-            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
-            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track"
-          ],
-          "facts": {
-            "clip_energy": 0.78,
-            "action_rate_per_min": 27.6,
-            "bpm": 129,
-            "target_bpm": [
-              120,
-              150
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 8.5,
-          "hard_fails": [],
-          "issues": [
-            "popisek je příliš krátký",
-            "popisek bez otázky / výzvy pro komentáře"
-          ],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [
-            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
-          ],
-          "facts": {
-            "duration": 15.2,
-            "size_mb": 9.83,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -16.7,
-            "max_db": -3.5,
-            "black_s": 0,
-            "hook_ocr": false
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      }
-    },
-    {
-      "id": "edit-2026-12-24:E02v3",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:13:47+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E02v3",
+      "variant_id": "E02v4",
       "niche": null,
       "mood": "funny",
       "bpm": 129,
@@ -283,8 +136,8 @@
       "hook_template_id": null,
       "format_id": null,
       "duration_s": 7.93,
-      "video": "work/edits/E02v3.mp4",
-      "source_clip": "work/edits/E02v3.mp4",
+      "video": "work/edits/E02v4.mp4",
+      "source_clip": "work/edits/E02v4.mp4",
       "critic_score": 8,
       "critic_subscores": {
         "hook": 7.3,
@@ -346,9 +199,10 @@
         },
         "brand": {
           "passed": true,
-          "score": 9.5,
+          "score": 8.5,
           "hard_fails": [],
           "issues": [
+            "popisek je příliš krátký",
             "popisek bez otázky / výzvy pro komentáře"
           ],
           "note": "V pořádku pro fanoušky i sponzory.",
@@ -362,7 +216,7 @@
           "warnings": [],
           "facts": {
             "duration": 7.93,
-            "size_mb": 15.57,
+            "size_mb": 15.65,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -389,11 +243,153 @@
       }
     },
     {
-      "id": "edit-2026-12-24:E05v4",
+      "id": "edit-2026-12-24:E12v4",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:13:47+00:00",
+      "logged_at": "2026-12-24T12:22:03+00:00",
       "run_id": "edit-2026-12-24",
-      "variant_id": "E05v4",
+      "variant_id": "E12v4",
+      "niche": null,
+      "mood": "funny",
+      "bpm": 129,
+      "track": "Fun, Fun, Fun",
+      "hook": "coach: “today will be fun”",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 13.8,
+      "video": "work/edits/E12v4.mp4",
+      "source_clip": "work/edits/E12v4.mp4",
+      "critic_score": 7,
+      "critic_subscores": {
+        "hook": 5.3,
+        "music": 7.4,
+        "text": 10.0
+      },
+      "critic_note": "Doporučuji: 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s.",
+      "theme": "humor_pov",
+      "source": "input/training/pisek_kuzely_a_vydychavani.mp4",
+      "source_start": 240.4,
+      "source_end": 243.2,
+      "extra_sources": [
+        [
+          "input/training/pisek_sprinty_5.mp4",
+          66.6,
+          69.2
+        ],
+        [
+          "input/training/pisek_sprinty_4.mp4",
+          173.9,
+          175.3
+        ],
+        [
+          "input/training/pisek_sprinty_2.mp4",
+          85.0,
+          86.4
+        ],
+        [
+          "input/training/pisek_sprinty_4.mp4",
+          175.25,
+          176.4
+        ],
+        [
+          "input/training/pisek_sprinty_3.mp4",
+          64.1,
+          65.5
+        ],
+        [
+          "input/training/pisek_sprinty_4.mp4",
+          92.3,
+          93.7
+        ],
+        [
+          "input/training/pisek_sprinty_3.mp4",
+          12.7,
+          14.1
+        ]
+      ],
+      "track_file": "music/meme_funny/fun_fun_fun.m4a",
+      "music_folder": "meme_funny",
+      "council": {
+        "critic": {
+          "score": 7,
+          "subscores": {
+            "hook": 5.3,
+            "music": 7.4,
+            "text": 10.0
+          },
+          "note": "Doporučuji: 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s.",
+          "strengths": [
+            "129 BPM sedí na tempo klipu (120–150)",
+            "text nezakrývá hlavní akci",
+            "dobře čitelné v 9:16"
+          ],
+          "fixes": [
+            "nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s",
+            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
+            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track"
+          ],
+          "facts": {
+            "clip_energy": 0.77,
+            "action_rate_per_min": 26.1,
+            "bpm": 129,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 8.5,
+          "hard_fails": [],
+          "issues": [
+            "popisek je příliš krátký",
+            "popisek bez otázky / výzvy pro komentáře"
+          ],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [
+            "OCR nepřečetl hook ve videu – zkontroluj čitelnost"
+          ],
+          "facts": {
+            "duration": 13.8,
+            "size_mb": 9.07,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -16.6,
+            "max_db": -3.5,
+            "black_s": 0,
+            "hook_ocr": false
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
+    },
+    {
+      "id": "edit-2026-12-24:E05v5",
+      "date": "2026-12-24",
+      "logged_at": "2026-12-24T12:22:03+00:00",
+      "run_id": "edit-2026-12-24",
+      "variant_id": "E05v5",
       "niche": null,
       "mood": "emotional",
       "bpm": 123,
@@ -402,12 +398,12 @@
       "hook_template_id": null,
       "format_id": null,
       "duration_s": 7.73,
-      "video": "work/edits/E05v4.mp4",
-      "source_clip": "work/edits/E05v4.mp4",
+      "video": "work/edits/E05v5.mp4",
+      "source_clip": "work/edits/E05v5.mp4",
       "critic_score": 9,
       "critic_subscores": {
         "hook": 7.4,
-        "music": 9.2,
+        "music": 9.3,
         "text": 10.0
       },
       "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „coach: “use your head”“, 123 BPM sedí na tempo klipu (100–125).",
@@ -439,7 +435,7 @@
           "score": 9,
           "subscores": {
             "hook": 7.4,
-            "music": 9.2,
+            "music": 9.3,
             "text": 10.0
           },
           "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „coach: “use your head”“, 123 BPM sedí na tempo klipu (100–125).",
@@ -481,7 +477,7 @@
           "warnings": [],
           "facts": {
             "duration": 7.73,
-            "size_mb": 4.65,
+            "size_mb": 4.8,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -508,125 +504,11 @@
       }
     },
     {
-      "id": "edit-2026-12-24:E06v6",
+      "id": "edit-2026-12-24:E04v3",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:13:47+00:00",
+      "logged_at": "2026-12-24T12:22:03+00:00",
       "run_id": "edit-2026-12-24",
-      "variant_id": "E06v6",
-      "niche": null,
-      "mood": "energetic",
-      "bpm": 83,
-      "track": "I Get Up",
-      "hook": "my cameraman quit mid-sprint",
-      "hook_template_id": null,
-      "format_id": null,
-      "duration_s": 4.07,
-      "video": "work/edits/E06v6.mp4",
-      "source_clip": "work/edits/E06v6.mp4",
-      "critic_score": 6,
-      "critic_subscores": {
-        "hook": 4.5,
-        "music": 5.6,
-        "text": 10.0
-      },
-      "critic_note": "Upravit: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s; hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…'); 83 BPM mimo cíl 120–150 pro toto tempo klipu.",
-      "theme": "humor_pov",
-      "source": "input/training/pisek_sprinty_2.mp4",
-      "source_start": 112.2,
-      "source_end": 114.42,
-      "extra_sources": [
-        [
-          "input/training/pisek_sprinty_2.mp4",
-          121.52,
-          122.05
-        ],
-        [
-          "input/funny/telefon_v_pisku.mov",
-          11.36,
-          12.3
-        ]
-      ],
-      "track_file": "music/energy/i_get_up.m4a",
-      "music_folder": "energy",
-      "council": {
-        "critic": {
-          "score": 6,
-          "subscores": {
-            "hook": 4.5,
-            "music": 5.6,
-            "text": 10.0
-          },
-          "note": "Upravit: nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s; hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…'); 83 BPM mimo cíl 120–150 pro toto tempo klipu.",
-          "strengths": [
-            "nálada „energetic“ odpovídá energii záběru",
-            "text nezakrývá hlavní akci",
-            "dobře čitelné v 9:16"
-          ],
-          "fixes": [
-            "nejsilnější moment je až v 3.3 s – ořízni začátek o ~2.1 s",
-            "hook bez spouštěče zvědavosti (POV / otázka / číslo / 'počkej…')",
-            "83 BPM mimo cíl 120–150 pro toto tempo klipu"
-          ],
-          "facts": {
-            "clip_energy": 0.8,
-            "action_rate_per_min": 29.3,
-            "bpm": 83,
-            "target_bpm": [
-              120,
-              150
-            ]
-          }
-        },
-        "brand": {
-          "passed": true,
-          "score": 9.0,
-          "hard_fails": [],
-          "issues": [
-            "popisek je příliš krátký"
-          ],
-          "note": "V pořádku pro fanoušky i sponzory.",
-          "llm_used": false,
-          "suggested_hook": null,
-          "speech_problem": false
-        },
-        "qa": {
-          "passed": true,
-          "errors": [],
-          "warnings": [],
-          "facts": {
-            "duration": 4.07,
-            "size_mb": 2.53,
-            "width": 1080,
-            "height": 1920,
-            "fps": 30.0,
-            "vcodec": "h264",
-            "pix_fmt": "yuv420p",
-            "acodec": "aac",
-            "sample_rate": 48000,
-            "mean_db": -16.3,
-            "max_db": -1.4,
-            "black_s": 0,
-            "hook_ocr": true
-          }
-        }
-      },
-      "stage": "manual_edit",
-      "approved": true,
-      "published_url": null,
-      "metrics": {
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null,
-        "saves": null
-      }
-    },
-    {
-      "id": "edit-2026-12-24:E04v2",
-      "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:13:47+00:00",
-      "run_id": "edit-2026-12-24",
-      "variant_id": "E04v2",
+      "variant_id": "E04v3",
       "niche": null,
       "mood": "aggressive",
       "bpm": 96,
@@ -635,8 +517,8 @@
       "hook_template_id": null,
       "format_id": null,
       "duration_s": 13.23,
-      "video": "work/edits/E04v2.mp4",
-      "source_clip": "work/edits/E04v2.mp4",
+      "video": "work/edits/E04v3.mp4",
+      "source_clip": "work/edits/E04v3.mp4",
       "critic_score": 6,
       "critic_subscores": {
         "hook": 6.8,
@@ -728,7 +610,7 @@
           "warnings": [],
           "facts": {
             "duration": 13.23,
-            "size_mb": 8.64,
+            "size_mb": 8.63,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -755,5 +637,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-24T12:13:47+00:00"
+  "updated_at": "2026-12-24T12:22:03+00:00"
 }

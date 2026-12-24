@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from council.common import PLACEHOLDERS, THEMES, TONE, ask_json, theme_hooks  # noqa: E402
+from reel_text import EMOJI  # noqa: E402
 from trend_scout import fill_hook, load_trends, placeholders  # noqa: E402
 
 THEME_TAGS = {
@@ -89,6 +90,11 @@ def _clean_tags(tags: list[str]) -> list[str]:
     return out[:6]
 
 
+def no_emoji(text: str) -> str:
+    """David wants no emoji, neither on screen nor in captions."""
+    return re.sub(r"[ \t]{2,}", " ", EMOJI.sub("", text)).strip()
+
+
 def write_copy(theme: str, hook: str, clip: dict, rng: random.Random, trends: dict | None = None,
                use_llm: bool = True, avoid: list[str] | None = None) -> dict:
     trends = trends or load_trends()
@@ -104,15 +110,15 @@ def write_copy(theme: str, hook: str, clip: dict, rng: random.Random, trends: di
             f"Don't reuse wording from today's other captions: {avoid or []}\n\n"
             "Rules: casual native English, first person, one good joke instead of three weak ones; joke about David, never "
             "about opponents, referees or anyone's body; no swearing, betting, alcohol or politics; 60–220 characters; "
-            "max 2 emoji; end with a short question for the comments; don't repeat the hook. "
+            "no emoji; end with a short question for the comments; don't repeat the hook. "
             f"Hashtags: 4–6 in English, from {THEME_TAGS[theme] + trend_tags[:12]} or similar."
         )
         res = ask_json(prompt, COPY_SCHEMA, effort="low", max_tokens=3000)
         if res and 30 <= len(res.get("caption", "")) <= 900:
-            return {"caption": res["caption"].strip(), "hashtags": _clean_tags(res["hashtags"]), "copy_source": "claude"}
+            return {"caption": no_emoji(res["caption"]), "hashtags": _clean_tags(res["hashtags"]), "copy_source": "claude"}
     caption = rng.choice([c for c in CAPTIONS[theme] if c not in (avoid or [])] or CAPTIONS[theme])
     pool = list(dict.fromkeys(THEME_TAGS[theme][:3] + rng.sample(trend_tags, min(3, len(trend_tags)))))
-    return {"caption": caption, "hashtags": _clean_tags(pool), "copy_source": "template"}
+    return {"caption": no_emoji(caption), "hashtags": _clean_tags(pool), "copy_source": "template"}
 
 
 if __name__ == "__main__":

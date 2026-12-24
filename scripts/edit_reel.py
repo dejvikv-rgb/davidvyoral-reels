@@ -5,13 +5,13 @@ The daily batch turns ONE clip into one Reel. This tool cuts SEVERAL clips toget
 with speed changes, freeze frames, timed texts and a 9:16 crop that follows the player.
 
 Spec (see README, "Montage"):
-  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8, "hook_px": 86, "hook_y": 0.45,
+  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8, "hook_px": 96, "hook_y": 0.45,
               "caption": "...", "hashtags": ["#..."],
               "music": "energy/track.m4a", "music_offset": 0.0,
               "segments": [{"src": "training/a.mp4", "in": 12.0, "out": 14.1, "speed": 1.0,
                             "track": true, "zoom": 1.2, "zoom_to": 1.4, "cx": 0.5, "cy": 0.5,
                             "freeze": 0.0, "dy": 0.04, "rotate180": false, "layout": "crop", "eq": "eq=gamma=1.5"}],
-              "texts": [{"text": "...", "start": 3.0, "end": 4.5, "y": 0.45, "px": 86}]}]}
+              "texts": [{"text": "...", "start": 3.0, "end": 4.5, "y": 0.45, "px": 96}]}]}
 
 `dy` moves the framing relative to the tracked player (negative = player lower in the picture).
 `xfade` dissolves a segment in over that many seconds (hides a cut).
@@ -169,7 +169,7 @@ def text_layers(r: dict, dur: float, tmp: Path) -> tuple[list[tuple[Path, float,
     return layers, boxes
 
 
-def build(r: dict, out_dir: str, run_id: str) -> dict:
+def build(r: dict, out_dir: str, run_id: str, clean: bool = False) -> dict:
     out = Path(out_dir) / f"{r['id']}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     dur = sum(sum(seg_frames(s)) for s in r["segments"]) / FPS
@@ -177,7 +177,9 @@ def build(r: dict, out_dir: str, run_id: str) -> dict:
     meta = load_json(MUSIC_DIR / "library.json", {}).get("tracks", {}).get(r["music"], {})
     with tempfile.TemporaryDirectory() as tmp:
         layers, boxes = text_layers(r, dur, Path(tmp))
-        chain, cur = ["[0:v]unsharp=5:5:0.5[v0]"], "v0"
+        chain, cur = ["[0:v]unsharp=5:5:0.5" + (",split[v0][raw]" if clean else "[v0]")], "v0"
+        if clean:  # second file without text, for typing it in the Instagram app
+            chain.append("[raw]setsar=1,format=yuv420p[vc]")
         for i, (_, a0, a1) in enumerate(layers):
             chain.append(f"[{cur}][{i + 2}:v]overlay=0:0:format=auto:enable='gte(t,{a0:.3f})*lt(t,{a1:.3f})'[v{i + 1}]")
             cur = f"v{i + 1}"
@@ -187,10 +189,13 @@ def build(r: dict, out_dir: str, run_id: str) -> dict:
                f"{';'.join(chain)};[{cur}]setsar=1,format=yuv420p[v];"
                f"[1:a]aresample=48000,adelay={int(r.get('music_delay', 0) * 1000)}:all=1,apad,atrim=0:{dur:.3f},"
                f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,afade=t=out:st={max(0, dur - 0.4):.2f}:d=0.4,"
-               "aformat=channel_layouts=stereo[a]",
-               "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "fast"), "-crf", "20",
+               "aformat=channel_layouts=stereo" + (",asplit[a][ac]" if clean else "[a]")]
+        enc = ["-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", os.environ.get("X264_PRESET", "fast"), "-crf", "20",
                "-profile:v", "high", "-level", "4.2", "-g", str(FPS * 2), "-colorspace", "bt709", "-color_primaries", "bt709",
-               "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)]
+               "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart"]
+        cmd += ["-map", "[v]", "-map", "[a]", *enc, str(out)]
+        if clean:
+            cmd += ["-map", "[vc]", "-map", "[ac]", *enc, str(out.with_name(f"{out.stem}_clean.mp4"))]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         try:
             last = None
@@ -238,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=Path("work/edits"))
     ap.add_argument("--only", help="comma separated reel ids")
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--clean", action="store_true", help="also write <id>_clean.mp4 without on-screen text")
     ap.add_argument("--log", action="store_true", help="write approved Reels to data/history.json")
     a = ap.parse_args(argv)
     reels = json.loads(a.spec.read_text(encoding="utf-8"))["reels"]
@@ -245,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
         reels = [r for r in reels if r["id"] in a.only.split(",")]
     run_id, t0 = f"edit-{date.today().isoformat()}", time.time()
     with ProcessPoolExecutor(a.workers) as ex:
-        res = list(ex.map(build, reels, [str(a.out)] * len(reels), [run_id] * len(reels)))
+        res = list(ex.map(build, reels, [str(a.out)] * len(reels), [run_id] * len(reels), [a.clean] * len(reels)))
     for v in res:
         c = v["council"]
         print(f"{'✓' if v['status'] == 'approved' else '✗'} {v['id']} {v['duration_s']} s  critic {c['critic']['score']} "

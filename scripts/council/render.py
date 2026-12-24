@@ -31,9 +31,9 @@ from media_analysis import SAFE_ZONE, analyse, heat_centroid_x, load_audio  # no
 
 W, H, FPS = 1080, 1920, 30
 FONTS = Path(__file__).resolve().parents[2] / "assets" / "fonts"
-FONT = os.environ.get("REEL_FONT", "Reel Serif")  # same look as scripts/reel_text.py
-HOOK_PX, SUB_PX = 86, 58
-ASS_SCALE = 1.233                    # libass sizes a font by ascent + descent, not by em
+FONT = os.environ.get("REEL_FONT", "Dosis ExtraBold")  # same look as scripts/reel_text.py
+HOOK_PX, SUB_PX = 96, 64
+ASS_SCALE = 1.360                    # libass sizes a font by ascent + descent, not by em
 HOOK_CENTER = 0.45                   # hook sits in the middle of the screen
 SUB_BOTTOM = SAFE_ZONE["bottom"] - 0.03  # subtitles end above the caption/CTA UI
 SIDE = 0.08                          # left margin; right edge stays < SAFE_ZONE["right"]
@@ -96,7 +96,7 @@ def build_ass(hook: str, subs: list[dict], duration: float) -> tuple[str, list[d
     hook_px = HOOK_PX
     hook_lines = _wrap(hook_txt, 18, 2)
     if max((len(l) for l in hook_lines), default=0) > 20:
-        hook_px, hook_lines = 70, _wrap(hook_txt, 21, 3)
+        hook_px, hook_lines = 78, _wrap(hook_txt, 21, 3)
     hook_end = min(duration, 2.8)
     side_px = int(SIDE * W)
     hh = len(hook_lines) * hook_px * ASS_SCALE / H
