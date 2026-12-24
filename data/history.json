@@ -125,7 +125,7 @@
     {
       "id": "edit-2026-12-24:E02v4",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:22:03+00:00",
+      "logged_at": "2026-12-24T12:28:30+00:00",
       "run_id": "edit-2026-12-24",
       "variant_id": "E02v4",
       "niche": null,
@@ -216,7 +216,7 @@
           "warnings": [],
           "facts": {
             "duration": 7.93,
-            "size_mb": 15.65,
+            "size_mb": 15.64,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -245,7 +245,7 @@
     {
       "id": "edit-2026-12-24:E12v4",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:22:03+00:00",
+      "logged_at": "2026-12-24T12:28:30+00:00",
       "run_id": "edit-2026-12-24",
       "variant_id": "E12v4",
       "niche": null,
@@ -261,7 +261,7 @@
       "critic_score": 7,
       "critic_subscores": {
         "hook": 5.3,
-        "music": 7.4,
+        "music": 7.6,
         "text": 10.0
       },
       "critic_note": "Doporučuji: 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s.",
@@ -313,7 +313,7 @@
           "score": 7,
           "subscores": {
             "hook": 5.3,
-            "music": 7.4,
+            "music": 7.6,
             "text": 10.0
           },
           "note": "Doporučuji: 129 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.5 s – ořízni začátek o ~4.3 s.",
@@ -328,8 +328,8 @@
             "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track"
           ],
           "facts": {
-            "clip_energy": 0.77,
-            "action_rate_per_min": 26.1,
+            "clip_energy": 0.74,
+            "action_rate_per_min": 21.7,
             "bpm": 129,
             "target_bpm": [
               120,
@@ -358,7 +358,7 @@
           ],
           "facts": {
             "duration": 13.8,
-            "size_mb": 9.07,
+            "size_mb": 8.97,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -387,7 +387,7 @@
     {
       "id": "edit-2026-12-24:E05v5",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:22:03+00:00",
+      "logged_at": "2026-12-24T12:28:30+00:00",
       "run_id": "edit-2026-12-24",
       "variant_id": "E05v5",
       "niche": null,
@@ -403,7 +403,7 @@
       "critic_score": 9,
       "critic_subscores": {
         "hook": 7.4,
-        "music": 9.3,
+        "music": 9.2,
         "text": 10.0
       },
       "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „coach: “use your head”“, 123 BPM sedí na tempo klipu (100–125).",
@@ -435,7 +435,7 @@
           "score": 9,
           "subscores": {
             "hook": 7.4,
-            "music": 9.3,
+            "music": 9.2,
             "text": 10.0
           },
           "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „coach: “use your head”“, 123 BPM sedí na tempo klipu (100–125).",
@@ -477,7 +477,7 @@
           "warnings": [],
           "facts": {
             "duration": 7.73,
-            "size_mb": 4.8,
+            "size_mb": 4.67,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -506,7 +506,7 @@
     {
       "id": "edit-2026-12-24:E04v3",
       "date": "2026-12-24",
-      "logged_at": "2026-12-24T12:22:03+00:00",
+      "logged_at": "2026-12-24T12:28:30+00:00",
       "run_id": "edit-2026-12-24",
       "variant_id": "E04v3",
       "niche": null,
@@ -519,13 +519,13 @@
       "duration_s": 13.23,
       "video": "work/edits/E04v3.mp4",
       "source_clip": "work/edits/E04v3.mp4",
-      "critic_score": 6,
+      "critic_score": 7,
       "critic_subscores": {
         "hook": 6.8,
         "music": 2.6,
         "text": 10.0
       },
-      "critic_note": "Upravit: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s; 96 BPM mimo cíl 120–150 pro toto tempo klipu.",
+      "critic_note": "Doporučuji: úderný hook „when coach says “last sprint”“, nálada „aggressive“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s.",
       "theme": "humor_pov",
       "source": "input/training/pisek_sprinty_2.mp4",
       "source_start": 41.3,
@@ -566,13 +566,13 @@
       "music_folder": "energy",
       "council": {
         "critic": {
-          "score": 6,
+          "score": 7,
           "subscores": {
             "hook": 6.8,
             "music": 2.6,
             "text": 10.0
           },
-          "note": "Upravit: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s; 96 BPM mimo cíl 120–150 pro toto tempo klipu.",
+          "note": "Doporučuji: úderný hook „when coach says “last sprint”“, nálada „aggressive“ odpovídá energii záběru, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 9.6 s – ořízni začátek o ~8.4 s.",
           "strengths": [
             "úderný hook „when coach says “last sprint”“",
             "nálada „aggressive“ odpovídá energii záběru",
@@ -610,7 +610,7 @@
           "warnings": [],
           "facts": {
             "duration": 13.23,
-            "size_mb": 8.63,
+            "size_mb": 8.62,
             "width": 1080,
             "height": 1920,
             "fps": 30.0,
@@ -637,5 +637,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-24T12:22:03+00:00"
+  "updated_at": "2026-12-24T12:28:30+00:00"
 }

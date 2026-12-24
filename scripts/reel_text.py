@@ -1,6 +1,6 @@
-"""On-screen text in the look @d.vyoral uses on Instagram: "Modern" bold, white with a black outline,
-centred in the middle of the screen, no emoji. Instagram's Modern is Aveny T (commercial), so this
-uses Dosis ExtraBold (OFL) as the closest free stand-in."""
+"""On-screen text in the look @d.vyoral uses on Instagram: heavy serif, lowercase, white with a thin black outline,
+centred in the middle of the screen, no emoji. Size, spacing and outline were measured on a screenshot of
+his own Reel; the font is the closest free match (an instance of Fraunces, OFL)."""
 from __future__ import annotations
 
 import re
@@ -9,12 +9,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
-FONT_FILE = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "Dosis_800ExtraBold.ttf"
+FONT_FILE = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "ReelSerif.ttf"
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d]")
-PX = 96            # font size
-LEADING = 1.12     # line spacing in font sizes
-OUTLINE = 0.11     # outline width in font sizes
-CENTER_Y = 0.45    # middle of the text block, fraction of the height
+PX = 90            # font size
+LEADING = 1.1      # line spacing in font sizes
+OUTLINE = 0.06     # outline width in font sizes
+CENTER_Y = 0.5     # middle of the text block, fraction of the height
 MAX_W = 820        # px, keeps clear of Instagram's right-hand buttons
 
 
@@ -45,7 +45,7 @@ def render(text: str, px: int = PX, center_y: float = CENTER_Y) -> tuple[Image.I
         do.text(at, ln, font=font, fill=255, stroke_width=stroke, stroke_fill=255, anchor="ms")
         df.text(at, ln, font=font, fill=255, anchor="ms")
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    im.putalpha(outline.filter(ImageFilter.GaussianBlur(px * 0.08)).point(lambda v: int(v * 0.45)))
+    im.putalpha(outline.filter(ImageFilter.GaussianBlur(px * 0.05)).point(lambda v: int(v * 0.4)))
     im.alpha_composite(Image.merge("RGBA", [Image.new("L", (W, H), 0)] * 3 + [outline]))
     im.alpha_composite(Image.merge("RGBA", [Image.new("L", (W, H), 255)] * 3 + [fill]))
     bw = min(MAX_W, max(font.getlength(ln) for ln in lines)) + 2 * stroke

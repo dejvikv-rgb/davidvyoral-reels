@@ -134,8 +134,8 @@ publishing (Telegram says so), `"season": ["12-01", "01-06"]` limits a track to 
 
 ### On-screen text
 
-Instagram's "Modern" in bold: white with a black outline, in the middle of the screen, **no emoji** (captions neither).
-Instagram's font is Aveny T (commercial), so renders use Dosis ExtraBold (`assets/fonts/Dosis_800ExtraBold.ttf`, OFL) as a stand-in.
+Same look as @d.vyoral's own Reels (measured on his screenshot): heavy serif, lowercase, white with a thin black outline, in the
+middle of the screen, **no emoji** (captions neither). Font: `assets/fonts/ReelSerif.ttf`, an instance of Fraunces (OFL), the closest free match.
 `scripts/reel_text.py` draws it for montages, the daily batch uses the same font through libass. In a spec, `y` / `hook_y`
 move a text and `px` / `hook_px` resize it. `edit_reel.py --clean` also writes a version without text, for typing it in the app.
 

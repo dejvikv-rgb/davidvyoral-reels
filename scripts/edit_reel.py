@@ -5,13 +5,13 @@ The daily batch turns ONE clip into one Reel. This tool cuts SEVERAL clips toget
 with speed changes, freeze frames, timed texts and a 9:16 crop that follows the player.
 
 Spec (see README, "Montage"):
-  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8, "hook_px": 96, "hook_y": 0.45,
+  {"reels": [{"id": "E01", "theme": "action", "hook": "...", "hook_until": 2.8, "hook_px": 90, "hook_y": 0.5,
               "caption": "...", "hashtags": ["#..."],
               "music": "energy/track.m4a", "music_offset": 0.0,
               "segments": [{"src": "training/a.mp4", "in": 12.0, "out": 14.1, "speed": 1.0,
                             "track": true, "zoom": 1.2, "zoom_to": 1.4, "cx": 0.5, "cy": 0.5,
                             "freeze": 0.0, "dy": 0.04, "rotate180": false, "layout": "crop", "eq": "eq=gamma=1.5"}],
-              "texts": [{"text": "...", "start": 3.0, "end": 4.5, "y": 0.45, "px": 96}]}]}
+              "texts": [{"text": "...", "start": 3.0, "end": 4.5, "y": 0.5, "px": 90}]}]}
 
 `dy` moves the framing relative to the tracked player (negative = player lower in the picture).
 `xfade` dissolves a segment in over that many seconds (hides a cut).
