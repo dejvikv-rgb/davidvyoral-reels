@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from council.common import REEL_LANG  # noqa: E402
-from media_analysis import SAFE_ZONE, analyse, heat_centroid_x  # noqa: E402
+from media_analysis import SAFE_ZONE, analyse, heat_centroid_x, load_audio  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONTS = Path(__file__).resolve().parents[2] / "assets" / "fonts"
@@ -62,7 +62,7 @@ def transcribe(clip: Path) -> list[dict]:
     if _whisper is None:
         _whisper = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8",
                                 cpu_threads=int(os.environ.get("WHISPER_THREADS", "2")))
-    segs, _ = _whisper.transcribe(str(clip), language=os.environ.get("WHISPER_LANG", "cs"), vad_filter=True,
+    segs, _ = _whisper.transcribe(load_audio(clip, 16000), language=os.environ.get("WHISPER_LANG", "cs"), vad_filter=True,
                                   task="translate" if REEL_LANG == "en" else "transcribe",  # Czech speech → English subtitles
                                   beam_size=1, condition_on_previous_text=False)
     out = []
@@ -208,7 +208,12 @@ def render(clip: Path, out: Path, hook: str, music: Path | None, music_offset: f
     cx = heat_centroid_x(sig.heatmap)
     path = player_path(clip) if info.width / info.height > W / H else None
     dur = round(info.duration, 3)
-    subs = transcribe(clip) if captions and speech == "keep" and info.has_audio else []
+    subs = []
+    if captions and speech == "keep" and info.has_audio:
+        try:
+            subs = transcribe(clip)
+        except Exception as e:  # subtitles are optional – never lose the whole Reel over them
+            print(f"  ! subtitles skipped: {type(e).__name__}: {e}")
     ass, overlays = build_ass(hook, subs, dur)
 
     with tempfile.TemporaryDirectory() as tmp:
