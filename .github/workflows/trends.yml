@@ -35,8 +35,20 @@ jobs:
       - name: Install dependencies
         run: pip install "anthropic>=2.23"
 
+      # private Reel insights (skip rate, sends) used to rank hooks; the run works without them
+      - name: Checkout private insights (optional)
+        if: vars.ASSETS_REPO != ''
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.ASSETS_REPO }}
+          token: ${{ secrets.ASSETS_REPO_TOKEN }}
+          path: _assets
+          sparse-checkout: insights
+
       - name: Run Trend Scout
         env:
+          INSIGHTS_FILE: ${{ github.workspace }}/_assets/insights/instagram.json
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}       # optional
         run: |

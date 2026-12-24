@@ -408,6 +408,9 @@ def rank_hooks(hooks: list[dict], week: str, hot_ids: set[str]) -> list[dict]:
             score += (s["avg_critic"] - 7) * 0.15          # critic liked it
         if s.get("avg_engagement") is not None:
             score += min(s["avg_engagement"] / 0.05, 2) * 0.4  # 5 % engagement ≈ +0.4
+        if (n := s.pop("insight_n", 0)):                   # real skip rate + sends; few Reels = small say
+            score += s["insight"] * 0.8 * n / (n + 3)
+        s.pop("insight", None)                             # private number, trends.json is public
         score -= 0.25 * recent.get(h["id"], 0)             # rotate: avoid repeating last posts
         h["weight"] = round(score, 3)
         h["stats"] = s or None

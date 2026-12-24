@@ -12,21 +12,27 @@ Library use (critic_agent.py does this automatically):
 CLI:
     python scripts/performance_log.py summary              # what works best so far
     python scripts/performance_log.py add-metrics <id> --views 12000 --likes 900 --saves 40
+    python scripts/performance_log.py insights             # what holds viewers on the real account
+
+Instagram Insights (skip rate, watch time, sends) are private, so they live in the private assets repo
+(`insights/instagram.json`, path in INSIGHTS_FILE) and are joined to history.json by the Reel's shortcode.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "data" / "history.json"
+INSIGHTS = Path(os.environ.get("INSIGHTS_FILE", ROOT.parent / "davidvyoral-reels-assets" / "insights" / "instagram.json"))
 
 
 def load_history(path: Path = HISTORY) -> dict:
@@ -126,9 +132,45 @@ def engagement(e: dict) -> float | None:
     return inter / views
 
 
-def hook_stats(path: Path = HISTORY) -> dict[str, dict]:
-    """Per hook_template_id: uses, avg critic score, avg engagement (used by trend_scout)."""
-    agg: dict[str, dict] = defaultdict(lambda: {"uses": 0, "scores": [], "eng": []})
+def shortcode(url: str | None) -> str | None:
+    m = re.search(r"/(?:reel|reels|p)/([\w-]+)", url or "")
+    return m.group(1) if m else None
+
+
+def load_insights(path: Path = INSIGHTS) -> dict[str, dict]:
+    """{shortcode: numbers} from the private insights file; empty when it isn't there."""
+    try:
+        reels = json.loads(path.read_text())["reels"]
+    except (FileNotFoundError, json.JSONDecodeError, KeyError):
+        return {}
+    return {c: r for r in reels if (c := shortcode(r.get("url"))) and r.get("reach")}
+
+
+def insight_score(r: dict, everyone: list[dict]) -> float:
+    """-1 … 1: how a Reel did against the account's own median (skip rate and sends per reach)."""
+    def rel(key, good):
+        base = median(key(x) for x in everyone)
+        return max(-1.0, min(1.0, good * (key(r) - base) / base)) if base else 0.0
+    return (rel(lambda x: x["skip_rate"], -1) + rel(lambda x: x["shares"] / x["reach"], 1)) / 2
+
+
+def insights_report(path: Path = INSIGHTS) -> str:
+    rows = sorted(load_insights(path).values(), key=lambda r: -r["reach"])
+    if not rows:
+        return f"no insights in {path}"
+    lines = [f"{len(rows)} Reels, sorted by reach", f"{'reach':>7} {'skip':>5} {'watch':>6} {'sends':>6} {'score':>6}  caption"]
+    for r in rows:
+        lines.append(f"{r['reach']:>7} {r['skip_rate']:>5.0%} {r['avg_watch_s']:>5.1f}s {r['shares'] / r['reach']:>6.2%} "
+                     f"{insight_score(r, rows):>+6.2f}  {r['caption'].splitlines()[0][:50]}")
+    if len(rows) < 20:
+        lines.append(f"Only {len(rows)} Reels: treat differences as hints, not rules.")
+    return "\n".join(lines)
+
+
+def hook_stats(path: Path = HISTORY, insights: Path = INSIGHTS) -> dict[str, dict]:
+    """Per hook_template_id: uses, avg critic score, avg engagement, avg insight score (used by trend_scout)."""
+    agg: dict[str, dict] = defaultdict(lambda: {"uses": 0, "scores": [], "eng": [], "ins": []})
+    live = load_insights(insights)
     for e in load_history(path)["entries"]:
         key = e.get("hook_template_id")
         if not key:
@@ -139,9 +181,12 @@ def hook_stats(path: Path = HISTORY) -> dict[str, dict]:
             a["scores"].append(e["critic_score"])
         if (er := engagement(e)) is not None:
             a["eng"].append(er)
+        if (r := live.get(shortcode(e.get("published_url")))):
+            a["ins"].append(insight_score(r, list(live.values())))
     return {k: {"uses": v["uses"],
                 "avg_critic": round(mean(v["scores"]), 2) if v["scores"] else None,
-                "avg_engagement": round(mean(v["eng"]), 4) if v["eng"] else None}
+                "avg_engagement": round(mean(v["eng"]), 4) if v["eng"] else None,
+                "insight": round(mean(v["ins"]), 3) if v["ins"] else None, "insight_n": len(v["ins"])}
             for k, v in agg.items()}
 
 
@@ -174,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("summary")
+    sub.add_parser("insights", help="Reels on the account ranked by reach, with skip rate and sends")
     m = sub.add_parser("add-metrics", help="attach Instagram/TikTok numbers to a logged entry")
     m.add_argument("id", help="entry id (or its suffix, e.g. '2026-12-20T10:00:A')")
     for k in ("views", "likes", "comments", "shares", "saves"):
@@ -183,6 +229,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "summary":
         print(summary())
+        return 0
+    if args.cmd == "insights":
+        print(insights_report())
         return 0
     metrics = {k: getattr(args, k) for k in ("views", "likes", "comments", "shares", "saves")}
     if not add_metrics(args.id, metrics):

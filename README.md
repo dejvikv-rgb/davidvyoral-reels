@@ -110,7 +110,7 @@ input/ ─► Highlight Picker ─► Diversity Agent ─► Vibe Matcher ─►
 | `diversity_agent.py` | no clip window reused (today / 30 days), no hook template or text repeated (today / 5 days), one track per day (falls back to "least used" + warning when the library is small), one format per theme |
 | `vibe_matcher.py` | clip energy (OpenCV frame diff + action peaks) → folder + BPM + mood; never `chill_pov` under energy ≥ 0.6, never `energy` under ≤ 0.3; beat-sync puts the strongest beat on the clip's peak |
 | `render.py` | smart 9:16 crop on the motion, hook 0–2.8 s, Whisper subtitles, music under original sound, −14 LUFS, H.264/AAC faststart |
-| `brand_safety_agent.py` | vulgarity, disrespect, gambling/alcohol/politics → hard fail; clichés, CAPS, emoji/“!!!” spam, hashtag count, missing question → penalty; + Claude judge (natural, witty, professional, sponsor-safe) if `ANTHROPIC_API_KEY` |
+| `brand_safety_agent.py` | vulgarity, disrespect, gambling/alcohol/politics → hard fail; clichés, CAPS, emoji/“!!!” spam, hashtag count, long captions → penalty; + Claude judge (natural, witty, professional, sponsor-safe) if `ANTHROPIC_API_KEY` |
 | `source_check.py` | Source Integrity: Tesseract OCR drops footage that already has burned-in text (exported Reels, stories) before planning; QA uses it to confirm the hook is really readable |
 | `qa_agent.py` | ffprobe: exactly 1080×1920, h264/yuv420p, 24–60 fps, 3–90 s, AAC audio not silent, decodes cleanly, < 30 % black, faststart, < 50 MB, all text boxes inside the Reels safe zone (top 14 %, bottom 35 %, right buttons) |
 
@@ -138,6 +138,19 @@ Same look as @d.vyoral's own Reels (measured on his screenshot): heavy serif, lo
 middle of the screen, **no emoji** (captions neither). Font: `assets/fonts/ReelSerif.ttf`, an instance of Fraunces (OFL), the closest free match.
 `scripts/reel_text.py` draws it for montages, the daily batch uses the same font through libass. In a spec, `y` / `hook_y`
 move a text and `px` / `hook_px` resize it. `edit_reel.py --clean` also writes a version without text, for typing it in the app.
+
+### Real Instagram numbers
+
+`python scripts/performance_log.py insights` ranks the Reels on the account by reach with skip rate, watch time and sends.
+The numbers are private, so they stay in the assets repo (`insights/instagram.json`, override with `INSIGHTS_FILE`); a Claude
+session refreshes them through the Windsor connector (skill `instagram-insights`). A published Reel is linked with
+`performance_log.py add-metrics <id> --url <reel url>`; from then on its result moves the weight of its hook template in the
+weekly trends run (small effect while there are few Reels). Captions follow David's own: one dry line, 3–8 words, 5 hashtags.
+
+### Claude skills (`.claude/skills/`)
+
+Loaded by every Claude Code session on this repo. Own: `instagram-insights`, `trend-check`, `studium`, `visual-explainer`,
+`portfolio-math`. Third-party, unmodified, with their licences: see `.claude/skills/THIRD_PARTY.md`.
 
 ### Language and tone
 
