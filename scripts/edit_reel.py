@@ -13,6 +13,7 @@ Spec (see README, "Montage"):
                             "freeze": 0.0, "dy": 0.04, "rotate180": false, "layout": "crop", "eq": "eq=gamma=1.5"}],
               "texts": [{"text": "...", "start": 3.0, "end": 4.5, "y": 0.5, "px": 90}]}]}
 
+`ai` 0–1 blends in AI upscaling (see upscale.py); `zoom` 0.8–1 shows more of the scene (the ground gets stretched).
 `dy` moves the framing relative to the tracked player (negative = player lower in the picture).
 `xfade` dissolves a segment in over that many seconds (hides a cut).
 `whip` joins two segments with a vertical camera-tumble blur of that many seconds.
@@ -48,6 +49,7 @@ from highlight_picker import HDR_TONEMAP, is_hdr  # noqa: E402
 from media_analysis import probe  # noqa: E402
 from performance_log import log_variants  # noqa: E402
 from trend_scout import load_trends  # noqa: E402
+from upscale import upscale  # noqa: E402
 
 cv2.setNumThreads(1)  # reels already render in parallel processes
 
@@ -136,11 +138,24 @@ def frames_of(s: dict):
         else:
             ch = min(h, w * H / W) / z
             cw = ch * W / H
-            x, y = np.clip(cx * w - cw / 2, 0, w - cw), np.clip(cy * h - ch / 2, 0, h - ch)
+            x, y = np.clip(cx * w - cw / 2, 0, w - cw), np.clip(cy * h - ch / 2, 0, max(0, h - ch))
             M = np.array([[W / cw, 0, -x * W / cw], [0, H / ch, -y * H / ch]], np.float64)  # sub-pixel = no jitter
             shrink = W / cw < 0.9
-            out = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_AREA if shrink else cv2.INTER_CUBIC,
-                                 borderMode=cv2.BORDER_REPLICATE)
+            if ch > h:  # zoom < 1 shows more than the source height: the ground at the bottom is stretched, ever more downwards
+                rows = np.arange(H) * ch / H
+                keep = 0.72 * h                      # untouched part; below it `u` runs 0..1 over the stretched ground
+                u = np.clip((rows - keep) / (ch - keep), 0, 1)
+                k_ = (ch - keep) / (h - 1 - keep)    # starts with the original scale, ends exactly on the last row
+                rows = np.where(rows < keep, rows, keep + (h - 1 - keep) * (k_ * u + (1 - k_) * u ** 2) if k_ <= 2 else rows)
+                mx = np.tile((x + np.arange(W) * cw / W).astype(np.float32), (H, 1))
+                my = np.tile(np.clip(rows, 0, h - 1).astype(np.float32)[:, None], (1, W))
+                out = cv2.remap(f, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            else:
+                out = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_AREA if shrink else cv2.INTER_CUBIC,
+                                     borderMode=cv2.BORDER_REPLICATE)
+            if s.get("ai"):
+                small = cv2.resize(out, (round(cw), round(ch)), interpolation=cv2.INTER_AREA)
+                out = cv2.addWeighted(upscale(small, (W, H)), s["ai"], out, 1 - s["ai"], 0)
         yield out
 
 
