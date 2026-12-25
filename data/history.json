@@ -986,7 +986,97 @@
         "shares": null,
         "saves": null
       }
+    },
+    {
+      "id": "batch-2026-12-25:R01",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T08:44:12+00:00",
+      "run_id": "batch-2026-12-25",
+      "variant_id": "R01",
+      "niche": "beach_volleyball",
+      "mood": "funny",
+      "bpm": 129.0,
+      "track": "Fun, Fun, Fun",
+      "hook": "Sand: 1. Me: 0.",
+      "hook_template_id": "hu_sand_me_en",
+      "format_id": "expectation_reality",
+      "duration_s": 5.005,
+      "video": "work/batch/2026-12-25/R01.mp4",
+      "source_clip": "work/batch/2026-12-25/clips/R01_a1_src.mp4",
+      "critic_score": 9,
+      "critic_subscores": {
+        "hook": 9.1,
+        "music": 9.0,
+        "text": 10.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „Sand: 1. Me: 0.“, nálada „funny“ odpovídá energii záběru. Drobnost: 129 BPM mimo cíl 100–125 pro toto tempo klipu.",
+      "theme": "humor_pov",
+      "source": "input/training/pisek_sprinty_1.mp4",
+      "source_start": 1.6,
+      "source_end": 6.6,
+      "extra_sources": [],
+      "track_file": "music/meme_funny/fun_fun_fun.m4a",
+      "music_folder": "meme_funny",
+      "council": {
+        "critic": 9,
+        "brand": 10.0
+      },
+      "stage": "council_approved",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
+    },
+    {
+      "id": "batch-2026-12-25:R02",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T08:44:12+00:00",
+      "run_id": "batch-2026-12-25",
+      "variant_id": "R02",
+      "niche": "beach_volleyball",
+      "mood": "energetic",
+      "bpm": 83.0,
+      "track": "I Get Up",
+      "hook": "Rate my decision making 1–10",
+      "hook_template_id": "ac_rate_my_decision_making_en",
+      "format_id": "slowmo_impact",
+      "duration_s": 5.005,
+      "video": "work/batch/2026-12-25/R02.mp4",
+      "source_clip": "work/batch/2026-12-25/clips/R02_a1_src.mp4",
+      "critic_score": 8,
+      "critic_subscores": {
+        "hook": 9.0,
+        "music": 9.0,
+        "text": 7.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „Rate my decision making 1–10“, 83 BPM sedí na tempo klipu (80–100). Drobnost: písmo by mohlo být o něco větší.",
+      "theme": "action",
+      "source": "input/gym/santa_triceps.mov",
+      "source_start": 4.03,
+      "source_end": 9.03,
+      "extra_sources": [],
+      "track_file": "music/energy/i_get_up.m4a",
+      "music_folder": "energy",
+      "council": {
+        "critic": 8,
+        "brand": 9.0
+      },
+      "stage": "council_approved",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
     }
   ],
-  "updated_at": "2026-12-25T08:39:10+00:00"
+  "updated_at": "2026-12-25T08:44:12+00:00"
 }
