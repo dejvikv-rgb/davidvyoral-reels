@@ -635,7 +635,358 @@
         "shares": null,
         "saves": null
       }
+    },
+    {
+      "id": "edit-2026-12-25:G01",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T08:39:10+00:00",
+      "run_id": "edit-2026-12-25",
+      "variant_id": "G01",
+      "niche": null,
+      "mood": "funny",
+      "bpm": 129,
+      "track": "Fun, Fun, Fun",
+      "hook": "when coach explains the drill for the third time",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 6.83,
+      "video": "work/edits/G01.mp4",
+      "source_clip": "work/edits/G01.mp4",
+      "critic_score": 7,
+      "critic_subscores": {
+        "hook": 6.2,
+        "music": 7.9,
+        "text": 7.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150). Drobnost: hook má 9 slov – zkrať na ≤ 7.",
+      "theme": "humor_pov",
+      "source": "input/training/smycka_hala.mov",
+      "source_start": 2.7,
+      "source_end": 4.3,
+      "extra_sources": [
+        [
+          "input/training/smycka_hala.mov",
+          0.0,
+          0.7
+        ],
+        [
+          "input/training/smycka_hala.mov",
+          0.95,
+          1.85
+        ],
+        [
+          "input/training/smycka_hala.mov",
+          4.35,
+          5.2
+        ]
+      ],
+      "track_file": "music/meme_funny/fun_fun_fun.m4a",
+      "music_folder": "meme_funny",
+      "council": {
+        "critic": {
+          "score": 7,
+          "subscores": {
+            "hook": 6.2,
+            "music": 7.9,
+            "text": 7.0
+          },
+          "note": "Doporučuji: akce hned v prvních 2 s, 129 BPM sedí na tempo klipu (120–150). Drobnost: hook má 9 slov – zkrať na ≤ 7.",
+          "strengths": [
+            "akce hned v prvních 2 s",
+            "129 BPM sedí na tempo klipu (120–150)"
+          ],
+          "fixes": [
+            "hook má 9 slov – zkrať na ≤ 7",
+            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track",
+            "řádek má 48 znaků – zalom na ≤ 32",
+            "text je na obrazovce jen 2.6 s (3.5 slov/s) – prodluž nebo zkrať"
+          ],
+          "facts": {
+            "clip_energy": 0.72,
+            "action_rate_per_min": 17.4,
+            "bpm": 129,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "facts": {
+            "duration": 6.83,
+            "size_mb": 8.08,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -16.9,
+            "max_db": -3.9,
+            "black_s": 0,
+            "hook_ocr": true
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
+    },
+    {
+      "id": "edit-2026-12-25:G02",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T08:39:10+00:00",
+      "run_id": "edit-2026-12-25",
+      "variant_id": "G02",
+      "niche": null,
+      "mood": "funny",
+      "bpm": 70,
+      "track": "původní zvuk z reelu mylana.byrd",
+      "hook": "when a beach player finds solid ground",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 7.73,
+      "video": "work/edits/G02.mp4",
+      "source_clip": "work/edits/G02.mp4",
+      "critic_score": 7,
+      "critic_subscores": {
+        "hook": 6.2,
+        "music": 7.2,
+        "text": 8.5
+      },
+      "critic_note": "Doporučuji: 70 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.0 s – ořízni začátek o ~3.8 s.",
+      "theme": "humor_pov",
+      "source": "input/training/smycka_oval_1.mov",
+      "source_start": 2.0,
+      "source_end": 3.4,
+      "extra_sources": [
+        [
+          "input/training/smycka_oval_1.mov",
+          0.0,
+          0.8
+        ],
+        [
+          "input/training/smycka_oval_1.mov",
+          3.5,
+          4.25
+        ],
+        [
+          "input/training/smycka_oval_2.mov",
+          0.0,
+          1.0
+        ],
+        [
+          "input/training/smycka_oval_2.mov",
+          3.55,
+          4.85
+        ]
+      ],
+      "track_file": "music/meme_funny/mylana_byrd.m4a",
+      "music_folder": "meme_funny",
+      "council": {
+        "critic": {
+          "score": 7,
+          "subscores": {
+            "hook": 6.2,
+            "music": 7.2,
+            "text": 8.5
+          },
+          "note": "Doporučuji: 70 BPM sedí na tempo klipu (120–150), text nezakrývá hlavní akci, dobře čitelné v 9:16. Drobnost: nejsilnější moment je až v 5.0 s – ořízni začátek o ~3.8 s.",
+          "strengths": [
+            "70 BPM sedí na tempo klipu (120–150)",
+            "text nezakrývá hlavní akci",
+            "dobře čitelné v 9:16"
+          ],
+          "fixes": [
+            "nejsilnější moment je až v 5.0 s – ořízni začátek o ~3.8 s",
+            "hudba „funny“ je klidnější než akce v klipu – zvol energičtější track",
+            "řádek má 38 znaků – zalom na ≤ 32"
+          ],
+          "facts": {
+            "clip_energy": 0.81,
+            "action_rate_per_min": 30.8,
+            "bpm": 70,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "facts": {
+            "duration": 7.73,
+            "size_mb": 12.75,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -16.8,
+            "max_db": -1.3,
+            "black_s": 0,
+            "hook_ocr": true
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
+    },
+    {
+      "id": "edit-2026-12-25:G03",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T08:39:10+00:00",
+      "run_id": "edit-2026-12-25",
+      "variant_id": "G03",
+      "niche": null,
+      "mood": "funny",
+      "bpm": 70,
+      "track": "původní zvuk z reelu mylana.byrd",
+      "hook": "when santa films his one pr of the year",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 7.13,
+      "video": "work/edits/G03.mp4",
+      "source_clip": "work/edits/G03.mp4",
+      "critic_score": 7,
+      "critic_subscores": {
+        "hook": 6.0,
+        "music": 8.8,
+        "text": 7.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, 70 BPM sedí na tempo klipu (120–150), nálada „funny“ odpovídá energii záběru. Drobnost: hook má 9 slov – zkrať na ≤ 7.",
+      "theme": "humor_pov",
+      "source": "input/gym/santa_bench_celek.mov",
+      "source_start": 5.62,
+      "source_end": 8.4,
+      "extra_sources": [
+        [
+          "input/funny/smycka_fitko_santa.mov",
+          2.5,
+          3.3
+        ],
+        [
+          "input/gym/santa_bench_celek.mov",
+          3.5,
+          5.6
+        ]
+      ],
+      "track_file": "music/meme_funny/mylana_byrd.m4a",
+      "music_folder": "meme_funny",
+      "council": {
+        "critic": {
+          "score": 7,
+          "subscores": {
+            "hook": 6.0,
+            "music": 8.8,
+            "text": 7.0
+          },
+          "note": "Doporučuji: akce hned v prvních 2 s, 70 BPM sedí na tempo klipu (120–150), nálada „funny“ odpovídá energii záběru. Drobnost: hook má 9 slov – zkrať na ≤ 7.",
+          "strengths": [
+            "akce hned v prvních 2 s",
+            "70 BPM sedí na tempo klipu (120–150)",
+            "nálada „funny“ odpovídá energii záběru"
+          ],
+          "fixes": [
+            "hook má 9 slov – zkrať na ≤ 7",
+            "řádek má 39 znaků – zalom na ≤ 32",
+            "text je na obrazovce jen 2.7 s (3.3 slov/s) – prodluž nebo zkrať"
+          ],
+          "facts": {
+            "clip_energy": 0.6,
+            "action_rate_per_min": 16.7,
+            "bpm": 70,
+            "target_bpm": [
+              120,
+              150
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "facts": {
+            "duration": 7.13,
+            "size_mb": 9.25,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -17.0,
+            "max_db": -1.3,
+            "black_s": 0,
+            "hook_ocr": true
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
     }
   ],
-  "updated_at": "2026-12-24T13:00:32+00:00"
+  "updated_at": "2026-12-25T08:39:10+00:00"
 }

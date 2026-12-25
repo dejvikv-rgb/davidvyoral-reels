@@ -1,0 +1,33 @@
+name: telegram-set
+
+# Sends a finished, hand-made set of Reels from the private assets repo (output/<set>/) to Telegram.
+# Started by hand (or by a Claude session); nothing is published on Instagram.
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "Folder in output/, e.g. 2026-12-25"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.ASSETS_REPO }}
+          token: ${{ secrets.ASSETS_REPO_TOKEN }}
+          path: _assets
+          sparse-checkout: output
+          lfs: true
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SET: ${{ inputs.set }}
+        run: python scripts/send_telegram.py --set "_assets/output/$SET"

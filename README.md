@@ -132,6 +132,8 @@ INPUT_DIR=../davidvyoral-reels-assets/input MUSIC_DIR=../davidvyoral-reels-asset
 `music/library.json` flags: `"ig_only": true` marks a guide snippet that must be replaced by the licensed in-app sound before
 publishing (Telegram says so), `"season": ["12-01", "01-06"]` limits a track to that window.
 
+`telegram-set` (Actions, manual) sends such a finished set from the assets repo to Telegram: `output/<set>/set.json` + the MP4s.
+
 ### On-screen text
 
 Same look as @d.vyoral's own Reels (measured on his screenshot): heavy serif, lowercase, white with a thin black outline, in the

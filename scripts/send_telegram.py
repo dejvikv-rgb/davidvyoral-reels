@@ -11,6 +11,7 @@ Usage:
     python scripts/send_telegram.py                          # today's work/batch/<date>/report.json
     python scripts/send_telegram.py --report path/report.json --dry-run
     python scripts/send_telegram.py --failure "batch crashed: …"
+    python scripts/send_telegram.py --set ../davidvyoral-reels-assets/output/2026-12-25   # hand-made set (set.json)
 """
 from __future__ import annotations
 
@@ -88,6 +89,11 @@ def summary_text(rep: dict) -> str:
         return "\n".join(lines + [f"• {e(n)}" for n in rep.get("notes", [])])
     lines.append(f"✅ <b>{len(ok)}/{rep['target']}</b> Reels prošlo sítem rady agentů "
                  f"(⏱ {rep.get('duration_min', '?')} min{', Claude ✓' if rep.get('llm') else ', bez Claude'})")
+    if not ok:
+        lines.append("📭 <b>Dnes nepřijde žádné video.</b> Důvody jsou níže, z tvojí strany není potřeba nic, "
+                     "pokud tu není napsané, že chybí videa.")
+    else:
+        lines.append(f"👇 Pod touhle zprávou přijde {len(ok)}× video a popisek ke zkopírování.")
     tot, got = Counter(v["theme"] for v in vs), Counter(v["theme"] for v in ok)
     labels = {v["theme"]: v.get("theme_label", v["theme"]) for v in vs}
     lines.append(" · ".join(f"{e(labels[t])} {got[t]}/{tot[t]}" for t in THEME_ORDER if tot[t]))
@@ -100,9 +106,12 @@ def summary_text(rep: dict) -> str:
     bad = [v for v in vs if v.get("status") != "approved"]
     if bad:
         lines.append("\n❌ <b>Vypadly</b>")
-        for v in bad:
+        reasons: dict[str, list[str]] = {}
+        for v in bad:                                  # one line per reason, not ten times the same error
             why = "; ".join(v.get("drop_reasons") or [v.get("drop_reason", "?")])
-            lines.append(f"• {e(v['id'])} {e(v.get('theme_label'))}: {e(why[:300])}")
+            reasons.setdefault(why[:300], []).append(v["id"])
+        for why, ids in reasons.items():
+            lines.append(f"• {e(', '.join(ids))}: {e(why)}")
     retried = [v for v in ok if v.get("attempt") == 2]
     if retried:
         lines.append("\n↻ Opraveno 2. pokusem: " + ", ".join(f"{e(v['id'])} ({e(', '.join(v.get('retry_changes', [])))})"
@@ -175,18 +184,39 @@ def deliver(rep: dict, video_root: Path = ROOT) -> int:
     return 1 if failed else 0
 
 
+def deliver_set(folder: Path) -> int:
+    """Hand-made Reels: set.json = {"title", "reels": [{"file", "name", "sound", "caption", "hashtags"}]}"""
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "dry")
+    data = json.loads((folder / "set.json").read_text())
+    missing = [r["file"] for r in data["reels"] if not (folder / r["file"]).is_file()]
+    if missing:
+        print(f"missing files: {missing}", file=sys.stderr)
+        return 1
+    send_text(f"🎬 <b>{e(data['title'])}</b>\n👇 {len(data['reels'])}× video, pod každým popisek ke zkopírování.")
+    for r in data["reels"]:
+        tg("sendVideo", {"chat_id": chat, "parse_mode": "HTML", "supports_streaming": "true", "width": "1080", "height": "1920",
+                         "caption": f"<b>{e(r['name'])}</b>\n⚠️ V IG ztlum zvuk videa a přidej <b>{e(r['sound'])}</b>"},
+           ("video", folder / r["file"]))
+        send_text(f"<pre>{e(r['caption'])}\n\n{e(' '.join(r['hashtags']))}</pre>")
+        print(f"sent {r['file']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     global DRY
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     today = datetime.now(ZoneInfo("Europe/Prague")).date().isoformat()
     ap.add_argument("--report", type=Path, default=ROOT / "work" / "batch" / today / "report.json")
     ap.add_argument("--dry-run", action="store_true", help="print instead of sending")
+    ap.add_argument("--set", type=Path, help="send a hand-made set (folder with set.json)")
     ap.add_argument("--failure", help="send only a failure notice with this text")
     args = ap.parse_args(argv)
     DRY = args.dry_run
     if not DRY and not (os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
         print("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set", file=sys.stderr)
         return 2
+    if args.set:
+        return deliver_set(args.set)
     if args.failure:
         send_text(f"🛑 <b>Reels batch {e(today)} selhal</b>\n{e(args.failure)}")
         return 0
