@@ -20,6 +20,8 @@ description: What David likes and rejects in his Reels, from his own feedback. R
 
 Don't reuse the song of a main Reel he posted in the last days.
 
+**No digital zoom, no slow motion on 30 fps footage.** He looks blurred and choppy. Pick moments when he is close to the camera and moving (zoom 1.0, speed 1.0).
+
 Before rendering, say in one sentence what happens on screen and why it is funny. If there is no event, reaction or turn, don't make it.
 No clips of him just walking, setting up the camera or standing. No repeats of one exercise more than twice. No emoji, text in the middle.
 Fewer good ones beat ten fillers: when the footage has no more jokes in it, ask David for new footage and say what to film.
