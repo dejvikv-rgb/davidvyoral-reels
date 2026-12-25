@@ -1208,7 +1208,123 @@
         "shares": null,
         "saves": null
       }
+    },
+    {
+      "id": "edit-2026-12-25:E05v7",
+      "date": "2026-12-25",
+      "logged_at": "2026-12-25T09:49:44+00:00",
+      "run_id": "edit-2026-12-25",
+      "variant_id": "E05v7",
+      "niche": null,
+      "mood": "emotional",
+      "bpm": 123,
+      "track": "Oogway Ascends",
+      "hook": "coach: “use your head”",
+      "hook_template_id": null,
+      "format_id": null,
+      "duration_s": 6.9,
+      "video": "work/edits/E05v7.mp4",
+      "source_clip": "work/edits/E05v7.mp4",
+      "critic_score": 9,
+      "critic_subscores": {
+        "hook": 7.1,
+        "music": 9.7,
+        "text": 10.0
+      },
+      "critic_note": "Doporučuji: akce hned v prvních 2 s, úderný hook „coach: “use your head”“, 123 BPM sedí na tempo klipu (100–125).",
+      "theme": "humor_pov",
+      "source": "input/../enhanced/hala_zasah_hd.mp4",
+      "source_start": 3.3,
+      "source_end": 7.3,
+      "extra_sources": [
+        [
+          "input/../enhanced/hala_zasah_hd.mp4",
+          0,
+          1.45
+        ],
+        [
+          "input/../enhanced/hala_zasah_hd.mp4",
+          1.45,
+          1.6
+        ],
+        [
+          "input/../enhanced/hala_zasah_hd.mp4",
+          1.6,
+          2.6
+        ]
+      ],
+      "track_file": "music/chill_pov/oogway_ascends.m4a",
+      "music_folder": "chill_pov",
+      "council": {
+        "critic": {
+          "score": 9,
+          "subscores": {
+            "hook": 7.1,
+            "music": 9.7,
+            "text": 10.0
+          },
+          "note": "Doporučuji: akce hned v prvních 2 s, úderný hook „coach: “use your head”“, 123 BPM sedí na tempo klipu (100–125).",
+          "strengths": [
+            "akce hned v prvních 2 s",
+            "úderný hook „coach: “use your head”“",
+            "123 BPM sedí na tempo klipu (100–125)",
+            "nálada „emotional“ odpovídá energii záběru",
+            "text nezakrývá hlavní akci",
+            "dobře čitelné v 9:16"
+          ],
+          "fixes": [],
+          "facts": {
+            "clip_energy": 0.26,
+            "action_rate_per_min": 26.1,
+            "bpm": 123,
+            "target_bpm": [
+              100,
+              125
+            ]
+          }
+        },
+        "brand": {
+          "passed": true,
+          "score": 10.0,
+          "hard_fails": [],
+          "issues": [],
+          "note": "V pořádku pro fanoušky i sponzory.",
+          "llm_used": false,
+          "suggested_hook": null,
+          "speech_problem": false
+        },
+        "qa": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "facts": {
+            "duration": 6.9,
+            "size_mb": 6.75,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "vcodec": "h264",
+            "pix_fmt": "yuv420p",
+            "acodec": "aac",
+            "sample_rate": 48000,
+            "mean_db": -16.5,
+            "max_db": -2.6,
+            "black_s": 0,
+            "hook_ocr": true
+          }
+        }
+      },
+      "stage": "manual_edit",
+      "approved": true,
+      "published_url": null,
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null
+      }
     }
   ],
-  "updated_at": "2026-12-25T09:46:49+00:00"
+  "updated_at": "2026-12-25T09:49:44+00:00"
 }
