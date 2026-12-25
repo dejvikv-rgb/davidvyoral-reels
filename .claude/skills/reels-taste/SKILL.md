@@ -25,3 +25,7 @@ Don't reuse the song of a main Reel he posted in the last days.
 Before rendering, say in one sentence what happens on screen and why it is funny. If there is no event, reaction or turn, don't make it.
 No clips of him just walking, setting up the camera or standing. No repeats of one exercise more than twice. No emoji, text in the middle.
 Fewer good ones beat ten fillers: when the footage has no more jokes in it, ask David for new footage and say what to film.
+
+**Source quality.** Long clips arrive shrunk to about 25 MB before they reach us (6 min became 360p, 4 min 540p, 2 min 720p); short ones arrive as the
+original 1080p. A vertical crop of a landscape clip uses only a third of its width. So ask for trimmed originals (about 5 s each, by timestamp) or
+new footage shot vertically, or landscape in 4K. "yummy." / "i'm full." rejected as texts.
