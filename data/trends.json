@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-12-24T10:34:57+00:00",
+  "updated_at": "2026-12-25T08:27:44+00:00",
   "week": "2026-W52",
   "sources": [
     "seed",
-    "history"
+    "history",
+    "google_trends"
   ],
   "summary": null,
   "weekly_focus": {
@@ -42,7 +43,18 @@
     }
   },
   "trending_keywords": {
-    "google_trends_cz": []
+    "google_trends_cz": [
+      "harry potter",
+      "žalobce",
+      "vavřinec hradilek",
+      "adam ondra",
+      "2026",
+      "karolína plíšková",
+      "laďka něrgešová",
+      "володимир путін",
+      "elon musk",
+      "úplněk"
+    ]
   },
   "formats": [
     {
