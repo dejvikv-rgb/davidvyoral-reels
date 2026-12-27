@@ -134,6 +134,9 @@ publishing (Telegram says so), `"season": ["12-01", "01-06"]` limits a track to 
 
 `telegram-set` (Actions, manual) sends such a finished set from the assets repo to Telegram: `output/<set>/set.json` + the MP4s.
 
+`scripts/beat_fit.py` turns lengths in beats into exact cuts for a spec, and `scripts/publish.py` holds the approval queue and hosts an
+approved Reel for Instagram. The whole flow is in the skill `reels-autopilot`.
+
 ### On-screen text
 
 Same look as @d.vyoral's own Reels (measured on his screenshot): heavy serif, lowercase, white with a thin black outline, in the
