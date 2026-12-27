@@ -11,7 +11,7 @@ description: What David likes and rejects in his Reels, from his own feedback. R
 |---|---|---|
 | loved, wants more | coach: "today will be fun" → "fun." over fast sprint cuts, ends exhausted | one deadpan word against hard footage, he dies at the end |
 | good for trial | last sprint, use your head, naughty list | |
-| liked, not approved yet | use your head (2026-12-27) | wants a funnier second text than "not like that"; called the picture quality terrible: screen recording, over-sharpened by us |
+| liked, fine as trial | use your head (2026-12-27) | chose "good. again." as the second text; wants the freeze on the hit exactly on the beat (held one beat, from the drop); called the picture quality terrible: screen recording, over-sharpened by us |
 | liked | Santa's PR, someone walks through the shot, "naughty list." | the event happens on screen |
 | OK | coach explains the drill for the third time → "got it." → coach on his phone | setup, reaction, punchline |
 | rejected | beach player finds solid ground, "where is the sand" | theme makes no sense to him |
