@@ -77,6 +77,11 @@ def main() -> int:
     if a.cmd == "host":
         if r["status"] != "approved":
             sys.exit(f"{r['id']} is '{r['status']}', only an approved Reel may go out")
+        lib = json.loads((ASSETS / "music/library.json").read_text(encoding="utf-8"))
+        track = lib.get("tracks", lib).get(r.get("music"))
+        if track is None or track.get("ig_only"):
+            sys.exit(f"{r['id']} contains '{r.get('music')}', which may not be hosted publicly or published. "
+                     "David posts it by hand and picks the original song in Instagram.")
         args = {"video_url": host(ASSETS / r["file"], Path(r["file"]).name), "caption": f"{r['caption']}\n\n{' '.join(r['hashtags'])}",
                 "thumb_offset": r["thumb_ms"]}
         if r["kind"] == "trial":
